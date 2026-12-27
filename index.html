@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>HYBRIDO — Workout & Run Tracker</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -15,14 +15,16 @@
 
   <style>
     :root {
-      --bg-dark: #0a0a0c;
-      --surface: #141418;
-      --surface-2: #1e1e24;
-      --accent-lime: #ccff00;
-      --accent-orange: #ff5f1f;
-      --accent-cyan: #00e5ff;
-      --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
+      --bg-black: #0A0A0A;
+      --surface: #141414;
+      --surface-2: #1A1A1A;
+      --border-subtle: #2E2E2E;
+      --text-main: #FFFFFF;
+      --text-muted: #A0A0A0;
+      --accent-green: #B8FF01;
+      --accent-cyan: #00E5FF;
+      --accent-yellow: #FFD600;
+      --accent-orange: #FF5C00;
     }
 
     * {
@@ -30,117 +32,144 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    html, body {
+      height: 100dvh;
+      width: 100%;
       margin: 0;
       padding: 0;
-      min-height: 100dvh;
-      overflow-x: hidden;
+      overflow: hidden;
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
     }
 
     .font-mono-num {
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Neo-Brutalist Hard Borders & Shadows */
+    /* Dark Neo-Brutalist Hard Borders & Offset Shadows */
     .brutal-card {
       background: var(--surface);
-      border: 3px solid #2e2e36;
-      border-radius: 14px;
-      box-shadow: 5px 5px 0px #000000;
+      border: 2.5px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0px #000000;
     }
 
-    .brutal-card-lime {
+    .brutal-card-green {
       background: var(--surface);
-      border: 3px solid var(--accent-lime);
-      border-radius: 14px;
-      box-shadow: 5px 5px 0px var(--accent-lime);
-    }
-
-    .brutal-card-orange {
-      background: var(--surface);
-      border: 3px solid var(--accent-orange);
-      border-radius: 14px;
-      box-shadow: 5px 5px 0px var(--accent-orange);
+      border: 2.5px solid var(--accent-green);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0px var(--accent-green);
     }
 
     .brutal-card-cyan {
       background: var(--surface);
-      border: 3px solid var(--accent-cyan);
-      border-radius: 14px;
-      box-shadow: 5px 5px 0px var(--accent-cyan);
+      border: 2.5px solid var(--accent-cyan);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0px var(--accent-cyan);
+    }
+
+    .brutal-card-yellow {
+      background: var(--surface);
+      border: 2.5px solid var(--accent-yellow);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0px var(--accent-yellow);
+    }
+
+    .brutal-card-orange {
+      background: var(--surface);
+      border: 2.5px solid var(--accent-orange);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0px var(--accent-orange);
     }
 
     .brutal-btn {
-      border: 3px solid #000;
-      border-radius: 12px;
+      border: 2.5px solid #000000;
+      border-radius: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      box-shadow: 4px 4px 0px #000;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      letter-spacing: 0.03em;
+      box-shadow: 3px 3px 0px #000000;
+      transition: transform 0.07s ease, box-shadow 0.07s ease;
       cursor: pointer;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
     }
 
     .brutal-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #000;
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
     }
 
-    .btn-lime {
-      background: var(--accent-lime);
-      color: #0a0a0c;
-      border-color: #000;
-      box-shadow: 4px 4px 0px #4d6100;
+    .btn-green {
+      background: var(--accent-green);
+      color: #0A0A0A;
+      border-color: #000000;
+      box-shadow: 3px 3px 0px #4B6600;
     }
-
-    .btn-orange {
-      background: var(--accent-orange);
-      color: #0a0a0c;
-      border-color: #000;
-      box-shadow: 4px 4px 0px #7a2605;
-    }
-
     .btn-cyan {
       background: var(--accent-cyan);
-      color: #0a0a0c;
-      border-color: #000;
-      box-shadow: 4px 4px 0px #005b66;
+      color: #0A0A0A;
+      border-color: #000000;
+      box-shadow: 3px 3px 0px #005B66;
     }
-
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: #0A0A0A;
+      border-color: #000000;
+      box-shadow: 3px 3px 0px #665500;
+    }
+    .btn-orange {
+      background: var(--accent-orange);
+      color: #0A0A0A;
+      border-color: #000000;
+      box-shadow: 3px 3px 0px #662400;
+    }
     .btn-dark {
       background: var(--surface-2);
       color: var(--text-main);
-      border: 3px solid #3f3f4a;
-      box-shadow: 4px 4px 0px #000;
+      border: 2.5px solid var(--border-subtle);
+      box-shadow: 3px 3px 0px #000000;
     }
 
     .brutal-input {
-      background: #0e0e12;
+      background: #0F0F0F;
       color: var(--text-main);
-      border: 2px solid #3f3f4a;
-      border-radius: 10px;
-      padding: 10px 12px;
+      border: 2px solid #3A3A3A;
+      border-radius: 8px;
+      padding: 6px 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
+      font-weight: 800;
       width: 100%;
       outline: none;
+      min-height: 40px;
     }
 
     .brutal-input:focus {
-      border-color: var(--accent-lime);
+      border-color: var(--accent-green);
+      background: #171717;
     }
 
-    /* Custom Range Slider */
+    /* Compact Range Slider */
     input[type="range"].hybrido-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 14px;
-      background: #23232b;
-      border: 2px solid #444452;
+      height: 12px;
+      background: #232323;
+      border: 2px solid #3D3D3D;
       border-radius: 999px;
       outline: none;
     }
@@ -148,13 +177,13 @@
     input[type="range"].hybrido-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 34px;
-      height: 34px;
-      background: var(--accent-lime);
-      border: 3px solid #000;
-      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      background: var(--accent-green);
+      border: 2.5px solid #000000;
+      border-radius: 7px;
       cursor: pointer;
-      box-shadow: 3px 3px 0px #000;
+      box-shadow: 2px 2px 0px #000000;
     }
 
     input[type="range"].hybrido-slider.cyan-thumb::-webkit-slider-thumb {
@@ -162,69 +191,112 @@
     }
 
     input[type="range"].hybrido-slider::-moz-range-thumb {
-      width: 34px;
-      height: 34px;
-      background: var(--accent-lime);
-      border: 3px solid #000;
-      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      background: var(--accent-green);
+      border: 2.5px solid #000000;
+      border-radius: 7px;
       cursor: pointer;
-      box-shadow: 3px 3px 0px #000;
+      box-shadow: 2px 2px 0px #000000;
     }
 
     .emoji-btn {
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease;
     }
     .emoji-btn.selected {
-      background: var(--accent-lime);
-      border-color: #000;
-      transform: scale(1.08);
-      box-shadow: 4px 4px 0px #4d6100;
+      background: var(--accent-green);
+      border-color: #000000;
+      transform: scale(1.06);
+      box-shadow: 3px 3px 0px #4B6600;
+    }
+
+    /* Clamp helpers for tight screens */
+    .big-timer {
+      font-size: clamp(2.8rem, 13vw, 4.4rem);
+      line-height: 1;
+    }
+
+    .screen-shell {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .screen-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-bottom: 2px;
+    }
+
+    .screen-footer {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .summary-scroll {
+      overflow-y: auto;
+      min-height: 0;
     }
   </style>
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
 
-  <!-- TOP HEADER -->
-  <header class="w-full max-w-lg mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
-    <button onclick="goHomeConfirm()" class="flex items-center gap-2 text-left">
-      <div class="w-10 h-10 rounded-lg bg-[#ccff00] border-2 border-black flex items-center justify-center font-black text-black text-xl shadow-[3px_3px_0px_#4d6100]">
+  <!-- COMPACT HEADER (48px) -->
+  <header class="w-full max-w-md mx-auto px-3 h-12 shrink-0 flex items-center justify-between border-b-2 border-[#2E2E2E] bg-[#141414]">
+    <div class="flex items-center gap-2 min-w-0">
+      <button onclick="goHomeConfirm()" aria-label="Home" class="w-8 h-8 rounded-lg bg-[#B8FF01] text-[#0A0A0A] border-2 border-black font-black text-base flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#4B6600]">
         H
+      </button>
+      <div class="leading-tight truncate">
+        <h1 class="font-black text-base tracking-tight text-white leading-none">HYBRIDO</h1>
+        <p id="header-subtitle" class="text-[10px] font-mono-num font-bold text-[#A0A0A0] uppercase tracking-wider truncate">Workout & Run</p>
       </div>
-      <div>
-        <h1 class="font-bold text-xl leading-none tracking-tight text-white">HYBRIDO</h1>
-        <p id="header-subtitle" class="text-[11px] text-zinc-400 font-mono-num uppercase tracking-wider mt-0.5">Workout & Run</p>
-      </div>
-    </button>
-    <button onclick="openSettings()" aria-label="Impostazioni Google Sheets" class="brutal-btn btn-dark px-3 py-2 text-lg leading-none">
-      ⚙️
-    </button>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button id="header-back-btn" onclick="goBack()" aria-label="Indietro" class="hidden brutal-btn btn-dark px-2.5 py-0 min-h-[34px] text-xs font-black">
+        ←
+      </button>
+      <button onclick="openSettings()" aria-label="Impostazioni Google Sheets" class="brutal-btn btn-dark px-2.5 py-0 min-h-[34px] text-sm">
+        ⚙️
+      </button>
+    </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
-  <main id="app" class="w-full max-w-lg mx-auto px-4 py-3 flex-1 flex flex-col justify-between">
-    <!-- Dynamic views injected here -->
+  <!-- MAIN 100dvh APP SHELL -->
+  <main id="app" class="w-full max-w-md mx-auto flex-1 min-h-0 px-3 py-2.5 overflow-hidden">
+    <!-- Dynamic compact views injected here -->
   </main>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl border-2 border-black bg-[#ccff00] text-black font-extrabold text-sm shadow-[4px_4px_0px_#000] text-center max-w-[90vw]"></div>
+  <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-lg border-2 border-black bg-[#B8FF01] text-[#0A0A0A] font-black text-xs shadow-[3px_3px_0px_#4B6600] text-center max-w-[90vw]"></div>
 
   <!-- SETTINGS MODAL -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4">
-    <div class="brutal-card w-full max-w-md p-5 space-y-4">
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-3">
+    <div class="brutal-card w-full max-w-sm p-4 space-y-3 bg-[#141414]">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl font-bold text-[#ccff00]">IMPOSTAZIONI</h2>
-        <button onclick="closeSettings()" class="brutal-btn btn-dark px-3 py-1 text-sm">✕</button>
+        <h2 class="text-lg font-black text-[#B8FF01]">IMPOSTAZIONI</h2>
+        <button onclick="closeSettings()" class="brutal-btn btn-dark px-2.5 min-h-[34px] text-xs">✕</button>
       </div>
-      <div class="space-y-2">
-        <label class="block text-sm font-bold text-zinc-300">URL Google Apps Script (Web App)</label>
+      <div class="space-y-1.5">
+        <label class="block text-xs font-black text-white uppercase">URL Google Apps Script (Web App)</label>
         <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="brutal-input text-xs" />
-        <p class="text-xs text-zinc-400">
-          Salvato in locale sul dispositivo. Usato per registrare sia gli allenamenti sia le corse su Google Sheets tramite POST JSON.
+        <p class="text-[11px] text-[#A0A0A0] leading-snug">
+          Salvato in locale. Usato per inviare allenamenti e corse a Google Sheets tramite POST JSON.
         </p>
       </div>
-      <div class="flex gap-3 pt-2">
-        <button onclick="saveSettings()" class="brutal-btn btn-lime flex-1 py-3 text-sm">Salva URL</button>
-        <button onclick="closeSettings()" class="brutal-btn btn-dark py-3 px-4 text-sm">Annulla</button>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="saveSettings()" class="brutal-btn btn-green py-2 text-xs">Salva URL</button>
+        <button onclick="closeSettings()" class="brutal-btn btn-dark py-2 text-xs">Annulla</button>
       </div>
     </div>
   </div>
@@ -236,7 +308,6 @@
     const WORKOUT_DATA = {
       A: {
         name: "GIORNO A",
-        accent: "lime",
         supersets: [
           {
             id: "A1",
@@ -269,7 +340,6 @@
       },
       B: {
         name: "GIORNO B",
-        accent: "orange",
         supersets: [
           {
             id: "B1",
@@ -316,7 +386,6 @@
     // =========================================================================
     let state = {
       screen: "home",
-      // Workout state
       day: null,
       startTime: null,
       startTimeStr: "",
@@ -332,12 +401,10 @@
       emomWeight: 0,
       emomCurrentMin: 1,
       emomSecInMin: 60,
-      // Common summary state
       rating: null,
       ratingEmoji: "",
       notes: "",
-      // Timer internals
-      timerPhase: "idle", // idle | prep | active
+      timerPhase: "idle",
       timerRemaining: 0,
       timerTotal: 0,
       timerPaused: false,
@@ -350,7 +417,7 @@
       runPaused: false,
       runVoiceEnabled: true,
       runLastSplitMeter: 0,
-      runSplits: [], // [{ distM, totalSec, avgPaceSecPerKm }]
+      runSplits: [],
       runLastPos: null,
       runGpsStatus: "In attesa GPS...",
       runCurrentSpeedMs: 0
@@ -363,7 +430,7 @@
     let audioCtx = null;
 
     // =========================================================================
-    // WAKE LOCK API (schermo sempre acceso)
+    // WAKE LOCK, AUDIO & SPEECH
     // =========================================================================
     async function requestWakeLock() {
       try {
@@ -382,9 +449,6 @@
       }
     }
 
-    // =========================================================================
-    // WEB AUDIO API (BEEP) & SPEECH SYNTHESIS (VOCE ITALIANA)
-    // =========================================================================
     function initAudio() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -466,21 +530,15 @@
     }
 
     function clearAllTimers() {
-      if (activeInterval) {
-        clearInterval(activeInterval);
-        activeInterval = null;
-      }
-      if (runInterval) {
-        clearInterval(runInterval);
-        runInterval = null;
-      }
+      if (activeInterval) { clearInterval(activeInterval); activeInterval = null; }
+      if (runInterval) { clearInterval(runInterval); runInterval = null; }
       if (runWatchId !== null && navigator.geolocation) {
         navigator.geolocation.clearWatch(runWatchId);
         runWatchId = null;
       }
     }
 
-    function showToast(msg, duration = 2600) {
+    function showToast(msg, duration = 2200) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.classList.remove("hidden");
@@ -494,6 +552,29 @@
       render();
     }
 
+    function goBack() {
+      clearAllTimers();
+      if (state.screen === "workout_select" || state.screen === "run_setup") {
+        state.screen = "home";
+      } else if (state.screen === "warmup") {
+        state.timerPhase = "idle";
+        state.screen = "workout_select";
+      } else if (state.screen === "ss_config") {
+        state.screen = state.currentSSIndex > 0 ? "ss_exec" : "warmup";
+      } else if (state.screen === "ss_exec") {
+        state.screen = "ss_config";
+      } else if (state.screen === "rest") {
+        state.screen = "ss_exec";
+      } else if (state.screen === "emom_config") {
+        state.screen = "emom_ask";
+      } else if (state.screen === "run_prep") {
+        state.screen = "run_setup";
+      } else {
+        state.screen = "home";
+      }
+      render();
+    }
+
     function openSettings() {
       document.getElementById("gas-url-input").value = localStorage.getItem(STORAGE_KEY_URL) || "";
       document.getElementById("settings-modal").classList.remove("hidden");
@@ -504,10 +585,9 @@
     }
 
     function saveSettings() {
-      const val = document.getElementById("gas-url-input").value.trim();
-      localStorage.setItem(STORAGE_KEY_URL, val);
+      localStorage.setItem(STORAGE_KEY_URL, document.getElementById("gas-url-input").value.trim());
       closeSettings();
-      showToast("URL Google Sheets salvato!");
+      showToast("URL salvato!");
     }
 
     async function downloadScreenshot(elementId, filenamePrefix) {
@@ -517,17 +597,14 @@
         return;
       }
       try {
-        showToast("Generazione screenshot...", 1500);
-        const canvas = await html2canvas(el, {
-          backgroundColor: "#0a0a0c",
-          scale: 2
-        });
+        showToast("Generazione PNG...", 1200);
+        const canvas = await html2canvas(el, { backgroundColor: "#0A0A0A", scale: 2 });
         const link = document.createElement("a");
         link.download = `${filenamePrefix}_${new Date().toISOString().slice(0, 10)}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
       } catch (e) {
-        showToast("Errore nella creazione dello screenshot.");
+        showToast("Errore screenshot.");
       }
     }
 
@@ -536,15 +613,15 @@
       const statusEl = document.getElementById(statusElId);
       if (!url) {
         if (statusEl) {
-          statusEl.textContent = "Configura prima l'URL dello script nelle Impostazioni (⚙️).";
-          statusEl.className = "text-xs font-bold text-[#ff5f1f] text-center";
+          statusEl.textContent = "Configura l'URL nelle Impostazioni (⚙️).";
+          statusEl.className = "text-[11px] font-black text-[#FF5C00] text-center";
         }
         openSettings();
         return;
       }
       if (statusEl) {
         statusEl.textContent = "Invio in corso...";
-        statusEl.className = "text-xs font-bold text-[#ccff00] text-center";
+        statusEl.className = "text-[11px] font-black text-[#B8FF01] text-center";
       }
       try {
         await fetch(url, {
@@ -555,13 +632,13 @@
         });
         if (statusEl) {
           statusEl.textContent = "✓ Salvato su Google Sheets!";
-          statusEl.className = "text-sm font-black text-[#ccff00] text-center";
+          statusEl.className = "text-xs font-black text-[#0A0A0A] bg-[#B8FF01] px-2 py-0.5 rounded border-2 border-black text-center";
         }
-        showToast("Dati inviati a Google Sheets!");
+        showToast("Inviato a Google Sheets!");
       } catch (e) {
         if (statusEl) {
           statusEl.textContent = "Errore di rete durante l'invio.";
-          statusEl.className = "text-xs font-bold text-[#ff5f1f] text-center";
+          statusEl.className = "text-[11px] font-black text-[#FF5C00] text-center";
         }
       }
     }
@@ -646,8 +723,8 @@
         const bar = document.getElementById("warmup-progress-bar");
         if (disp) disp.textContent = state.timerPhase === "prep" ? `00:0${state.timerRemaining}` : formatMMSS(state.timerRemaining);
         if (badge) {
-          badge.textContent = state.timerPhase === "prep" ? "PREPARAZIONE — PRENDI LA CORDA" : "SALTO DELLA CORDA IN CORSO";
-          badge.className = `inline-block px-3 py-1 rounded-full ${state.timerPhase === "prep" ? "bg-[#ff5f1f]" : "bg-[#ccff00]"} text-black font-black text-xs tracking-wider uppercase`;
+          badge.textContent = state.timerPhase === "prep" ? "PREPARAZIONE — CORDA" : "SALTO CORDA IN CORSO";
+          badge.className = `inline-block px-3 py-1 rounded-full border-2 border-black ${state.timerPhase === "prep" ? "bg-[#FFD600]" : "bg-[#B8FF01]"} text-[#0A0A0A] font-black text-[11px] uppercase`;
         }
         if (bar) {
           const pct = state.timerTotal > 0 ? ((state.timerTotal - state.timerRemaining) / state.timerTotal) * 100 : 0;
@@ -785,6 +862,10 @@
       const num = field === "reps" ? parseInt(val, 10) : parseFloat(val);
       if (field === "reps") state.emomStartReps = isNaN(num) ? 5 : Math.max(1, num);
       if (field === "weight") state.emomWeight = isNaN(num) ? 0 : Math.max(0, num);
+      const pEl = document.getElementById("emom-progression");
+      if (pEl) {
+        pEl.textContent = `1-2m: ${state.emomStartReps} • 3-4m: ${state.emomStartReps + 1} • 5-6m: ${state.emomStartReps + 2} • 7-8m: ${state.emomStartReps + 3} • 9-10m: ${state.emomStartReps + 4}`;
+      }
     }
 
     function startEmom() {
@@ -832,8 +913,8 @@
         const mc = document.getElementById("emom-min-counter");
         const bar = document.getElementById("emom-progress-bar");
         if (d) d.textContent = state.timerPhase === "prep" ? `00:0${state.timerRemaining}` : formatMMSS(state.emomSecInMin);
-        if (b) b.textContent = state.timerPhase === "prep" ? "PREPARAZIONE — IN POSIZIONE" : `FAI ${getEmomRepsForMinute(state.emomCurrentMin)} FLESSIONI`;
-        if (mc) mc.textContent = `MINUTO ${state.emomCurrentMin} / 10`;
+        if (b) b.textContent = state.timerPhase === "prep" ? "PREPARAZIONE" : `FAI ${getEmomRepsForMinute(state.emomCurrentMin)} FLESSIONI`;
+        if (mc) mc.textContent = `MIN ${state.emomCurrentMin} / 10`;
         if (bar) bar.style.width = state.timerPhase === "prep" ? `${((5 - state.timerRemaining) / 5) * 100}%` : `${((60 - state.emomSecInMin) / 60) * 100}%`;
       }, 1000);
     }
@@ -956,7 +1037,7 @@
       state.runSplits = [];
       state.runLastPos = null;
       state.runCurrentSpeedMs = 0;
-      state.runGpsStatus = "Ricerca segnale GPS...";
+      state.runGpsStatus = "Ricerca GPS...";
       state.rating = null;
       state.ratingEmoji = "";
       state.notes = "";
@@ -974,7 +1055,7 @@
           pos => {
             if (state.runPaused) return;
             const { latitude, longitude, accuracy, speed } = pos.coords;
-            state.runGpsStatus = `GPS OK (±${Math.round(accuracy)}m)`;
+            state.runGpsStatus = `GPS ±${Math.round(accuracy)}m`;
             if (typeof speed === "number" && speed >= 0) state.runCurrentSpeedMs = speed;
             if (state.runLastPos && accuracy < 45) {
               const delta = haversineMeters(state.runLastPos.lat, state.runLastPos.lon, latitude, longitude);
@@ -985,20 +1066,19 @@
             state.runLastPos = { lat: latitude, lon: longitude };
             updateRunActiveDOM();
           },
-          err => {
-            state.runGpsStatus = "GPS non disponibile / permesso negato";
+          () => {
+            state.runGpsStatus = "GPS non disponibile";
             updateRunActiveDOM();
           },
           { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
         );
       } else {
-        state.runGpsStatus = "Geolocalizzazione non supportata";
+        state.runGpsStatus = "GPS non supportato";
       }
     }
 
     function addRunDistance(meters) {
       state.runDistanceMeters += meters;
-      // Trigger voice announcement every 500m
       while (state.runDistanceMeters >= state.runLastSplitMeter + 500) {
         state.runLastSplitMeter += 500;
         const km = state.runLastSplitMeter / 1000;
@@ -1023,10 +1103,7 @@
 
     function simulate500m() {
       initAudio();
-      // If time is 0, advance realistic time (~3m15s for 500m) so pace looks real
-      if (state.runElapsedSec < 5) {
-        state.runElapsedSec += 185;
-      }
+      if (state.runElapsedSec < 5) state.runElapsedSec += 185;
       addRunDistance(500);
       updateRunActiveDOM();
       showToast("+500m simulati!");
@@ -1057,6 +1134,7 @@
       const avgPaceSec = km > 0.02 ? state.runElapsedSec / km : 0;
       const targetPaceSec = state.runTargetPaceMin * 60 + state.runTargetPaceSec;
       const pct = state.runTargetKm > 0 ? Math.min(100, (km / state.runTargetKm) * 100) : 0;
+      const lastSplit = state.runSplits.length ? state.runSplits[state.runSplits.length - 1] : null;
 
       const elDist = document.getElementById("run-dist");
       const elTime = document.getElementById("run-time");
@@ -1064,22 +1142,24 @@
       const elBar = document.getElementById("run-progress-bar");
       const elGps = document.getElementById("run-gps-badge");
       const elCmp = document.getElementById("run-pace-cmp");
+      const elSplit = document.getElementById("run-last-split");
 
       if (elDist) elDist.textContent = km.toFixed(2);
       if (elTime) elTime.textContent = formatMMSS(state.runElapsedSec);
       if (elAvg) elAvg.textContent = formatPace(avgPaceSec);
       if (elBar) elBar.style.width = `${pct}%`;
       if (elGps) elGps.textContent = state.runGpsStatus;
+      if (elSplit) elSplit.textContent = lastSplit ? `${(lastSplit.distM / 1000).toFixed(1)}k → ${formatPace(lastSplit.avgPaceSecPerKm)}` : "Nessuno";
       if (elCmp) {
         if (avgPaceSec === 0) {
-          elCmp.textContent = `Target: ${formatPace(targetPaceSec)} /km`;
-          elCmp.className = "text-xs font-mono-num font-bold text-zinc-400";
+          elCmp.textContent = `Target: ${formatPace(targetPaceSec)}/km`;
+          elCmp.className = "text-[11px] font-mono-num font-black text-[#A0A0A0]";
         } else if (avgPaceSec <= targetPaceSec) {
-          elCmp.textContent = `▲ IN ANTICIPO (${formatPace(targetPaceSec - avgPaceSec)}/km)`;
-          elCmp.className = "text-xs font-mono-num font-black text-[#ccff00]";
+          elCmp.textContent = `▲ -${formatPace(targetPaceSec - avgPaceSec)}/km`;
+          elCmp.className = "text-[11px] font-mono-num font-black text-[#0A0A0A] bg-[#B8FF01] px-2 py-0.5 rounded border border-black";
         } else {
-          elCmp.textContent = `▼ IN RITARDO (+${formatPace(avgPaceSec - targetPaceSec)}/km)`;
-          elCmp.className = "text-xs font-mono-num font-black text-[#ff5f1f]";
+          elCmp.textContent = `▼ +${formatPace(avgPaceSec - targetPaceSec)}/km`;
+          elCmp.className = "text-[11px] font-mono-num font-black text-[#0A0A0A] bg-[#FF5C00] px-2 py-0.5 rounded border border-black";
         }
       }
     }
@@ -1106,30 +1186,34 @@
     }
 
     // =========================================================================
-    // RENDER VIEWS
+    // RENDER ENGINE (DARK 100dvh COMPACT)
     // =========================================================================
     function render() {
       const app = document.getElementById("app");
       const sub = document.getElementById("header-subtitle");
+      const backBtn = document.getElementById("header-back-btn");
+
+      backBtn.classList.toggle("hidden", state.screen === "home" || state.screen === "workout_summary" || state.screen === "run_summary");
+
       switch (state.screen) {
         case "home":
           sub.textContent = "Workout & Run";
           app.innerHTML = renderHome();
           break;
         case "workout_select":
-          sub.textContent = "Allenarmi • Scegli giorno";
+          sub.textContent = "Scegli giorno";
           app.innerHTML = renderWorkoutSelect();
           break;
         case "warmup":
-          sub.textContent = `Giorno ${state.day} • Riscaldamento`;
+          sub.textContent = `Giorno ${state.day} • Corda`;
           app.innerHTML = renderWarmup();
           break;
         case "ss_config":
-          sub.textContent = `Giorno ${state.day} • Setup Superserie`;
+          sub.textContent = `Giorno ${state.day} • Setup SS`;
           app.innerHTML = renderSSConfig();
           break;
         case "ss_exec":
-          sub.textContent = `Giorno ${state.day} • In esecuzione`;
+          sub.textContent = `Giorno ${state.day} • Attiva`;
           app.innerHTML = renderSSExec();
           break;
         case "rest":
@@ -1137,7 +1221,7 @@
           app.innerHTML = renderRest();
           break;
         case "emom_ask":
-          sub.textContent = `Giorno ${state.day} • Opzionale`;
+          sub.textContent = `Giorno ${state.day} • EMOM?`;
           app.innerHTML = renderEmomAsk();
           break;
         case "emom_config":
@@ -1145,11 +1229,11 @@
           app.innerHTML = renderEmomConfig();
           break;
         case "emom_run":
-          sub.textContent = `Giorno ${state.day} • EMOM 10 min`;
+          sub.textContent = `Giorno ${state.day} • EMOM 10m`;
           app.innerHTML = renderEmomRun();
           break;
         case "workout_summary":
-          sub.textContent = `Giorno ${state.day} • Completato`;
+          sub.textContent = `Giorno ${state.day} • Riepilogo`;
           app.innerHTML = renderWorkoutSummary();
           break;
         case "run_setup":
@@ -1157,7 +1241,7 @@
           app.innerHTML = renderRunSetup();
           break;
         case "run_prep":
-          sub.textContent = "Correre • Preparazione";
+          sub.textContent = "Correre • Prep 30s";
           app.innerHTML = renderRunPrep();
           break;
         case "run_active":
@@ -1174,63 +1258,73 @@
 
     function renderHome() {
       return `
-        <div class="flex flex-col justify-center gap-6 my-auto py-4">
-          <div class="text-center space-y-1">
-            <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 text-[11px] font-mono-num uppercase text-zinc-300 tracking-widest">Modalità Allenamento</span>
-            <h2 class="text-3xl font-black tracking-tight text-white">COSA FACCIAMO OGGI?</h2>
+        <div class="screen-shell">
+          <div class="text-center pt-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#A0A0A0] uppercase tracking-wider">Modalità</span>
+            <h2 class="text-2xl font-black tracking-tight text-white mt-1">COSA FACCIAMO?</h2>
           </div>
 
-          <button onclick="goWorkoutSelect()" class="brutal-card-lime w-full p-7 text-left flex items-center justify-between active:scale-[0.99] transition">
-            <div>
-              <div class="text-xs font-mono-num font-bold text-[#ccff00] uppercase tracking-wider">Superserie • EMOM 10m</div>
-              <div class="text-3xl font-black text-white mt-1">ALLENARMI</div>
-              <div class="text-xs text-zinc-400 mt-1.5">Giorno A / Giorno B + Corda</div>
-            </div>
-            <div class="w-14 h-14 rounded-xl bg-[#ccff00] text-black flex items-center justify-center text-3xl border-2 border-black">
-              💪
-            </div>
-          </button>
+          <div class="screen-body justify-center gap-3">
+            <button onclick="goWorkoutSelect()" class="brutal-card-green w-full p-5 text-left flex items-center justify-between active:translate-y-0.5 transition">
+              <div>
+                <div class="text-[11px] font-mono-num font-bold text-[#B8FF01] uppercase">Superserie • EMOM 10m</div>
+                <div class="text-3xl font-black text-white leading-none mt-1">ALLENARMI</div>
+                <div class="text-xs font-medium text-[#A0A0A0] mt-1">Giorno A / Giorno B + Corda</div>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-[#B8FF01] text-[#0A0A0A] border-2 border-black flex items-center justify-center text-2xl shrink-0">💪</div>
+            </button>
 
-          <button onclick="goRunSetup()" class="brutal-card-cyan w-full p-7 text-left flex items-center justify-between active:scale-[0.99] transition">
-            <div>
-              <div class="text-xs font-mono-num font-bold text-[#00e5ff] uppercase tracking-wider">GPS • Voce ogni 500m</div>
-              <div class="text-3xl font-black text-white mt-1">CORRERE</div>
-              <div class="text-xs text-zinc-400 mt-1.5">Target km & passo medio</div>
-            </div>
-            <div class="w-14 h-14 rounded-xl bg-[#00e5ff] text-black flex items-center justify-center text-3xl border-2 border-black">
-              🏃
-            </div>
-          </button>
+            <button onclick="goRunSetup()" class="brutal-card-cyan w-full p-5 text-left flex items-center justify-between active:translate-y-0.5 transition">
+              <div>
+                <div class="text-[11px] font-mono-num font-bold text-[#00E5FF] uppercase">GPS • Voce ogni 500m</div>
+                <div class="text-3xl font-black text-white leading-none mt-1">CORRERE</div>
+                <div class="text-xs font-medium text-[#A0A0A0] mt-1">Target km & passo medio</div>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-[#00E5FF] text-[#0A0A0A] border-2 border-black flex items-center justify-center text-2xl shrink-0">🏃</div>
+            </button>
+          </div>
+
+          <div class="screen-footer text-center">
+            <p class="text-[10px] font-mono-num font-bold text-[#666666] uppercase">Hybrido • Dark Mobile Edition</p>
+          </div>
         </div>
       `;
     }
 
     function renderWorkoutSelect() {
       return `
-        <div class="flex flex-col justify-center gap-5 my-auto py-4">
-          <div class="text-center space-y-1">
-            <h2 class="text-3xl font-black text-white">SCEGLI IL GIORNO</h2>
+        <div class="screen-shell">
+          <div class="text-center">
+            <h2 class="text-xl font-black text-white uppercase">SCEGLI IL GIORNO</h2>
           </div>
 
-          <button onclick="startDay('A')" class="brutal-card-lime w-full p-6 text-left flex items-center justify-between">
-            <div>
-              <div class="text-xs font-mono-num font-bold text-[#ccff00] uppercase">3 Superserie • 10 set tot</div>
-              <div class="text-3xl font-black text-white mt-1">GIORNO A</div>
-              <div class="text-xs text-zinc-400 mt-2">Panca 30kg • Tirata • Squat 10kg • Deep • Affondi 6kg • Leg raise</div>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-[#ccff00] text-black flex items-center justify-center text-2xl font-black border-2 border-black">A</div>
-          </button>
+          <div class="screen-body justify-center gap-3">
+            <button onclick="startDay('A')" class="brutal-card-green w-full p-4 text-left flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-mono-num font-bold text-[#B8FF01] uppercase">3 SS • 10 set tot</div>
+                <div class="text-2xl font-black text-white leading-tight">GIORNO A</div>
+                <div class="text-[11px] font-medium text-[#A0A0A0] mt-1 leading-snug">
+                  Panca 30kg • Tirata 0kg • Squat 10kg • Deep 0kg • Affondi 6kg • Leg raise 0kg
+                </div>
+              </div>
+              <div class="w-11 h-11 rounded-lg bg-[#B8FF01] text-[#0A0A0A] border-2 border-black flex items-center justify-center text-xl font-black shrink-0">A</div>
+            </button>
 
-          <button onclick="startDay('B')" class="brutal-card-orange w-full p-6 text-left flex items-center justify-between">
-            <div>
-              <div class="text-xs font-mono-num font-bold text-[#ff5f1f] uppercase">3 Superserie • 9 set tot</div>
-              <div class="text-3xl font-black text-white mt-1">GIORNO B</div>
-              <div class="text-xs text-zinc-400 mt-2">Tirata • Military 20kg • Panca 30kg • Squat 10kg • Affondi inv. • French 15kg</div>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-[#ff5f1f] text-black flex items-center justify-center text-2xl font-black border-2 border-black">B</div>
-          </button>
+            <button onclick="startDay('B')" class="brutal-card-yellow w-full p-4 text-left flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-mono-num font-bold text-[#FFD600] uppercase">3 SS • 9 set tot</div>
+                <div class="text-2xl font-black text-white leading-tight">GIORNO B</div>
+                <div class="text-[11px] font-medium text-[#A0A0A0] mt-1 leading-snug">
+                  Tirata 0kg • Military 20kg • Panca 30kg • Squat 10kg • Affondi 0kg • French 15kg
+                </div>
+              </div>
+              <div class="w-11 h-11 rounded-lg bg-[#FFD600] text-[#0A0A0A] border-2 border-black flex items-center justify-center text-xl font-black shrink-0">B</div>
+            </button>
+          </div>
 
-          <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-3.5 text-sm text-zinc-300">← Torna alla Home</button>
+          <div class="screen-footer">
+            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-2.5 text-xs">← Home</button>
+          </div>
         </div>
       `;
     }
@@ -1238,45 +1332,49 @@
     function renderWarmup() {
       const isRunning = state.timerPhase !== "idle";
       return `
-        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
-          <div class="space-y-1 text-center">
-            <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 text-xs font-mono-num text-[#ccff00] uppercase">Riscaldamento</span>
-            <h2 class="text-3xl font-black text-white">SALTO DELLA CORDA</h2>
+        <div class="screen-shell">
+          <div class="text-center">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#B8FF01] uppercase">Riscaldamento</span>
+            <h2 class="text-xl font-black text-white mt-0.5">SALTO DELLA CORDA</h2>
           </div>
 
           ${!isRunning ? `
-            <div class="brutal-card p-6 space-y-6">
-              <div class="flex items-end justify-between">
-                <span class="text-sm font-bold text-zinc-400 uppercase">Durata</span>
-                <span id="warmup-min-label" class="font-mono-num text-4xl font-black text-[#ccff00]">${state.warmupMinutes} min</span>
-              </div>
-              <div class="space-y-2">
-                <input type="range" min="2" max="7" step="1" value="${state.warmupMinutes}" oninput="updateWarmupSlider(this.value)" class="hybrido-slider" />
-                <div class="flex justify-between font-mono-num text-xs text-zinc-500 font-bold px-1">
-                  <span>2m</span><span>3m</span><span>4m</span><span>5m</span><span>6m</span><span>7m</span>
+            <div class="screen-body justify-center">
+              <div class="brutal-card p-4 space-y-4">
+                <div class="flex items-end justify-between">
+                  <span class="text-xs font-black text-[#A0A0A0] uppercase">Durata</span>
+                  <span id="warmup-min-label" class="font-mono-num text-3xl font-black text-[#0A0A0A] bg-[#B8FF01] px-2.5 py-0.5 rounded-lg border-2 border-black">${state.warmupMinutes} min</span>
                 </div>
+                <div class="space-y-1.5">
+                  <input type="range" min="2" max="7" step="1" value="${state.warmupMinutes}" oninput="updateWarmupSlider(this.value)" class="hybrido-slider" />
+                  <div class="flex justify-between font-mono-num text-[11px] font-bold text-[#A0A0A0] px-0.5">
+                    <span>2m</span><span>3m</span><span>4m</span><span>5m</span><span>6m</span><span>7m</span>
+                  </div>
+                </div>
+                <p class="text-[11px] font-medium text-[#A0A0A0] text-center">5s preparazione con beep prima del via.</p>
               </div>
-              <p class="text-xs text-zinc-400 text-center">5 secondi di preparazione con segnali acustici prima del via.</p>
             </div>
-            <div class="space-y-3">
-              <button onclick="startWarmupTimer()" class="brutal-btn btn-lime w-full py-5 text-xl">▶ AVVIA CORDA</button>
-              <button onclick="skipWarmup()" class="brutal-btn btn-dark w-full py-3.5 text-sm text-zinc-300">Salta Riscaldamento →</button>
+            <div class="screen-footer">
+              <button onclick="startWarmupTimer()" class="brutal-btn btn-green w-full py-3.5 text-base">▶ AVVIA CORDA</button>
+              <button onclick="skipWarmup()" class="brutal-btn btn-dark w-full py-2 text-xs text-[#A0A0A0]">Salta →</button>
             </div>
           ` : `
-            <div class="brutal-card-lime p-7 text-center space-y-5 my-auto">
-              <span id="warmup-phase-badge" class="inline-block px-3 py-1 rounded-full ${state.timerPhase === 'prep' ? 'bg-[#ff5f1f]' : 'bg-[#ccff00]'} text-black font-black text-xs uppercase">
-                ${state.timerPhase === 'prep' ? 'PREPARAZIONE — PRENDI LA CORDA' : 'SALTO DELLA CORDA IN CORSO'}
-              </span>
-              <div id="warmup-timer-display" class="font-mono-num text-7xl font-black text-white">
-                ${state.timerPhase === 'prep' ? `00:0${state.timerRemaining}` : formatMMSS(state.timerRemaining)}
-              </div>
-              <div class="w-full h-4 bg-zinc-800 rounded-full overflow-hidden border-2 border-zinc-600">
-                <div id="warmup-progress-bar" class="h-full bg-[#ccff00] transition-all duration-300" style="width: 0%"></div>
+            <div class="screen-body justify-center">
+              <div class="brutal-card-green p-5 text-center space-y-4">
+                <span id="warmup-phase-badge" class="inline-block px-3 py-1 rounded-full border-2 border-black ${state.timerPhase === 'prep' ? 'bg-[#FFD600]' : 'bg-[#B8FF01]'} text-[#0A0A0A] font-black text-[11px] uppercase">
+                  ${state.timerPhase === 'prep' ? 'PREPARAZIONE — CORDA' : 'SALTO CORDA IN CORSO'}
+                </span>
+                <div id="warmup-timer-display" class="font-mono-num big-timer font-black text-white">
+                  ${state.timerPhase === 'prep' ? `00:0${state.timerRemaining}` : formatMMSS(state.timerRemaining)}
+                </div>
+                <div class="w-full h-4 bg-[#232323] rounded-full overflow-hidden border-2 border-[#3A3A3A]">
+                  <div id="warmup-progress-bar" class="h-full bg-[#B8FF01] transition-all duration-300" style="width: 0%"></div>
+                </div>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <button onclick="togglePauseTimer()" class="brutal-btn btn-dark py-4 text-base">${state.timerPaused ? '▶ Riprendi' : '⏸ Pausa'}</button>
-              <button onclick="skipWarmup()" class="brutal-btn btn-orange py-4 text-base">Salta →</button>
+            <div class="screen-footer grid grid-cols-2 gap-2">
+              <button onclick="togglePauseTimer()" class="brutal-btn btn-dark py-3 text-xs">${state.timerPaused ? '▶ Riprendi' : '⏸ Pausa'}</button>
+              <button onclick="skipWarmup()" class="brutal-btn btn-orange py-3 text-xs">Salta →</button>
             </div>
           `}
         </div>
@@ -1286,48 +1384,48 @@
     function renderSSConfig() {
       const ss = state.supersets[state.currentSSIndex];
       const exCards = ss.exercises.map((ex, idx) => `
-        <div class="brutal-card p-4 space-y-3">
-          <div>
-            <span class="text-[11px] font-mono-num uppercase text-[#ccff00] font-bold">Esercizio ${idx + 1}</span>
-            <h3 class="text-lg font-black text-white leading-tight">${ex.name}</h3>
-            ${ex.note ? `<span class="text-xs text-zinc-400">(${ex.note})</span>` : ""}
+        <div class="brutal-card p-2.5 space-y-2">
+          <div class="leading-tight">
+            <span class="text-[10px] font-mono-num font-black uppercase bg-[#FFD600] text-[#0A0A0A] px-1.5 py-0.5 rounded border border-black">Es. ${idx + 1}</span>
+            <h3 class="text-sm font-black text-white mt-1 leading-tight">${ex.name} ${ex.note ? `<span class="text-[10px] font-bold text-[#A0A0A0]">(${ex.note})</span>` : ""}</h3>
           </div>
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] font-bold text-zinc-400 uppercase mb-1">Ripetizioni</label>
-              <input type="number" inputmode="numeric" value="${ex.reps}" onchange="updateExField(${idx}, 'reps', this.value)" class="brutal-input text-lg text-center" />
+              <label class="block text-[10px] font-bold text-[#A0A0A0] uppercase mb-0.5">Rep</label>
+              <input type="number" inputmode="numeric" value="${ex.reps}" onchange="updateExField(${idx}, 'reps', this.value)" class="brutal-input text-base text-center py-1" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-zinc-400 uppercase mb-1">Peso (kg)</label>
-              <input type="number" step="0.5" inputmode="decimal" value="${ex.weight}" onchange="updateExField(${idx}, 'weight', this.value)" class="brutal-input text-lg text-center" />
+              <label class="block text-[10px] font-bold text-[#A0A0A0] uppercase mb-0.5">Peso (kg)</label>
+              <input type="number" step="0.5" inputmode="decimal" value="${ex.weight}" onchange="updateExField(${idx}, 'weight', this.value)" class="brutal-input text-base text-center py-1" />
             </div>
           </div>
         </div>
       `).join("");
 
       return `
-        <div class="flex flex-col gap-4 flex-1 justify-between py-2">
-          <div class="space-y-4">
-            <div class="text-center space-y-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 text-xs font-mono-num text-[#ccff00] uppercase">
-                Superserie ${state.currentSSIndex + 1} / ${state.supersets.length}
-              </span>
-              <h2 class="text-2xl font-black text-white uppercase">${ss.title}</h2>
-            </div>
-
-            <div class="brutal-card p-4 flex items-center justify-between">
-              <span class="text-sm font-black uppercase text-zinc-300">Serie</span>
-              <div class="flex items-center gap-3">
-                <button onclick="changeSSSets(-1)" class="brutal-btn btn-dark w-11 h-11 text-xl flex items-center justify-center">−</button>
-                <span id="ss-sets-val" class="font-mono-num text-3xl font-black text-[#ccff00] w-8 text-center">${ss.sets}</span>
-                <button onclick="changeSSSets(1)" class="brutal-btn btn-dark w-11 h-11 text-xl flex items-center justify-center">+</button>
-              </div>
-            </div>
-
-            <div class="space-y-3">${exCards}</div>
+        <div class="screen-shell">
+          <div class="text-center">
+            <span class="inline-block px-2 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#FFD600] uppercase">
+              SS ${state.currentSSIndex + 1} / ${state.supersets.length} • Setup
+            </span>
+            <h2 class="text-lg font-black text-white uppercase mt-0.5">${ss.title}</h2>
           </div>
 
-          <button onclick="startSupersetExec()" class="brutal-btn btn-lime w-full py-5 text-lg mt-4">INIZIA SUPERSERIE →</button>
+          <div class="screen-body justify-center">
+            <div class="brutal-card-yellow px-3 py-2 flex items-center justify-between">
+              <span class="text-xs font-black uppercase text-white">Numero Serie</span>
+              <div class="flex items-center gap-2">
+                <button onclick="changeSSSets(-1)" class="brutal-btn btn-dark w-9 min-h-[36px] text-lg">−</button>
+                <span id="ss-sets-val" class="font-mono-num text-2xl font-black text-[#FFD600] w-7 text-center">${ss.sets}</span>
+                <button onclick="changeSSSets(1)" class="brutal-btn btn-dark w-9 min-h-[36px] text-lg">+</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-2">${exCards}</div>
+          </div>
+
+          <div class="screen-footer">
+            <button onclick="startSupersetExec()" class="brutal-btn btn-green w-full py-3.5 text-sm">INIZIA SUPERSERIE →</button>
+          </div>
         </div>
       `;
     }
@@ -1336,36 +1434,38 @@
       const ss = state.supersets[state.currentSSIndex];
       const isLast = (state.currentSet >= ss.sets) && (state.currentSSIndex >= state.supersets.length - 1);
       const exRows = ss.exercises.map((ex, idx) => `
-        <div class="brutal-card p-5 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-[11px] font-mono-num font-bold text-[#ff5f1f] uppercase">Esercizio ${idx + 1}</div>
-            <div class="text-xl font-black text-white leading-tight mt-0.5">${ex.name}</div>
-            ${ex.note ? `<div class="text-xs text-zinc-400 mt-0.5">${ex.note}</div>` : ""}
+        <div class="brutal-card p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-mono-num font-black uppercase text-[#FF5C00]">Esercizio ${idx + 1}</div>
+            <div class="text-base font-black text-white leading-tight mt-0.5">${ex.name}</div>
+            ${ex.note ? `<div class="text-[10px] font-medium text-[#A0A0A0]">${ex.note}</div>` : ""}
           </div>
           <div class="text-right shrink-0">
-            <div class="font-mono-num text-2xl font-black text-[#ccff00]">${ex.reps} <span class="text-xs text-zinc-400">REP</span></div>
-            <div class="font-mono-num text-sm font-bold text-white bg-zinc-800 px-2 py-0.5 rounded border border-zinc-600 mt-1">${ex.weight} kg</div>
+            <div class="font-mono-num text-xl font-black text-[#0A0A0A] bg-[#B8FF01] px-2 py-0.5 rounded border-2 border-black">${ex.reps} <span class="text-[10px]">REP</span></div>
+            <div class="font-mono-num text-xs font-black text-[#0A0A0A] bg-[#FFD600] px-2 py-0.5 rounded border-2 border-black mt-1">${ex.weight} kg</div>
           </div>
         </div>
       `).join("");
 
       return `
-        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
-          <div class="space-y-4">
-            <div class="brutal-card-lime p-4 flex items-center justify-between">
-              <div>
-                <div class="text-xs font-mono-num font-bold text-zinc-400 uppercase">${ss.title}</div>
-                <div class="text-2xl font-black text-[#ccff00]">SERIE ${state.currentSet}/${ss.sets}</div>
-              </div>
-              <div class="font-mono-num text-xs bg-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-300">
-                ${state.currentSSIndex + 1}/${state.supersets.length} SS
-              </div>
+        <div class="screen-shell">
+          <div class="brutal-card-green px-3 py-2 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-mono-num font-bold text-[#A0A0A0] uppercase">${ss.title}</div>
+              <div class="text-xl font-black text-[#B8FF01] leading-none">SERIE ${state.currentSet} / ${ss.sets}</div>
             </div>
-            <div class="space-y-3">${exRows}</div>
+            <div class="font-mono-num text-[11px] font-black bg-[#1A1A1A] text-white border border-[#2E2E2E] px-2.5 py-1 rounded-lg">
+              ${state.currentSSIndex + 1}/${state.supersets.length} SS
+            </div>
           </div>
-          <button onclick="completeSet()" class="brutal-btn btn-lime w-full py-5 text-base">
-            ${isLast ? "COMPLETA ULTIMA SERIE →" : "COMPLETA SERIE → RECUPERO 120s"}
-          </button>
+
+          <div class="screen-body justify-center gap-2.5">${exRows}</div>
+
+          <div class="screen-footer">
+            <button onclick="completeSet()" class="brutal-btn btn-green w-full py-4 text-sm">
+              ${isLast ? "COMPLETA ULTIMA SERIE →" : "COMPLETA SERIE → RECUPERO 120s"}
+            </button>
+          </div>
         </div>
       `;
     }
@@ -1373,20 +1473,24 @@
     function renderRest() {
       const pct = state.timerTotal > 0 ? (state.timerRemaining / state.timerTotal) * 100 : 0;
       return `
-        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
+        <div class="screen-shell">
           <div class="text-center">
-            <span class="inline-block px-3 py-1 rounded-full bg-[#ff5f1f] text-black font-black text-xs uppercase">RECUPERO</span>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#FF5C00] border-2 border-black text-[#0A0A0A] font-black text-xs uppercase">RECUPERO</span>
           </div>
-          <div class="brutal-card-orange p-8 text-center space-y-6 my-auto">
-            <div id="rest-timer-display" class="font-mono-num text-7xl font-black text-white">${formatMMSS(state.timerRemaining)}</div>
-            <div class="w-full h-5 bg-zinc-800 rounded-full overflow-hidden border-2 border-zinc-600">
-              <div id="rest-progress-bar" class="h-full bg-[#ff5f1f] transition-all duration-300" style="width: ${pct}%"></div>
+
+          <div class="screen-body justify-center">
+            <div class="brutal-card-orange p-6 text-center space-y-4">
+              <div id="rest-timer-display" class="font-mono-num big-timer font-black text-white">${formatMMSS(state.timerRemaining)}</div>
+              <div class="w-full h-4 bg-[#232323] rounded-full overflow-hidden border-2 border-[#3A3A3A]">
+                <div id="rest-progress-bar" class="h-full bg-[#FF5C00] transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
             </div>
           </div>
-          <div class="grid grid-cols-3 gap-3">
-            <button onclick="adjustRest(-15)" class="brutal-btn btn-dark py-4 text-base font-mono-num">-15s</button>
-            <button onclick="adjustRest(30)" class="brutal-btn btn-dark py-4 text-base font-mono-num">+30s</button>
-            <button onclick="skipRest()" class="brutal-btn btn-lime py-4 text-base">Salta</button>
+
+          <div class="screen-footer grid grid-cols-3 gap-2">
+            <button onclick="adjustRest(-15)" class="brutal-btn btn-dark py-3 text-sm font-mono-num">-15s</button>
+            <button onclick="adjustRest(30)" class="brutal-btn btn-dark py-3 text-sm font-mono-num">+30s</button>
+            <button onclick="skipRest()" class="brutal-btn btn-green py-3 text-sm">Salta</button>
           </div>
         </div>
       `;
@@ -1394,16 +1498,18 @@
 
     function renderEmomAsk() {
       return `
-        <div class="flex flex-col gap-6 my-auto py-4 text-center">
-          <div class="brutal-card-lime p-7 space-y-3">
-            <div class="text-4xl">🔥</div>
-            <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 text-xs font-mono-num text-[#ccff00] uppercase">Opzionale • 10 Minuti</span>
-            <h2 class="text-2xl font-black text-white">Vuoi fare l'EMOM flessioni?</h2>
-            <p class="text-sm text-zinc-400">Durata fissa 10 minuti. Ogni 2 minuti le flessioni aumentano di +1.</p>
+        <div class="screen-shell">
+          <div class="screen-body justify-center">
+            <div class="brutal-card-orange p-5 text-center space-y-2.5">
+              <div class="text-4xl">🔥</div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#FF5C00] uppercase">Opzionale • 10 Minuti</span>
+              <h2 class="text-2xl font-black text-white leading-tight">Vuoi fare l'EMOM flessioni?</h2>
+              <p class="text-xs font-medium text-[#A0A0A0]">Durata fissa 10 min. Ogni 2 minuti aumenta di +1 rep.</p>
+            </div>
           </div>
-          <div class="grid grid-cols-1 gap-3">
-            <button onclick="chooseEmom(true)" class="brutal-btn btn-lime w-full py-5 text-lg">SÌ, FALLO</button>
-            <button onclick="chooseEmom(false)" class="brutal-btn btn-dark w-full py-4 text-base text-zinc-300">NO, TERMINA</button>
+          <div class="screen-footer">
+            <button onclick="chooseEmom(true)" class="brutal-btn btn-green w-full py-3.5 text-base">SÌ, FALLO</button>
+            <button onclick="chooseEmom(false)" class="brutal-btn btn-dark w-full py-2.5 text-xs text-[#A0A0A0]">NO, TERMINA</button>
           </div>
         </div>
       `;
@@ -1411,34 +1517,35 @@
 
     function renderEmomConfig() {
       return `
-        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
-          <div class="space-y-4">
-            <div class="text-center space-y-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 text-xs font-mono-num text-[#ccff00] uppercase">EMOM 10 Minuti Fissi</span>
-              <h2 class="text-2xl font-black text-white">EMOM FLESSIONI</h2>
-            </div>
+        <div class="screen-shell">
+          <div class="text-center">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#FF5C00] uppercase">10 Minuti Fissi</span>
+            <h2 class="text-xl font-black text-white mt-0.5">EMOM FLESSIONI</h2>
+          </div>
 
-            <div class="brutal-card p-5 flex items-center justify-between gap-4">
+          <div class="screen-body justify-center gap-2.5">
+            <div class="brutal-card p-3 flex items-center justify-between gap-3">
               <div>
-                <div class="font-bold text-zinc-200 uppercase text-sm">Flessioni di partenza</div>
-                <div class="text-xs text-zinc-400">+1 rep ogni 2 minuti</div>
+                <div class="font-black text-white uppercase text-xs">Flessioni partenza</div>
+                <div class="text-[10px] font-medium text-[#A0A0A0]">+1 rep ogni 2 minuti</div>
               </div>
-              <input type="number" inputmode="numeric" min="1" value="${state.emomStartReps}" onchange="updateEmomField('reps', this.value)" class="brutal-input w-24 text-center text-2xl text-[#ccff00]" />
+              <input type="number" inputmode="numeric" min="1" value="${state.emomStartReps}" onchange="updateEmomField('reps', this.value)" class="brutal-input w-20 text-center text-xl text-[#B8FF01]" />
             </div>
 
-            <div class="brutal-card p-5 flex items-center justify-between gap-4">
-              <div class="font-bold text-zinc-200 uppercase text-sm">Carico di partenza (kg)</div>
-              <input type="number" step="0.5" inputmode="decimal" min="0" value="${state.emomWeight}" onchange="updateEmomField('weight', this.value)" class="brutal-input w-24 text-center text-2xl text-white" />
+            <div class="brutal-card p-3 flex items-center justify-between gap-3">
+              <div class="font-black text-white uppercase text-xs">Carico partenza (kg)</div>
+              <input type="number" step="0.5" inputmode="decimal" min="0" value="${state.emomWeight}" onchange="updateEmomField('weight', this.value)" class="brutal-input w-20 text-center text-xl" />
             </div>
 
-            <div class="brutal-card p-4 text-xs font-mono-num text-zinc-300 space-y-1">
-              <div class="text-[#ccff00] font-bold uppercase mb-1">Progressione prevista:</div>
-              <div>Min 1-2: ${state.emomStartReps} rep • Min 3-4: ${state.emomStartReps + 1} rep • Min 5-6: ${state.emomStartReps + 2} rep</div>
-              <div>Min 7-8: ${state.emomStartReps + 3} rep • Min 9-10: ${state.emomStartReps + 4} rep</div>
+            <div class="brutal-card-yellow p-3 text-[11px] font-mono-num font-bold text-white text-center">
+              <div class="uppercase font-black text-[#FFD600] mb-1">Progressione 10 min</div>
+              <div id="emom-progression">1-2m: ${state.emomStartReps} • 3-4m: ${state.emomStartReps + 1} • 5-6m: ${state.emomStartReps + 2} • 7-8m: ${state.emomStartReps + 3} • 9-10m: ${state.emomStartReps + 4}</div>
             </div>
           </div>
 
-          <button onclick="startEmom()" class="brutal-btn btn-lime w-full py-5 text-xl">▶ AVVIA EMOM 10m</button>
+          <div class="screen-footer">
+            <button onclick="startEmom()" class="brutal-btn btn-orange w-full py-3.5 text-base">▶ AVVIA EMOM 10m</button>
+          </div>
         </div>
       `;
     }
@@ -1446,29 +1553,31 @@
     function renderEmomRun() {
       const targetNow = getEmomRepsForMinute(state.emomCurrentMin);
       return `
-        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
-          <div class="text-center space-y-1">
-            <span id="emom-min-counter" class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 font-mono-num text-xs text-[#ccff00] font-bold uppercase">
-              MINUTO ${state.emomCurrentMin} / 10
+        <div class="screen-shell">
+          <div class="text-center">
+            <span id="emom-min-counter" class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] font-mono-num text-[11px] font-bold text-[#FF5C00] uppercase">
+              MIN ${state.emomCurrentMin} / 10
             </span>
-            <h2 id="emom-phase-badge" class="text-2xl font-black text-white uppercase pt-1">
-              ${state.timerPhase === 'prep' ? 'PREPARAZIONE — IN POSIZIONE' : `FAI ${targetNow} FLESSIONI`}
+            <h2 id="emom-phase-badge" class="text-xl font-black text-white uppercase mt-0.5">
+              ${state.timerPhase === 'prep' ? 'PREPARAZIONE' : `FAI ${targetNow} FLESSIONI`}
             </h2>
-            <p class="text-xs font-mono-num text-zinc-400">Carico: ${state.emomWeight} kg</p>
+            <p class="text-[11px] font-mono-num font-bold text-[#A0A0A0]">Carico: ${state.emomWeight} kg</p>
           </div>
 
-          <div class="brutal-card-lime p-8 text-center space-y-6 my-auto">
-            <div id="emom-timer-display" class="font-mono-num text-7xl font-black text-white">
-              ${state.timerPhase === 'prep' ? `00:0${state.timerRemaining}` : formatMMSS(state.emomSecInMin)}
-            </div>
-            <div class="w-full h-5 bg-zinc-800 rounded-full overflow-hidden border-2 border-zinc-600">
-              <div id="emom-progress-bar" class="h-full bg-[#ccff00] transition-all duration-300" style="width: 0%"></div>
+          <div class="screen-body justify-center">
+            <div class="brutal-card-orange p-6 text-center space-y-4">
+              <div id="emom-timer-display" class="font-mono-num big-timer font-black text-white">
+                ${state.timerPhase === 'prep' ? `00:0${state.timerRemaining}` : formatMMSS(state.emomSecInMin)}
+              </div>
+              <div class="w-full h-4 bg-[#232323] rounded-full overflow-hidden border-2 border-[#3A3A3A]">
+                <div id="emom-progress-bar" class="h-full bg-[#FF5C00] transition-all duration-300" style="width: 0%"></div>
+              </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <button onclick="togglePauseTimer()" class="brutal-btn btn-dark py-4 text-base">${state.timerPaused ? '▶ Riprendi' : '⏸ Pausa'}</button>
-            <button onclick="endEmomEarly()" class="brutal-btn btn-orange py-4 text-base">Termina →</button>
+          <div class="screen-footer grid grid-cols-2 gap-2">
+            <button onclick="togglePauseTimer()" class="brutal-btn btn-dark py-3 text-xs">${state.timerPaused ? '▶ Riprendi' : '⏸ Pausa'}</button>
+            <button onclick="endEmomEarly()" class="brutal-btn btn-orange py-3 text-xs">Termina →</button>
           </div>
         </div>
       `;
@@ -1476,110 +1585,99 @@
 
     function renderWorkoutSummary() {
       const ssHtml = state.supersets.map(ss => `
-        <div class="border-t border-zinc-800 pt-2">
-          <div class="text-xs font-black text-[#ccff00] uppercase">${ss.title} (${ss.sets} serie)</div>
+        <div class="border-t border-[#2E2E2E] pt-1">
+          <div class="text-[10px] font-black uppercase bg-[#FFD600] text-[#0A0A0A] inline-block px-1.5 rounded border border-black">${ss.title} (${ss.sets}x)</div>
           ${ss.exercises.map(e => `
-            <div class="flex justify-between text-xs text-zinc-300 py-0.5">
-              <span>${e.name}</span>
-              <span class="font-mono-num font-bold text-white">${e.reps} rep • ${e.weight} kg</span>
+            <div class="flex justify-between text-[11px] text-white py-0.5 leading-tight">
+              <span class="font-medium truncate pr-2">${e.name}</span>
+              <span class="font-mono-num font-black text-[#B8FF01] shrink-0">${e.reps}r • ${e.weight}kg</span>
             </div>
           `).join("")}
         </div>
       `).join("");
 
       return `
-        <div class="flex flex-col gap-4 pb-6">
-          <div id="workout-summary-card" class="brutal-card p-5 space-y-3 bg-[#141418]">
-            <div class="text-center">
-              <span class="inline-block px-3 py-1 rounded-full bg-[#ccff00] text-black font-black text-xs uppercase">HYBRIDO WORKOUT</span>
-              <h2 class="text-2xl font-black text-white mt-1">GIORNO ${state.day}</h2>
-              <p class="text-[11px] font-mono-num text-zinc-400">${new Date().toLocaleDateString("it-IT")}</p>
-            </div>
-            <div class="grid grid-cols-3 gap-2 text-center font-mono-num">
-              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
-                <div class="text-[10px] text-zinc-500 uppercase">Inizio</div>
-                <div class="text-base font-black text-white">${state.startTimeStr}</div>
+        <div class="screen-shell">
+          <div id="workout-summary-card" class="brutal-card-green p-3 space-y-2 summary-scroll bg-[#141414]">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded bg-[#B8FF01] text-[#0A0A0A] border border-black text-[9px] font-black uppercase">HYBRIDO WORKOUT</span>
+                <h2 class="text-lg font-black text-white leading-none mt-1">GIORNO ${state.day}</h2>
               </div>
-              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
-                <div class="text-[10px] text-zinc-500 uppercase">Fine</div>
-                <div class="text-base font-black text-white">${state.endTimeStr}</div>
-              </div>
-              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
-                <div class="text-[10px] text-zinc-500 uppercase">Durata</div>
-                <div class="text-base font-black text-[#ccff00]">${getDurationMinutes()}m</div>
+              <div class="text-right font-mono-num text-[10px] font-bold text-[#A0A0A0]">
+                <div>${new Date().toLocaleDateString("it-IT")}</div>
+                <div>${state.startTimeStr}–${state.endTimeStr} (${getDurationMinutes()}m)</div>
               </div>
             </div>
-            <div class="text-xs flex justify-between text-zinc-300">
-              <span>Riscaldamento corda:</span>
-              <span class="font-mono-num font-bold text-white">${state.warmupCompleted ? `${state.warmupMinutes} min` : "Saltato"}</span>
+            <div class="text-[11px] flex justify-between font-bold text-white border-t border-[#2E2E2E] pt-1">
+              <span>Corda: <span class="text-[#B8FF01]">${state.warmupCompleted ? `${state.warmupMinutes}m` : "Saltato"}</span></span>
+              <span>EMOM: <span class="text-[#FF5C00]">${state.emomDone ? `10m (${state.emomStartReps}r/${state.emomWeight}kg)` : "No"}</span></span>
             </div>
             ${ssHtml}
-            <div class="border-t border-zinc-800 pt-2 flex justify-between text-xs text-zinc-300">
-              <span>EMOM Flessioni:</span>
-              <span class="font-mono-num font-bold text-white">${state.emomDone ? `10m • start ${state.emomStartReps} (${state.emomWeight}kg)` : "No"}</span>
-            </div>
           </div>
 
-          <div class="brutal-card p-4 space-y-3">
-            <label class="block text-xs font-black uppercase text-zinc-400 text-center">Come ti sei sentito?</label>
-            <div class="grid grid-cols-5 gap-2">
+          <div class="brutal-card p-2 space-y-1.5 shrink-0">
+            <div class="grid grid-cols-5 gap-1.5">
               ${EMOJIS.map(e => `
-                <button onclick="selectRating(${e.val}, '${e.icon}')" class="emoji-btn brutal-btn btn-dark py-3 text-2xl ${state.rating === e.val ? 'selected' : ''}">${e.icon}</button>
+                <button onclick="selectRating(${e.val}, '${e.icon}')" class="emoji-btn brutal-btn btn-dark min-h-[36px] py-1 text-lg ${state.rating === e.val ? 'selected' : ''}">${e.icon}</button>
               `).join("")}
             </div>
-            <textarea rows="2" oninput="updateNotes(this.value)" placeholder="Note opzionali..." class="brutal-input text-sm font-normal">${state.notes}</textarea>
+            <input type="text" oninput="updateNotes(this.value)" placeholder="Note opzionali..." value="${state.notes}" class="brutal-input text-xs py-1 min-h-[34px] font-normal" />
           </div>
 
-          <div class="space-y-2.5">
-            <button onclick="saveWorkoutToSheets()" class="brutal-btn btn-lime w-full py-4 text-base">SALVA SU GOOGLE SHEETS</button>
-            <div id="workout-sheets-status" class="text-xs text-center min-h-[16px]"></div>
-            <button onclick="downloadScreenshot('workout-summary-card', 'hybrido_workout_${state.day}')" class="brutal-btn btn-cyan w-full py-3.5 text-sm">📸 Scarica Screenshot</button>
-            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-3 text-xs text-zinc-300">↺ Torna alla Home</button>
+          <div class="screen-footer">
+            <div id="workout-sheets-status" class="text-[11px] text-center empty:hidden"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="downloadScreenshot('workout-summary-card', 'hybrido_workout_${state.day}')" class="brutal-btn btn-cyan py-2.5 text-xs">📸 PNG</button>
+              <button onclick="saveWorkoutToSheets()" class="brutal-btn btn-green py-2.5 text-xs">📤 SHEETS</button>
+            </div>
+            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-2 text-xs text-[#A0A0A0]">↺ Home</button>
           </div>
         </div>
       `;
     }
 
-    // --- RUN VIEWS ---
+    // --- RUN VIEWS (DARK 100dvh COMPACT) ---
     function renderRunSetup() {
       return `
-        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
-          <div class="space-y-4">
-            <div class="text-center space-y-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 text-xs font-mono-num text-[#00e5ff] uppercase">Hybrido Run</span>
-              <h2 class="text-3xl font-black text-white">IMPOSTA CORSA</h2>
-            </div>
-
-            <div class="brutal-card-cyan p-5 space-y-4">
-              <div class="flex items-end justify-between">
-                <span class="text-sm font-bold text-zinc-300 uppercase">Distanza obiettivo</span>
-                <span id="run-km-label" class="font-mono-num text-4xl font-black text-[#00e5ff]">${state.runTargetKm.toFixed(1)} km</span>
-              </div>
-              <input type="range" min="1" max="21" step="0.5" value="${state.runTargetKm}" oninput="updateRunSetup('km', this.value)" class="hybrido-slider cyan-thumb" />
-              <div class="flex justify-between font-mono-num text-xs text-zinc-500"><span>1 km</span><span>5 km</span><span>10 km</span><span>21 km</span></div>
-            </div>
-
-            <div class="brutal-card p-5 space-y-3">
-              <span class="block text-sm font-bold text-zinc-300 uppercase">Passo medio target (min/km)</span>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-[11px] text-zinc-400 uppercase mb-1">Minuti</label>
-                  <input type="number" inputmode="numeric" min="2" max="20" value="${state.runTargetPaceMin}" onchange="updateRunSetup('paceMin', this.value)" class="brutal-input text-center text-2xl text-[#00e5ff]" />
-                </div>
-                <div>
-                  <label class="block text-[11px] text-zinc-400 uppercase mb-1">Secondi</label>
-                  <input type="number" inputmode="numeric" min="0" max="59" value="${state.runTargetPaceSec}" onchange="updateRunSetup('paceSec', this.value)" class="brutal-input text-center text-2xl text-[#00e5ff]" />
-                </div>
-              </div>
-              <p class="text-xs text-zinc-400 text-center pt-1">
-                Preparazione di <strong class="text-white">30 secondi</strong> • Voce automatica ogni <strong class="text-white">500 m</strong>.
-              </p>
-            </div>
+        <div class="screen-shell">
+          <div class="text-center">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#00E5FF] uppercase">Hybrido Run</span>
+            <h2 class="text-xl font-black text-white mt-0.5">IMPOSTA CORSA</h2>
           </div>
 
-          <div class="space-y-3">
-            <button onclick="startRunPrep()" class="brutal-btn btn-cyan w-full py-5 text-xl">▶ INIZIA CORSA</button>
-            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-3.5 text-sm text-zinc-300">← Torna alla Home</button>
+          <div class="screen-body justify-center gap-2.5">
+            <div class="brutal-card-cyan p-3.5 space-y-2.5">
+              <div class="flex items-end justify-between">
+                <span class="text-xs font-black uppercase text-[#A0A0A0]">Obiettivo</span>
+                <span id="run-km-label" class="font-mono-num text-3xl font-black text-[#00E5FF]">${state.runTargetKm.toFixed(1)} km</span>
+              </div>
+              <input type="range" min="1" max="21" step="0.5" value="${state.runTargetKm}" oninput="updateRunSetup('km', this.value)" class="hybrido-slider cyan-thumb" />
+              <div class="flex justify-between font-mono-num text-[10px] font-bold text-[#A0A0A0]"><span>1 km</span><span>5 km</span><span>10 km</span><span>21 km</span></div>
+            </div>
+
+            <div class="brutal-card p-3 space-y-2">
+              <span class="block text-xs font-black text-white uppercase">Passo medio target (min/km)</span>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-[#A0A0A0] uppercase mb-0.5">Min</label>
+                  <input type="number" inputmode="numeric" min="2" max="20" value="${state.runTargetPaceMin}" onchange="updateRunSetup('paceMin', this.value)" class="brutal-input text-center text-xl py-1" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-[#A0A0A0] uppercase mb-0.5">Sec</label>
+                  <input type="number" inputmode="numeric" min="0" max="59" value="${state.runTargetPaceSec}" onchange="updateRunSetup('paceSec', this.value)" class="brutal-input text-center text-xl py-1" />
+                </div>
+              </div>
+            </div>
+
+            <button onclick="toggleRunVoice()" class="brutal-btn ${state.runVoiceEnabled ? 'btn-yellow' : 'btn-dark'} w-full py-2 text-xs">
+              ${state.runVoiceEnabled ? "🔊 Voce ogni 500m: ON" : "🔇 Voce ogni 500m: OFF"}
+            </button>
+          </div>
+
+          <div class="screen-footer">
+            <button onclick="startRunPrep()" class="brutal-btn btn-cyan w-full py-3.5 text-base">▶ START (30s Prep)</button>
+            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-2 text-xs text-[#A0A0A0]">← Home</button>
           </div>
         </div>
       `;
@@ -1587,63 +1685,73 @@
 
     function renderRunPrep() {
       return `
-        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
-          <div class="text-center space-y-1">
-            <span class="inline-block px-3 py-1 rounded-full bg-[#ff5f1f] text-black font-black text-xs uppercase">Preparazione GPS</span>
-            <h2 class="text-2xl font-black text-white">PRONTO A PARTIRE</h2>
+        <div class="screen-shell">
+          <div class="text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#FFD600] border-2 border-black text-[#0A0A0A] font-black text-xs uppercase">Preparazione GPS</span>
+            <h2 class="text-xl font-black text-white mt-1">PRONTO A PARTIRE</h2>
           </div>
 
-          <div class="brutal-card-cyan p-8 text-center space-y-6 my-auto">
-            <div id="run-prep-display" class="font-mono-num text-8xl font-black text-white">${state.timerRemaining}</div>
-            <div class="w-full h-5 bg-zinc-800 rounded-full overflow-hidden border-2 border-zinc-600">
-              <div id="run-prep-bar" class="h-full bg-[#00e5ff] transition-all duration-300" style="width: 0%"></div>
+          <div class="screen-body justify-center">
+            <div class="brutal-card-cyan p-6 text-center space-y-4">
+              <div id="run-prep-display" class="font-mono-num big-timer font-black text-white">${state.timerRemaining}</div>
+              <div class="w-full h-4 bg-[#232323] rounded-full overflow-hidden border-2 border-[#3A3A3A]">
+                <div id="run-prep-bar" class="h-full bg-[#00E5FF] transition-all duration-300" style="width: 0%"></div>
+              </div>
             </div>
           </div>
 
-          <button onclick="skipRunPrep()" class="brutal-btn btn-lime w-full py-4 text-base">Salta Preparazione → VIA!</button>
+          <div class="screen-footer">
+            <button onclick="skipRunPrep()" class="brutal-btn btn-green w-full py-3.5 text-sm">Salta Prep → VIA!</button>
+          </div>
         </div>
       `;
     }
 
     function renderRunActive() {
       return `
-        <div class="flex flex-col gap-4 flex-1 justify-between py-2">
-          <div class="flex items-center justify-between">
-            <span id="run-gps-badge" class="text-[11px] font-mono-num px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-300">${state.runGpsStatus}</span>
-            <button onclick="toggleRunVoice()" class="brutal-btn btn-dark px-3 py-1.5 text-xs">
-              ${state.runVoiceEnabled ? "🔊 Voce ON" : "🔇 Voce OFF"}
+        <div class="screen-shell">
+          <div class="flex items-center justify-between gap-2">
+            <span id="run-gps-badge" class="text-[10px] font-mono-num font-bold px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#2E2E2E] text-[#00E5FF] truncate">${state.runGpsStatus}</span>
+            <button onclick="toggleRunVoice()" class="brutal-btn btn-dark px-2.5 min-h-[32px] py-0 text-[11px] shrink-0">
+              ${state.runVoiceEnabled ? "🔊 ON" : "🔇 OFF"}
             </button>
           </div>
 
-          <div class="brutal-card-cyan p-6 text-center space-y-2">
-            <div class="text-xs font-mono-num uppercase text-[#00e5ff] font-bold">Distanza (Obiettivo ${state.runTargetKm.toFixed(1)} km)</div>
-            <div class="font-mono-num text-7xl font-black text-white leading-none">
-              <span id="run-dist">0.00</span> <span class="text-xl text-zinc-400">km</span>
+          <div class="screen-body justify-center gap-2">
+            <div class="brutal-card-cyan p-3.5 text-center space-y-1.5">
+              <div class="text-[10px] font-mono-num font-bold uppercase text-[#A0A0A0]">Distanza / ${state.runTargetKm.toFixed(1)} km</div>
+              <div class="font-mono-num big-timer font-black text-white">
+                <span id="run-dist">0.00</span><span class="text-lg text-[#00E5FF] ml-1">km</span>
+              </div>
+              <div class="w-full h-3.5 bg-[#232323] rounded-full overflow-hidden border border-[#3A3A3A]">
+                <div id="run-progress-bar" class="h-full bg-[#00E5FF] transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="pt-0.5"><span id="run-pace-cmp"></span></div>
             </div>
-            <div class="w-full h-4 bg-zinc-800 rounded-full overflow-hidden border-2 border-zinc-600 mt-3">
-              <div id="run-progress-bar" class="h-full bg-[#00e5ff] transition-all duration-300" style="width: 0%"></div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div class="brutal-card p-2.5 text-center">
+                <div class="text-[10px] font-mono-num font-bold uppercase text-[#A0A0A0]">Tempo</div>
+                <div id="run-time" class="font-mono-num text-2xl font-black text-white">00:00</div>
+              </div>
+              <div class="brutal-card-green p-2.5 text-center">
+                <div class="text-[10px] font-mono-num font-bold uppercase text-[#A0A0A0]">Passo Medio</div>
+                <div id="run-avg-pace" class="font-mono-num text-2xl font-black text-[#B8FF01]">--:--</div>
+              </div>
             </div>
-            <div id="run-pace-cmp" class="text-xs font-mono-num font-bold text-zinc-400 pt-1"></div>
+
+            <div class="brutal-card px-3 py-1.5 flex items-center justify-between text-[11px] font-mono-num">
+              <span class="font-bold uppercase text-[#A0A0A0]">Ultimo 500m</span>
+              <span id="run-last-split" class="font-black text-white">Nessuno</span>
+            </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <div class="brutal-card p-4 text-center">
-              <div class="text-[11px] font-mono-num uppercase text-zinc-400">Tempo</div>
-              <div id="run-time" class="font-mono-num text-3xl font-black text-white mt-1">00:00</div>
+          <div class="screen-footer">
+            <button onclick="simulate500m()" class="brutal-btn btn-dark w-full py-2 min-h-[34px] text-[11px] text-[#00E5FF]">🧪 Simula +500m</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="toggleRunPause()" class="brutal-btn btn-yellow py-3 text-xs">${state.runPaused ? "▶ Riprendi" : "⏸ Pausa"}</button>
+              <button onclick="finishRun()" class="brutal-btn btn-orange py-3 text-xs">Termina</button>
             </div>
-            <div class="brutal-card p-4 text-center">
-              <div class="text-[11px] font-mono-num uppercase text-zinc-400">Passo Medio</div>
-              <div id="run-avg-pace" class="font-mono-num text-3xl font-black text-[#ccff00] mt-1">--:--</div>
-            </div>
-          </div>
-
-          <button onclick="simulate500m()" class="brutal-btn btn-dark w-full py-2.5 text-xs text-zinc-400">
-            🧪 Simula +500m (test voce & split)
-          </button>
-
-          <div class="grid grid-cols-2 gap-3">
-            <button onclick="toggleRunPause()" class="brutal-btn btn-dark py-4 text-base">${state.runPaused ? "▶ Riprendi" : "⏸ Pausa"}</button>
-            <button onclick="finishRun()" class="brutal-btn btn-orange py-4 text-base">Termina corsa</button>
           </div>
         </div>
       `;
@@ -1656,58 +1764,64 @@
 
       const splitsHtml = state.runSplits.length
         ? state.runSplits.map(s => `
-            <div class="flex justify-between text-xs font-mono-num text-zinc-300 border-t border-zinc-800 pt-1">
-              <span>${(s.distM / 1000).toFixed(1)} km</span>
-              <span class="text-white font-bold">${formatMMSS(s.totalSec)} • ${formatPace(s.avgPaceSecPerKm)}/km</span>
+            <div class="flex justify-between text-[11px] font-mono-num text-white border-t border-[#2E2E2E] pt-0.5">
+              <span class="font-bold text-[#A0A0A0]">${(s.distM / 1000).toFixed(1)} km</span>
+              <span class="font-black text-[#00E5FF]">${formatMMSS(s.totalSec)} • ${formatPace(s.avgPaceSecPerKm)}/km</span>
             </div>
           `).join("")
-        : `<div class="text-xs text-zinc-500">Nessuno split da 500m registrato.</div>`;
+        : `<div class="text-[11px] font-medium text-[#A0A0A0]">Nessuno split registrato.</div>`;
 
       return `
-        <div class="flex flex-col gap-4 pb-6">
-          <div id="run-summary-card" class="brutal-card-cyan p-5 space-y-3 bg-[#141418]">
-            <div class="text-center">
-              <span class="inline-block px-3 py-1 rounded-full bg-[#00e5ff] text-black font-black text-xs uppercase">HYBRIDO RUN</span>
-              <h2 class="text-4xl font-black font-mono-num text-white mt-2">${km.toFixed(2)} <span class="text-xl text-zinc-400">km</span></h2>
-              <p class="text-[11px] font-mono-num text-zinc-400">${new Date().toLocaleDateString("it-IT")} • ${state.startTimeStr} - ${state.endTimeStr}</p>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 text-center font-mono-num">
-              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
-                <div class="text-[10px] text-zinc-500 uppercase">Tempo</div>
-                <div class="text-base font-black text-white">${formatMMSS(state.runElapsedSec)}</div>
+        <div class="screen-shell">
+          <div id="run-summary-card" class="brutal-card-cyan p-3 space-y-2 summary-scroll bg-[#141414]">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded bg-[#00E5FF] text-[#0A0A0A] border border-black text-[9px] font-black uppercase">HYBRIDO RUN</span>
+                <h2 class="text-2xl font-black font-mono-num text-white leading-none mt-1">${km.toFixed(2)} <span class="text-sm text-[#00E5FF]">km</span></h2>
               </div>
-              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
-                <div class="text-[10px] text-zinc-500 uppercase">Passo Medio</div>
-                <div class="text-base font-black text-[#ccff00]">${formatPace(avgPaceSec)}</div>
-              </div>
-              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
-                <div class="text-[10px] text-zinc-500 uppercase">Target</div>
-                <div class="text-base font-black text-[#00e5ff]">${formatPace(targetPaceSec)}</div>
+              <div class="text-right font-mono-num text-[10px] font-bold text-[#A0A0A0]">
+                <div>${new Date().toLocaleDateString("it-IT")}</div>
+                <div>${state.startTimeStr}–${state.endTimeStr}</div>
               </div>
             </div>
 
-            <div class="space-y-1 pt-1">
-              <div class="text-[11px] font-black uppercase text-zinc-400">Split ogni 500m</div>
+            <div class="grid grid-cols-3 gap-1.5 text-center font-mono-num">
+              <div class="bg-[#1A1A1A] rounded-lg p-1.5 border border-[#2E2E2E]">
+                <div class="text-[9px] font-bold uppercase text-[#A0A0A0]">Tempo</div>
+                <div class="text-sm font-black text-white">${formatMMSS(state.runElapsedSec)}</div>
+              </div>
+              <div class="bg-[#1A1A1A] rounded-lg p-1.5 border border-[#B8FF01]">
+                <div class="text-[9px] font-bold uppercase text-[#A0A0A0]">Passo</div>
+                <div class="text-sm font-black text-[#B8FF01]">${formatPace(avgPaceSec)}</div>
+              </div>
+              <div class="bg-[#1A1A1A] rounded-lg p-1.5 border border-[#2E2E2E]">
+                <div class="text-[9px] font-bold uppercase text-[#A0A0A0]">Target</div>
+                <div class="text-sm font-black text-white">${formatPace(targetPaceSec)}</div>
+              </div>
+            </div>
+
+            <div class="space-y-0.5">
+              <div class="text-[10px] font-bold uppercase text-[#A0A0A0]">Split 500m</div>
               ${splitsHtml}
             </div>
           </div>
 
-          <div class="brutal-card p-4 space-y-3">
-            <label class="block text-xs font-black uppercase text-zinc-400 text-center">Come ti sei sentito?</label>
-            <div class="grid grid-cols-5 gap-2">
+          <div class="brutal-card p-2 space-y-1.5 shrink-0">
+            <div class="grid grid-cols-5 gap-1.5">
               ${EMOJIS.map(e => `
-                <button onclick="selectRating(${e.val}, '${e.icon}')" class="emoji-btn brutal-btn btn-dark py-3 text-2xl ${state.rating === e.val ? 'selected' : ''}">${e.icon}</button>
+                <button onclick="selectRating(${e.val}, '${e.icon}')" class="emoji-btn brutal-btn btn-dark min-h-[36px] py-1 text-lg ${state.rating === e.val ? 'selected' : ''}">${e.icon}</button>
               `).join("")}
             </div>
-            <textarea rows="2" oninput="updateNotes(this.value)" placeholder="Note opzionali..." class="brutal-input text-sm font-normal">${state.notes}</textarea>
+            <input type="text" oninput="updateNotes(this.value)" placeholder="Note opzionali..." value="${state.notes}" class="brutal-input text-xs py-1 min-h-[34px] font-normal" />
           </div>
 
-          <div class="space-y-2.5">
-            <button onclick="downloadScreenshot('run-summary-card', 'hybrido_run')" class="brutal-btn btn-cyan w-full py-4 text-base">📸 Scarica Screenshot</button>
-            <button onclick="saveRunToSheets()" class="brutal-btn btn-lime w-full py-4 text-base">SALVA SU GOOGLE SHEETS</button>
-            <div id="run-sheets-status" class="text-xs text-center min-h-[16px]"></div>
-            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-3 text-xs text-zinc-300">↺ Torna alla Home</button>
+          <div class="screen-footer">
+            <div id="run-sheets-status" class="text-[11px] text-center empty:hidden"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="downloadScreenshot('run-summary-card', 'hybrido_run')" class="brutal-btn btn-cyan py-2.5 text-xs">📸 PNG</button>
+              <button onclick="saveRunToSheets()" class="brutal-btn btn-green py-2.5 text-xs">📤 SHEETS</button>
+            </div>
+            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-2 text-xs text-[#A0A0A0]">↺ Home</button>
           </div>
         </div>
       `;
