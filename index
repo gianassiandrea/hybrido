@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HYBRIDO — Workout & Run Tracker</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas CDN for summary screenshots -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --surface: #141418;
+      --surface-2: #1e1e24;
+      --accent-lime: #ccff00;
+      --accent-orange: #ff5f1f;
+      --accent-cyan: #00e5ff;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Neo-Brutalist Hard Borders & Shadows */
+    .brutal-card {
+      background: var(--surface);
+      border: 3px solid #2e2e36;
+      border-radius: 14px;
+      box-shadow: 5px 5px 0px #000000;
+    }
+
+    .brutal-card-lime {
+      background: var(--surface);
+      border: 3px solid var(--accent-lime);
+      border-radius: 14px;
+      box-shadow: 5px 5px 0px var(--accent-lime);
+    }
+
+    .brutal-card-orange {
+      background: var(--surface);
+      border: 3px solid var(--accent-orange);
+      border-radius: 14px;
+      box-shadow: 5px 5px 0px var(--accent-orange);
+    }
+
+    .brutal-card-cyan {
+      background: var(--surface);
+      border: 3px solid var(--accent-cyan);
+      border-radius: 14px;
+      box-shadow: 5px 5px 0px var(--accent-cyan);
+    }
+
+    .brutal-btn {
+      border: 3px solid #000;
+      border-radius: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      box-shadow: 4px 4px 0px #000;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      cursor: pointer;
+    }
+
+    .brutal-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #000;
+    }
+
+    .btn-lime {
+      background: var(--accent-lime);
+      color: #0a0a0c;
+      border-color: #000;
+      box-shadow: 4px 4px 0px #4d6100;
+    }
+
+    .btn-orange {
+      background: var(--accent-orange);
+      color: #0a0a0c;
+      border-color: #000;
+      box-shadow: 4px 4px 0px #7a2605;
+    }
+
+    .btn-cyan {
+      background: var(--accent-cyan);
+      color: #0a0a0c;
+      border-color: #000;
+      box-shadow: 4px 4px 0px #005b66;
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text-main);
+      border: 3px solid #3f3f4a;
+      box-shadow: 4px 4px 0px #000;
+    }
+
+    .brutal-input {
+      background: #0e0e12;
+      color: var(--text-main);
+      border: 2px solid #3f3f4a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      width: 100%;
+      outline: none;
+    }
+
+    .brutal-input:focus {
+      border-color: var(--accent-lime);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].hybrido-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      background: #23232b;
+      border: 2px solid #444452;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].hybrido-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      background: var(--accent-lime);
+      border: 3px solid #000;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #000;
+    }
+
+    input[type="range"].hybrido-slider.cyan-thumb::-webkit-slider-thumb {
+      background: var(--accent-cyan);
+    }
+
+    input[type="range"].hybrido-slider::-moz-range-thumb {
+      width: 34px;
+      height: 34px;
+      background: var(--accent-lime);
+      border: 3px solid #000;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #000;
+    }
+
+    .emoji-btn {
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .emoji-btn.selected {
+      background: var(--accent-lime);
+      border-color: #000;
+      transform: scale(1.08);
+      box-shadow: 4px 4px 0px #4d6100;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="w-full max-w-lg mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+    <button onclick="goHomeConfirm()" class="flex items-center gap-2 text-left">
+      <div class="w-10 h-10 rounded-lg bg-[#ccff00] border-2 border-black flex items-center justify-center font-black text-black text-xl shadow-[3px_3px_0px_#4d6100]">
+        H
+      </div>
+      <div>
+        <h1 class="font-bold text-xl leading-none tracking-tight text-white">HYBRIDO</h1>
+        <p id="header-subtitle" class="text-[11px] text-zinc-400 font-mono-num uppercase tracking-wider mt-0.5">Workout & Run</p>
+      </div>
+    </button>
+    <button onclick="openSettings()" aria-label="Impostazioni Google Sheets" class="brutal-btn btn-dark px-3 py-2 text-lg leading-none">
+      ⚙️
+    </button>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="app" class="w-full max-w-lg mx-auto px-4 py-3 flex-1 flex flex-col justify-between">
+    <!-- Dynamic views injected here -->
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl border-2 border-black bg-[#ccff00] text-black font-extrabold text-sm shadow-[4px_4px_0px_#000] text-center max-w-[90vw]"></div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4">
+    <div class="brutal-card w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold text-[#ccff00]">IMPOSTAZIONI</h2>
+        <button onclick="closeSettings()" class="brutal-btn btn-dark px-3 py-1 text-sm">✕</button>
+      </div>
+      <div class="space-y-2">
+        <label class="block text-sm font-bold text-zinc-300">URL Google Apps Script (Web App)</label>
+        <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="brutal-input text-xs" />
+        <p class="text-xs text-zinc-400">
+          Salvato in locale sul dispositivo. Usato per registrare sia gli allenamenti sia le corse su Google Sheets tramite POST JSON.
+        </p>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button onclick="saveSettings()" class="brutal-btn btn-lime flex-1 py-3 text-sm">Salva URL</button>
+        <button onclick="closeSettings()" class="brutal-btn btn-dark py-3 px-4 text-sm">Annulla</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATI ESATTI DELLA SCHEDA (Giorno A & Giorno B)
+    // =========================================================================
+    const WORKOUT_DATA = {
+      A: {
+        name: "GIORNO A",
+        accent: "lime",
+        supersets: [
+          {
+            id: "A1",
+            title: "Superserie 1",
+            sets: 4,
+            exercises: [
+              { name: "Panca piana bilanciere", reps: 8, note: "", weight: 30 },
+              { name: "Tirata alle parallele da terra", reps: 10, note: "", weight: 0 }
+            ]
+          },
+          {
+            id: "A2",
+            title: "Superserie 2",
+            sets: 3,
+            exercises: [
+              { name: "Squat", reps: 8, note: "", weight: 10 },
+              { name: "Deep parallele", reps: 6, note: "", weight: 0 }
+            ]
+          },
+          {
+            id: "A3",
+            title: "Superserie 3",
+            sets: 3,
+            exercises: [
+              { name: "Affondi alternati", reps: 15, note: "per gamba", weight: 6 },
+              { name: "Leg raise", reps: 8, note: "", weight: 0 }
+            ]
+          }
+        ]
+      },
+      B: {
+        name: "GIORNO B",
+        accent: "orange",
+        supersets: [
+          {
+            id: "B1",
+            title: "Superserie 1",
+            sets: 3,
+            exercises: [
+              { name: "Tirata alle parallele da terra", reps: 10, note: "", weight: 0 },
+              { name: "Military press manubri seduto", reps: 8, note: "", weight: 20 }
+            ]
+          },
+          {
+            id: "B2",
+            title: "Superserie 2",
+            sets: 3,
+            exercises: [
+              { name: "Panca piana bilanciere", reps: 8, note: "", weight: 30 },
+              { name: "Squat", reps: 8, note: "", weight: 10 }
+            ]
+          },
+          {
+            id: "B3",
+            title: "Superserie 3",
+            sets: 3,
+            exercises: [
+              { name: "Affondi inversi", reps: 12, note: "per gamba", weight: 0 },
+              { name: "French press manubri", reps: 10, note: "", weight: 15 }
+            ]
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEY_URL = "hybrido_gas_url";
+    const EMOJIS = [
+      { val: 1, icon: "😫" },
+      { val: 2, icon: "😐" },
+      { val: 3, icon: "🙂" },
+      { val: 4, icon: "💪" },
+      { val: 5, icon: "🔥" }
+    ];
+
+    // =========================================================================
+    // STATO GLOBALE
+    // =========================================================================
+    let state = {
+      screen: "home",
+      // Workout state
+      day: null,
+      startTime: null,
+      startTimeStr: "",
+      endTime: null,
+      endTimeStr: "",
+      warmupMinutes: 3,
+      warmupCompleted: false,
+      supersets: [],
+      currentSSIndex: 0,
+      currentSet: 1,
+      emomDone: false,
+      emomStartReps: 5,
+      emomWeight: 0,
+      emomCurrentMin: 1,
+      emomSecInMin: 60,
+      // Common summary state
+      rating: null,
+      ratingEmoji: "",
+      notes: "",
+      // Timer internals
+      timerPhase: "idle", // idle | prep | active
+      timerRemaining: 0,
+      timerTotal: 0,
+      timerPaused: false,
+      // Run state
+      runTargetKm: 5.0,
+      runTargetPaceMin: 6,
+      runTargetPaceSec: 30,
+      runDistanceMeters: 0,
+      runElapsedSec: 0,
+      runPaused: false,
+      runVoiceEnabled: true,
+      runLastSplitMeter: 0,
+      runSplits: [], // [{ distM, totalSec, avgPaceSecPerKm }]
+      runLastPos: null,
+      runGpsStatus: "In attesa GPS...",
+      runCurrentSpeedMs: 0
+    };
+
+    let activeInterval = null;
+    let runWatchId = null;
+    let runInterval = null;
+    let wakeLock = null;
+    let audioCtx = null;
+
+    // =========================================================================
+    // WAKE LOCK API (schermo sempre acceso)
+    // =========================================================================
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator) {
+          wakeLock = await navigator.wakeLock.request("screen");
+        }
+      } catch (e) {
+        console.warn("WakeLock non disponibile:", e);
+      }
+    }
+
+    function releaseWakeLock() {
+      if (wakeLock) {
+        wakeLock.release().catch(() => {});
+        wakeLock = null;
+      }
+    }
+
+    // =========================================================================
+    // WEB AUDIO API (BEEP) & SPEECH SYNTHESIS (VOCE ITALIANA)
+    // =========================================================================
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playBeep(freq = 880, duration = 0.14, type = "square", volume = 0.18) {
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        console.warn("Audio non disponibile:", e);
+      }
+    }
+
+    function playStartChime() {
+      playBeep(1046, 0.12, "square", 0.22);
+      setTimeout(() => playBeep(1318, 0.24, "square", 0.25), 160);
+    }
+
+    function speakItalian(text) {
+      if (!state.runVoiceEnabled || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "it-IT";
+        utter.rate = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.warn("SpeechSynthesis error:", e);
+      }
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function formatHHMM(date) {
+      return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function formatPace(secPerKm) {
+      if (!secPerKm || !isFinite(secPerKm) || secPerKm <= 0 || secPerKm > 3600) return "--:--";
+      const total = Math.round(secPerKm);
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function clearAllTimers() {
+      if (activeInterval) {
+        clearInterval(activeInterval);
+        activeInterval = null;
+      }
+      if (runInterval) {
+        clearInterval(runInterval);
+        runInterval = null;
+      }
+      if (runWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(runWatchId);
+        runWatchId = null;
+      }
+    }
+
+    function showToast(msg, duration = 2600) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), duration);
+    }
+
+    function goHomeConfirm() {
+      clearAllTimers();
+      releaseWakeLock();
+      state.screen = "home";
+      render();
+    }
+
+    function openSettings() {
+      document.getElementById("gas-url-input").value = localStorage.getItem(STORAGE_KEY_URL) || "";
+      document.getElementById("settings-modal").classList.remove("hidden");
+    }
+
+    function closeSettings() {
+      document.getElementById("settings-modal").classList.add("hidden");
+    }
+
+    function saveSettings() {
+      const val = document.getElementById("gas-url-input").value.trim();
+      localStorage.setItem(STORAGE_KEY_URL, val);
+      closeSettings();
+      showToast("URL Google Sheets salvato!");
+    }
+
+    async function downloadScreenshot(elementId, filenamePrefix) {
+      const el = document.getElementById(elementId);
+      if (!el || typeof html2canvas === "undefined") {
+        showToast("html2canvas non disponibile.");
+        return;
+      }
+      try {
+        showToast("Generazione screenshot...", 1500);
+        const canvas = await html2canvas(el, {
+          backgroundColor: "#0a0a0c",
+          scale: 2
+        });
+        const link = document.createElement("a");
+        link.download = `${filenamePrefix}_${new Date().toISOString().slice(0, 10)}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } catch (e) {
+        showToast("Errore nella creazione dello screenshot.");
+      }
+    }
+
+    async function postToSheets(payload, statusElId) {
+      const url = localStorage.getItem(STORAGE_KEY_URL);
+      const statusEl = document.getElementById(statusElId);
+      if (!url) {
+        if (statusEl) {
+          statusEl.textContent = "Configura prima l'URL dello script nelle Impostazioni (⚙️).";
+          statusEl.className = "text-xs font-bold text-[#ff5f1f] text-center";
+        }
+        openSettings();
+        return;
+      }
+      if (statusEl) {
+        statusEl.textContent = "Invio in corso...";
+        statusEl.className = "text-xs font-bold text-[#ccff00] text-center";
+      }
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (statusEl) {
+          statusEl.textContent = "✓ Salvato su Google Sheets!";
+          statusEl.className = "text-sm font-black text-[#ccff00] text-center";
+        }
+        showToast("Dati inviati a Google Sheets!");
+      } catch (e) {
+        if (statusEl) {
+          statusEl.textContent = "Errore di rete durante l'invio.";
+          statusEl.className = "text-xs font-bold text-[#ff5f1f] text-center";
+        }
+      }
+    }
+
+    // =========================================================================
+    // ALLENARMI (WORKOUT) LOGIC
+    // =========================================================================
+    function goWorkoutSelect() {
+      initAudio();
+      state.screen = "workout_select";
+      render();
+    }
+
+    function startDay(dayKey) {
+      initAudio();
+      clearAllTimers();
+      requestWakeLock();
+      const now = new Date();
+      state.day = dayKey;
+      state.startTime = now;
+      state.startTimeStr = formatHHMM(now);
+      state.endTime = null;
+      state.endTimeStr = "";
+      state.warmupMinutes = 3;
+      state.warmupCompleted = false;
+      state.supersets = JSON.parse(JSON.stringify(WORKOUT_DATA[dayKey].supersets));
+      state.currentSSIndex = 0;
+      state.currentSet = 1;
+      state.emomDone = false;
+      state.emomStartReps = 5;
+      state.emomWeight = 0;
+      state.rating = null;
+      state.ratingEmoji = "";
+      state.notes = "";
+      state.timerPhase = "idle";
+      state.timerPaused = false;
+      state.screen = "warmup";
+      render();
+    }
+
+    function updateWarmupSlider(val) {
+      state.warmupMinutes = parseInt(val, 10);
+      const el = document.getElementById("warmup-min-label");
+      if (el) el.textContent = `${state.warmupMinutes} min`;
+    }
+
+    function startWarmupTimer() {
+      initAudio();
+      clearAllTimers();
+      state.timerPhase = "prep";
+      state.timerRemaining = 5;
+      state.timerTotal = 5;
+      state.timerPaused = false;
+      playBeep(660, 0.12);
+      render();
+
+      activeInterval = setInterval(() => {
+        if (state.timerPaused) return;
+        state.timerRemaining--;
+        if (state.timerPhase === "prep") {
+          if (state.timerRemaining > 0 && state.timerRemaining <= 3) playBeep(740, 0.1);
+          if (state.timerRemaining <= 0) {
+            playStartChime();
+            state.timerPhase = "active";
+            state.timerTotal = state.warmupMinutes * 60;
+            state.timerRemaining = state.timerTotal;
+          }
+        } else {
+          if (state.timerRemaining > 0 && state.timerRemaining <= 3) playBeep(880, 0.1);
+          if (state.timerRemaining <= 0) {
+            clearAllTimers();
+            playStartChime();
+            state.warmupCompleted = true;
+            state.timerPhase = "idle";
+            state.screen = "ss_config";
+            render();
+            return;
+          }
+        }
+        const disp = document.getElementById("warmup-timer-display");
+        const badge = document.getElementById("warmup-phase-badge");
+        const bar = document.getElementById("warmup-progress-bar");
+        if (disp) disp.textContent = state.timerPhase === "prep" ? `00:0${state.timerRemaining}` : formatMMSS(state.timerRemaining);
+        if (badge) {
+          badge.textContent = state.timerPhase === "prep" ? "PREPARAZIONE — PRENDI LA CORDA" : "SALTO DELLA CORDA IN CORSO";
+          badge.className = `inline-block px-3 py-1 rounded-full ${state.timerPhase === "prep" ? "bg-[#ff5f1f]" : "bg-[#ccff00]"} text-black font-black text-xs tracking-wider uppercase`;
+        }
+        if (bar) {
+          const pct = state.timerTotal > 0 ? ((state.timerTotal - state.timerRemaining) / state.timerTotal) * 100 : 0;
+          bar.style.width = `${pct}%`;
+        }
+      }, 1000);
+    }
+
+    function togglePauseTimer() {
+      state.timerPaused = !state.timerPaused;
+      render();
+    }
+
+    function skipWarmup() {
+      clearAllTimers();
+      state.timerPhase = "idle";
+      state.timerPaused = false;
+      state.screen = "ss_config";
+      render();
+    }
+
+    function changeSSSets(delta) {
+      const ss = state.supersets[state.currentSSIndex];
+      ss.sets = Math.max(1, Math.min(10, ss.sets + delta));
+      const el = document.getElementById("ss-sets-val");
+      if (el) el.textContent = ss.sets;
+    }
+
+    function updateExField(exIdx, field, value) {
+      const ss = state.supersets[state.currentSSIndex];
+      if (field === "reps") {
+        const parsed = parseInt(value, 10);
+        ss.exercises[exIdx].reps = isNaN(parsed) ? 0 : parsed;
+      } else {
+        const parsed = parseFloat(value);
+        ss.exercises[exIdx].weight = isNaN(parsed) ? 0 : parsed;
+      }
+    }
+
+    function startSupersetExec() {
+      initAudio();
+      state.currentSet = 1;
+      state.screen = "ss_exec";
+      render();
+    }
+
+    function completeSet() {
+      initAudio();
+      clearAllTimers();
+      const ss = state.supersets[state.currentSSIndex];
+      const isLastSet = state.currentSet >= ss.sets;
+      const isLastSS = state.currentSSIndex >= state.supersets.length - 1;
+      if (isLastSet && isLastSS) {
+        playStartChime();
+        state.screen = "emom_ask";
+        render();
+        return;
+      }
+      startRestTimer(120);
+    }
+
+    function startRestTimer(seconds) {
+      clearAllTimers();
+      state.screen = "rest";
+      state.timerTotal = seconds;
+      state.timerRemaining = seconds;
+      state.timerPaused = false;
+      playBeep(523, 0.12);
+      render();
+
+      activeInterval = setInterval(() => {
+        if (state.timerPaused) return;
+        state.timerRemaining--;
+        if (state.timerRemaining > 0 && state.timerRemaining <= 3) playBeep(880, 0.12);
+        if (state.timerRemaining <= 0) {
+          clearAllTimers();
+          playStartChime();
+          proceedAfterRest();
+          return;
+        }
+        const d = document.getElementById("rest-timer-display");
+        const b = document.getElementById("rest-progress-bar");
+        if (d) d.textContent = formatMMSS(state.timerRemaining);
+        if (b) b.style.width = `${state.timerTotal > 0 ? (state.timerRemaining / state.timerTotal) * 100 : 0}%`;
+      }, 1000);
+    }
+
+    function adjustRest(delta) {
+      state.timerRemaining = Math.max(0, state.timerRemaining + delta);
+      if (state.timerRemaining > state.timerTotal) state.timerTotal = state.timerRemaining;
+      if (state.timerRemaining === 0) {
+        clearAllTimers();
+        playStartChime();
+        proceedAfterRest();
+      } else {
+        const d = document.getElementById("rest-timer-display");
+        const b = document.getElementById("rest-progress-bar");
+        if (d) d.textContent = formatMMSS(state.timerRemaining);
+        if (b) b.style.width = `${(state.timerRemaining / state.timerTotal) * 100}%`;
+      }
+    }
+
+    function skipRest() {
+      clearAllTimers();
+      proceedAfterRest();
+    }
+
+    function proceedAfterRest() {
+      const ss = state.supersets[state.currentSSIndex];
+      if (state.currentSet < ss.sets) {
+        state.currentSet++;
+        state.screen = "ss_exec";
+      } else {
+        state.currentSSIndex++;
+        state.currentSet = 1;
+        state.screen = "ss_config";
+      }
+      render();
+    }
+
+    // EMOM 10 minuti (+1 flessione ogni 2 minuti)
+    function getEmomRepsForMinute(min) {
+      return state.emomStartReps + Math.floor((min - 1) / 2);
+    }
+
+    function chooseEmom(yes) {
+      if (!yes) finishWorkout();
+      else {
+        state.screen = "emom_config";
+        render();
+      }
+    }
+
+    function updateEmomField(field, val) {
+      const num = field === "reps" ? parseInt(val, 10) : parseFloat(val);
+      if (field === "reps") state.emomStartReps = isNaN(num) ? 5 : Math.max(1, num);
+      if (field === "weight") state.emomWeight = isNaN(num) ? 0 : Math.max(0, num);
+    }
+
+    function startEmom() {
+      initAudio();
+      clearAllTimers();
+      state.screen = "emom_run";
+      state.timerPhase = "prep";
+      state.timerRemaining = 5;
+      state.emomCurrentMin = 1;
+      state.emomSecInMin = 60;
+      state.timerPaused = false;
+      playBeep(660, 0.12);
+      render();
+
+      activeInterval = setInterval(() => {
+        if (state.timerPaused) return;
+        if (state.timerPhase === "prep") {
+          state.timerRemaining--;
+          if (state.timerRemaining > 0 && state.timerRemaining <= 3) playBeep(740, 0.1);
+          if (state.timerRemaining <= 0) {
+            playStartChime();
+            state.timerPhase = "active";
+            state.emomCurrentMin = 1;
+            state.emomSecInMin = 60;
+          }
+        } else {
+          state.emomSecInMin--;
+          if (state.emomSecInMin > 0 && state.emomSecInMin <= 3) playBeep(880, 0.1);
+          if (state.emomSecInMin <= 0) {
+            if (state.emomCurrentMin >= 10) {
+              clearAllTimers();
+              playStartChime();
+              state.emomDone = true;
+              finishWorkout();
+              return;
+            } else {
+              playStartChime();
+              state.emomCurrentMin++;
+              state.emomSecInMin = 60;
+            }
+          }
+        }
+        const d = document.getElementById("emom-timer-display");
+        const b = document.getElementById("emom-phase-badge");
+        const mc = document.getElementById("emom-min-counter");
+        const bar = document.getElementById("emom-progress-bar");
+        if (d) d.textContent = state.timerPhase === "prep" ? `00:0${state.timerRemaining}` : formatMMSS(state.emomSecInMin);
+        if (b) b.textContent = state.timerPhase === "prep" ? "PREPARAZIONE — IN POSIZIONE" : `FAI ${getEmomRepsForMinute(state.emomCurrentMin)} FLESSIONI`;
+        if (mc) mc.textContent = `MINUTO ${state.emomCurrentMin} / 10`;
+        if (bar) bar.style.width = state.timerPhase === "prep" ? `${((5 - state.timerRemaining) / 5) * 100}%` : `${((60 - state.emomSecInMin) / 60) * 100}%`;
+      }, 1000);
+    }
+
+    function endEmomEarly() {
+      clearAllTimers();
+      state.emomDone = state.timerPhase === "active";
+      finishWorkout();
+    }
+
+    function finishWorkout() {
+      clearAllTimers();
+      releaseWakeLock();
+      const now = new Date();
+      state.endTime = now;
+      state.endTimeStr = formatHHMM(now);
+      state.screen = "workout_summary";
+      render();
+    }
+
+    function getDurationMinutes() {
+      if (!state.startTime || !state.endTime) return 0;
+      return Math.max(1, Math.round((state.endTime - state.startTime) / 60000));
+    }
+
+    function selectRating(val, emoji) {
+      state.rating = val;
+      state.ratingEmoji = emoji;
+      render();
+    }
+
+    function updateNotes(val) {
+      state.notes = val;
+    }
+
+    function saveWorkoutToSheets() {
+      const details = state.supersets.map(ss => {
+        const exStr = ss.exercises.map(e => `${e.name} ${e.reps}rep @${e.weight}kg`).join(" + ");
+        return `${ss.title} (${ss.sets}x): ${exStr}`;
+      }).join(" | ");
+
+      const payload = {
+        tipo: "WORKOUT",
+        data: new Date().toLocaleDateString("it-IT"),
+        giorno: `Giorno ${state.day}`,
+        ora_inizio: state.startTimeStr,
+        ora_fine: state.endTimeStr,
+        durata_min: getDurationMinutes(),
+        corda_min: state.warmupCompleted ? state.warmupMinutes : `${state.warmupMinutes} (saltato)`,
+        dettaglio_superserie: details,
+        emom_flessioni: state.emomDone ? `Sì (10 min, start ${state.emomStartReps} rep @${state.emomWeight}kg, +1/2min)` : "No",
+        valutazione: state.rating ? `${state.rating}/5 ${state.ratingEmoji}` : "",
+        note: state.notes || ""
+      };
+      postToSheets(payload, "workout-sheets-status");
+    }
+
+    // =========================================================================
+    // CORRERE (GPS RUN TRACKER) LOGIC
+    // =========================================================================
+    function goRunSetup() {
+      initAudio();
+      state.screen = "run_setup";
+      render();
+    }
+
+    function updateRunSetup(field, val) {
+      if (field === "km") {
+        state.runTargetKm = parseFloat(val) || 5.0;
+        const lbl = document.getElementById("run-km-label");
+        if (lbl) lbl.textContent = `${state.runTargetKm.toFixed(1)} km`;
+      } else if (field === "paceMin") {
+        state.runTargetPaceMin = Math.max(2, Math.min(20, parseInt(val, 10) || 6));
+      } else if (field === "paceSec") {
+        state.runTargetPaceSec = Math.max(0, Math.min(59, parseInt(val, 10) || 0));
+      }
+    }
+
+    function startRunPrep() {
+      initAudio();
+      clearAllTimers();
+      requestWakeLock();
+      state.timerPhase = "prep";
+      state.timerRemaining = 30;
+      state.screen = "run_prep";
+      playBeep(660, 0.12);
+      render();
+
+      activeInterval = setInterval(() => {
+        state.timerRemaining--;
+        if (state.timerRemaining > 0 && state.timerRemaining <= 3) playBeep(880, 0.12);
+        if (state.timerRemaining <= 0) {
+          clearAllTimers();
+          playStartChime();
+          speakItalian("Via! Buona corsa!");
+          beginActiveRun();
+          return;
+        }
+        const d = document.getElementById("run-prep-display");
+        const bar = document.getElementById("run-prep-bar");
+        if (d) d.textContent = String(state.timerRemaining);
+        if (bar) bar.style.width = `${((30 - state.timerRemaining) / 30) * 100}%`;
+      }, 1000);
+    }
+
+    function skipRunPrep() {
+      clearAllTimers();
+      playStartChime();
+      beginActiveRun();
+    }
+
+    function beginActiveRun() {
+      const now = new Date();
+      state.startTime = now;
+      state.startTimeStr = formatHHMM(now);
+      state.runDistanceMeters = 0;
+      state.runElapsedSec = 0;
+      state.runPaused = false;
+      state.runLastSplitMeter = 0;
+      state.runSplits = [];
+      state.runLastPos = null;
+      state.runCurrentSpeedMs = 0;
+      state.runGpsStatus = "Ricerca segnale GPS...";
+      state.rating = null;
+      state.ratingEmoji = "";
+      state.notes = "";
+      state.screen = "run_active";
+      render();
+
+      runInterval = setInterval(() => {
+        if (state.runPaused) return;
+        state.runElapsedSec++;
+        updateRunActiveDOM();
+      }, 1000);
+
+      if (navigator.geolocation) {
+        runWatchId = navigator.geolocation.watchPosition(
+          pos => {
+            if (state.runPaused) return;
+            const { latitude, longitude, accuracy, speed } = pos.coords;
+            state.runGpsStatus = `GPS OK (±${Math.round(accuracy)}m)`;
+            if (typeof speed === "number" && speed >= 0) state.runCurrentSpeedMs = speed;
+            if (state.runLastPos && accuracy < 45) {
+              const delta = haversineMeters(state.runLastPos.lat, state.runLastPos.lon, latitude, longitude);
+              if (delta > 1.5 && delta < 120) {
+                addRunDistance(delta);
+              }
+            }
+            state.runLastPos = { lat: latitude, lon: longitude };
+            updateRunActiveDOM();
+          },
+          err => {
+            state.runGpsStatus = "GPS non disponibile / permesso negato";
+            updateRunActiveDOM();
+          },
+          { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
+        );
+      } else {
+        state.runGpsStatus = "Geolocalizzazione non supportata";
+      }
+    }
+
+    function addRunDistance(meters) {
+      state.runDistanceMeters += meters;
+      // Trigger voice announcement every 500m
+      while (state.runDistanceMeters >= state.runLastSplitMeter + 500) {
+        state.runLastSplitMeter += 500;
+        const km = state.runLastSplitMeter / 1000;
+        const avgPaceSec = state.runElapsedSec / km;
+        state.runSplits.push({
+          distM: state.runLastSplitMeter,
+          totalSec: state.runElapsedSec,
+          avgPaceSecPerKm: avgPaceSec
+        });
+        const distPhrase =
+          state.runLastSplitMeter === 1000
+            ? "Un chilometro"
+            : state.runLastSplitMeter % 1000 === 0
+              ? `${km} chilometri`
+              : `${km.toFixed(1).replace(".", " virgola ")} chilometri`;
+        const pMin = Math.floor(Math.round(avgPaceSec) / 60);
+        const pSec = Math.round(avgPaceSec) % 60;
+        speakItalian(`${distPhrase}. Passo medio ${pMin} minuti e ${pSec} secondi al chilometro.`);
+        playBeep(1046, 0.14);
+      }
+    }
+
+    function simulate500m() {
+      initAudio();
+      // If time is 0, advance realistic time (~3m15s for 500m) so pace looks real
+      if (state.runElapsedSec < 5) {
+        state.runElapsedSec += 185;
+      }
+      addRunDistance(500);
+      updateRunActiveDOM();
+      showToast("+500m simulati!");
+    }
+
+    function toggleRunVoice() {
+      state.runVoiceEnabled = !state.runVoiceEnabled;
+      render();
+    }
+
+    function toggleRunPause() {
+      state.runPaused = !state.runPaused;
+      render();
+    }
+
+    function finishRun() {
+      clearAllTimers();
+      releaseWakeLock();
+      const now = new Date();
+      state.endTime = now;
+      state.endTimeStr = formatHHMM(now);
+      state.screen = "run_summary";
+      render();
+    }
+
+    function updateRunActiveDOM() {
+      const km = state.runDistanceMeters / 1000;
+      const avgPaceSec = km > 0.02 ? state.runElapsedSec / km : 0;
+      const targetPaceSec = state.runTargetPaceMin * 60 + state.runTargetPaceSec;
+      const pct = state.runTargetKm > 0 ? Math.min(100, (km / state.runTargetKm) * 100) : 0;
+
+      const elDist = document.getElementById("run-dist");
+      const elTime = document.getElementById("run-time");
+      const elAvg = document.getElementById("run-avg-pace");
+      const elBar = document.getElementById("run-progress-bar");
+      const elGps = document.getElementById("run-gps-badge");
+      const elCmp = document.getElementById("run-pace-cmp");
+
+      if (elDist) elDist.textContent = km.toFixed(2);
+      if (elTime) elTime.textContent = formatMMSS(state.runElapsedSec);
+      if (elAvg) elAvg.textContent = formatPace(avgPaceSec);
+      if (elBar) elBar.style.width = `${pct}%`;
+      if (elGps) elGps.textContent = state.runGpsStatus;
+      if (elCmp) {
+        if (avgPaceSec === 0) {
+          elCmp.textContent = `Target: ${formatPace(targetPaceSec)} /km`;
+          elCmp.className = "text-xs font-mono-num font-bold text-zinc-400";
+        } else if (avgPaceSec <= targetPaceSec) {
+          elCmp.textContent = `▲ IN ANTICIPO (${formatPace(targetPaceSec - avgPaceSec)}/km)`;
+          elCmp.className = "text-xs font-mono-num font-black text-[#ccff00]";
+        } else {
+          elCmp.textContent = `▼ IN RITARDO (+${formatPace(avgPaceSec - targetPaceSec)}/km)`;
+          elCmp.className = "text-xs font-mono-num font-black text-[#ff5f1f]";
+        }
+      }
+    }
+
+    function saveRunToSheets() {
+      const km = state.runDistanceMeters / 1000;
+      const avgPaceSec = km > 0.02 ? state.runElapsedSec / km : 0;
+      const targetPaceSec = state.runTargetPaceMin * 60 + state.runTargetPaceSec;
+      const payload = {
+        tipo: "RUN",
+        data: new Date().toLocaleDateString("it-IT"),
+        ora_inizio: state.startTimeStr,
+        ora_fine: state.endTimeStr,
+        distanza_km: km.toFixed(2),
+        obiettivo_km: state.runTargetKm.toFixed(1),
+        tempo_totale: formatMMSS(state.runElapsedSec),
+        passo_medio: formatPace(avgPaceSec),
+        passo_target: formatPace(targetPaceSec),
+        splits_500m: state.runSplits.map(s => `${(s.distM / 1000).toFixed(1)}km=${formatPace(s.avgPaceSecPerKm)}`).join(" | "),
+        valutazione: state.rating ? `${state.rating}/5 ${state.ratingEmoji}` : "",
+        note: state.notes || ""
+      };
+      postToSheets(payload, "run-sheets-status");
+    }
+
+    // =========================================================================
+    // RENDER VIEWS
+    // =========================================================================
+    function render() {
+      const app = document.getElementById("app");
+      const sub = document.getElementById("header-subtitle");
+      switch (state.screen) {
+        case "home":
+          sub.textContent = "Workout & Run";
+          app.innerHTML = renderHome();
+          break;
+        case "workout_select":
+          sub.textContent = "Allenarmi • Scegli giorno";
+          app.innerHTML = renderWorkoutSelect();
+          break;
+        case "warmup":
+          sub.textContent = `Giorno ${state.day} • Riscaldamento`;
+          app.innerHTML = renderWarmup();
+          break;
+        case "ss_config":
+          sub.textContent = `Giorno ${state.day} • Setup Superserie`;
+          app.innerHTML = renderSSConfig();
+          break;
+        case "ss_exec":
+          sub.textContent = `Giorno ${state.day} • In esecuzione`;
+          app.innerHTML = renderSSExec();
+          break;
+        case "rest":
+          sub.textContent = `Giorno ${state.day} • Recupero`;
+          app.innerHTML = renderRest();
+          break;
+        case "emom_ask":
+          sub.textContent = `Giorno ${state.day} • Opzionale`;
+          app.innerHTML = renderEmomAsk();
+          break;
+        case "emom_config":
+          sub.textContent = `Giorno ${state.day} • Setup EMOM`;
+          app.innerHTML = renderEmomConfig();
+          break;
+        case "emom_run":
+          sub.textContent = `Giorno ${state.day} • EMOM 10 min`;
+          app.innerHTML = renderEmomRun();
+          break;
+        case "workout_summary":
+          sub.textContent = `Giorno ${state.day} • Completato`;
+          app.innerHTML = renderWorkoutSummary();
+          break;
+        case "run_setup":
+          sub.textContent = "Correre • Setup";
+          app.innerHTML = renderRunSetup();
+          break;
+        case "run_prep":
+          sub.textContent = "Correre • Preparazione";
+          app.innerHTML = renderRunPrep();
+          break;
+        case "run_active":
+          sub.textContent = "Correre • In corso";
+          app.innerHTML = renderRunActive();
+          updateRunActiveDOM();
+          break;
+        case "run_summary":
+          sub.textContent = "Correre • Riepilogo";
+          app.innerHTML = renderRunSummary();
+          break;
+      }
+    }
+
+    function renderHome() {
+      return `
+        <div class="flex flex-col justify-center gap-6 my-auto py-4">
+          <div class="text-center space-y-1">
+            <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 text-[11px] font-mono-num uppercase text-zinc-300 tracking-widest">Modalità Allenamento</span>
+            <h2 class="text-3xl font-black tracking-tight text-white">COSA FACCIAMO OGGI?</h2>
+          </div>
+
+          <button onclick="goWorkoutSelect()" class="brutal-card-lime w-full p-7 text-left flex items-center justify-between active:scale-[0.99] transition">
+            <div>
+              <div class="text-xs font-mono-num font-bold text-[#ccff00] uppercase tracking-wider">Superserie • EMOM 10m</div>
+              <div class="text-3xl font-black text-white mt-1">ALLENARMI</div>
+              <div class="text-xs text-zinc-400 mt-1.5">Giorno A / Giorno B + Corda</div>
+            </div>
+            <div class="w-14 h-14 rounded-xl bg-[#ccff00] text-black flex items-center justify-center text-3xl border-2 border-black">
+              💪
+            </div>
+          </button>
+
+          <button onclick="goRunSetup()" class="brutal-card-cyan w-full p-7 text-left flex items-center justify-between active:scale-[0.99] transition">
+            <div>
+              <div class="text-xs font-mono-num font-bold text-[#00e5ff] uppercase tracking-wider">GPS • Voce ogni 500m</div>
+              <div class="text-3xl font-black text-white mt-1">CORRERE</div>
+              <div class="text-xs text-zinc-400 mt-1.5">Target km & passo medio</div>
+            </div>
+            <div class="w-14 h-14 rounded-xl bg-[#00e5ff] text-black flex items-center justify-center text-3xl border-2 border-black">
+              🏃
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderWorkoutSelect() {
+      return `
+        <div class="flex flex-col justify-center gap-5 my-auto py-4">
+          <div class="text-center space-y-1">
+            <h2 class="text-3xl font-black text-white">SCEGLI IL GIORNO</h2>
+          </div>
+
+          <button onclick="startDay('A')" class="brutal-card-lime w-full p-6 text-left flex items-center justify-between">
+            <div>
+              <div class="text-xs font-mono-num font-bold text-[#ccff00] uppercase">3 Superserie • 10 set tot</div>
+              <div class="text-3xl font-black text-white mt-1">GIORNO A</div>
+              <div class="text-xs text-zinc-400 mt-2">Panca 30kg • Tirata • Squat 10kg • Deep • Affondi 6kg • Leg raise</div>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-[#ccff00] text-black flex items-center justify-center text-2xl font-black border-2 border-black">A</div>
+          </button>
+
+          <button onclick="startDay('B')" class="brutal-card-orange w-full p-6 text-left flex items-center justify-between">
+            <div>
+              <div class="text-xs font-mono-num font-bold text-[#ff5f1f] uppercase">3 Superserie • 9 set tot</div>
+              <div class="text-3xl font-black text-white mt-1">GIORNO B</div>
+              <div class="text-xs text-zinc-400 mt-2">Tirata • Military 20kg • Panca 30kg • Squat 10kg • Affondi inv. • French 15kg</div>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-[#ff5f1f] text-black flex items-center justify-center text-2xl font-black border-2 border-black">B</div>
+          </button>
+
+          <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-3.5 text-sm text-zinc-300">← Torna alla Home</button>
+        </div>
+      `;
+    }
+
+    function renderWarmup() {
+      const isRunning = state.timerPhase !== "idle";
+      return `
+        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
+          <div class="space-y-1 text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 text-xs font-mono-num text-[#ccff00] uppercase">Riscaldamento</span>
+            <h2 class="text-3xl font-black text-white">SALTO DELLA CORDA</h2>
+          </div>
+
+          ${!isRunning ? `
+            <div class="brutal-card p-6 space-y-6">
+              <div class="flex items-end justify-between">
+                <span class="text-sm font-bold text-zinc-400 uppercase">Durata</span>
+                <span id="warmup-min-label" class="font-mono-num text-4xl font-black text-[#ccff00]">${state.warmupMinutes} min</span>
+              </div>
+              <div class="space-y-2">
+                <input type="range" min="2" max="7" step="1" value="${state.warmupMinutes}" oninput="updateWarmupSlider(this.value)" class="hybrido-slider" />
+                <div class="flex justify-between font-mono-num text-xs text-zinc-500 font-bold px-1">
+                  <span>2m</span><span>3m</span><span>4m</span><span>5m</span><span>6m</span><span>7m</span>
+                </div>
+              </div>
+              <p class="text-xs text-zinc-400 text-center">5 secondi di preparazione con segnali acustici prima del via.</p>
+            </div>
+            <div class="space-y-3">
+              <button onclick="startWarmupTimer()" class="brutal-btn btn-lime w-full py-5 text-xl">▶ AVVIA CORDA</button>
+              <button onclick="skipWarmup()" class="brutal-btn btn-dark w-full py-3.5 text-sm text-zinc-300">Salta Riscaldamento →</button>
+            </div>
+          ` : `
+            <div class="brutal-card-lime p-7 text-center space-y-5 my-auto">
+              <span id="warmup-phase-badge" class="inline-block px-3 py-1 rounded-full ${state.timerPhase === 'prep' ? 'bg-[#ff5f1f]' : 'bg-[#ccff00]'} text-black font-black text-xs uppercase">
+                ${state.timerPhase === 'prep' ? 'PREPARAZIONE — PRENDI LA CORDA' : 'SALTO DELLA CORDA IN CORSO'}
+              </span>
+              <div id="warmup-timer-display" class="font-mono-num text-7xl font-black text-white">
+                ${state.timerPhase === 'prep' ? `00:0${state.timerRemaining}` : formatMMSS(state.timerRemaining)}
+              </div>
+              <div class="w-full h-4 bg-zinc-800 rounded-full overflow-hidden border-2 border-zinc-600">
+                <div id="warmup-progress-bar" class="h-full bg-[#ccff00] transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="togglePauseTimer()" class="brutal-btn btn-dark py-4 text-base">${state.timerPaused ? '▶ Riprendi' : '⏸ Pausa'}</button>
+              <button onclick="skipWarmup()" class="brutal-btn btn-orange py-4 text-base">Salta →</button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderSSConfig() {
+      const ss = state.supersets[state.currentSSIndex];
+      const exCards = ss.exercises.map((ex, idx) => `
+        <div class="brutal-card p-4 space-y-3">
+          <div>
+            <span class="text-[11px] font-mono-num uppercase text-[#ccff00] font-bold">Esercizio ${idx + 1}</span>
+            <h3 class="text-lg font-black text-white leading-tight">${ex.name}</h3>
+            ${ex.note ? `<span class="text-xs text-zinc-400">(${ex.note})</span>` : ""}
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-400 uppercase mb-1">Ripetizioni</label>
+              <input type="number" inputmode="numeric" value="${ex.reps}" onchange="updateExField(${idx}, 'reps', this.value)" class="brutal-input text-lg text-center" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-400 uppercase mb-1">Peso (kg)</label>
+              <input type="number" step="0.5" inputmode="decimal" value="${ex.weight}" onchange="updateExField(${idx}, 'weight', this.value)" class="brutal-input text-lg text-center" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="flex flex-col gap-4 flex-1 justify-between py-2">
+          <div class="space-y-4">
+            <div class="text-center space-y-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 text-xs font-mono-num text-[#ccff00] uppercase">
+                Superserie ${state.currentSSIndex + 1} / ${state.supersets.length}
+              </span>
+              <h2 class="text-2xl font-black text-white uppercase">${ss.title}</h2>
+            </div>
+
+            <div class="brutal-card p-4 flex items-center justify-between">
+              <span class="text-sm font-black uppercase text-zinc-300">Serie</span>
+              <div class="flex items-center gap-3">
+                <button onclick="changeSSSets(-1)" class="brutal-btn btn-dark w-11 h-11 text-xl flex items-center justify-center">−</button>
+                <span id="ss-sets-val" class="font-mono-num text-3xl font-black text-[#ccff00] w-8 text-center">${ss.sets}</span>
+                <button onclick="changeSSSets(1)" class="brutal-btn btn-dark w-11 h-11 text-xl flex items-center justify-center">+</button>
+              </div>
+            </div>
+
+            <div class="space-y-3">${exCards}</div>
+          </div>
+
+          <button onclick="startSupersetExec()" class="brutal-btn btn-lime w-full py-5 text-lg mt-4">INIZIA SUPERSERIE →</button>
+        </div>
+      `;
+    }
+
+    function renderSSExec() {
+      const ss = state.supersets[state.currentSSIndex];
+      const isLast = (state.currentSet >= ss.sets) && (state.currentSSIndex >= state.supersets.length - 1);
+      const exRows = ss.exercises.map((ex, idx) => `
+        <div class="brutal-card p-5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-mono-num font-bold text-[#ff5f1f] uppercase">Esercizio ${idx + 1}</div>
+            <div class="text-xl font-black text-white leading-tight mt-0.5">${ex.name}</div>
+            ${ex.note ? `<div class="text-xs text-zinc-400 mt-0.5">${ex.note}</div>` : ""}
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-mono-num text-2xl font-black text-[#ccff00]">${ex.reps} <span class="text-xs text-zinc-400">REP</span></div>
+            <div class="font-mono-num text-sm font-bold text-white bg-zinc-800 px-2 py-0.5 rounded border border-zinc-600 mt-1">${ex.weight} kg</div>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
+          <div class="space-y-4">
+            <div class="brutal-card-lime p-4 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-mono-num font-bold text-zinc-400 uppercase">${ss.title}</div>
+                <div class="text-2xl font-black text-[#ccff00]">SERIE ${state.currentSet}/${ss.sets}</div>
+              </div>
+              <div class="font-mono-num text-xs bg-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-300">
+                ${state.currentSSIndex + 1}/${state.supersets.length} SS
+              </div>
+            </div>
+            <div class="space-y-3">${exRows}</div>
+          </div>
+          <button onclick="completeSet()" class="brutal-btn btn-lime w-full py-5 text-base">
+            ${isLast ? "COMPLETA ULTIMA SERIE →" : "COMPLETA SERIE → RECUPERO 120s"}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderRest() {
+      const pct = state.timerTotal > 0 ? (state.timerRemaining / state.timerTotal) * 100 : 0;
+      return `
+        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
+          <div class="text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#ff5f1f] text-black font-black text-xs uppercase">RECUPERO</span>
+          </div>
+          <div class="brutal-card-orange p-8 text-center space-y-6 my-auto">
+            <div id="rest-timer-display" class="font-mono-num text-7xl font-black text-white">${formatMMSS(state.timerRemaining)}</div>
+            <div class="w-full h-5 bg-zinc-800 rounded-full overflow-hidden border-2 border-zinc-600">
+              <div id="rest-progress-bar" class="h-full bg-[#ff5f1f] transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <button onclick="adjustRest(-15)" class="brutal-btn btn-dark py-4 text-base font-mono-num">-15s</button>
+            <button onclick="adjustRest(30)" class="brutal-btn btn-dark py-4 text-base font-mono-num">+30s</button>
+            <button onclick="skipRest()" class="brutal-btn btn-lime py-4 text-base">Salta</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEmomAsk() {
+      return `
+        <div class="flex flex-col gap-6 my-auto py-4 text-center">
+          <div class="brutal-card-lime p-7 space-y-3">
+            <div class="text-4xl">🔥</div>
+            <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 text-xs font-mono-num text-[#ccff00] uppercase">Opzionale • 10 Minuti</span>
+            <h2 class="text-2xl font-black text-white">Vuoi fare l'EMOM flessioni?</h2>
+            <p class="text-sm text-zinc-400">Durata fissa 10 minuti. Ogni 2 minuti le flessioni aumentano di +1.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-3">
+            <button onclick="chooseEmom(true)" class="brutal-btn btn-lime w-full py-5 text-lg">SÌ, FALLO</button>
+            <button onclick="chooseEmom(false)" class="brutal-btn btn-dark w-full py-4 text-base text-zinc-300">NO, TERMINA</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEmomConfig() {
+      return `
+        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
+          <div class="space-y-4">
+            <div class="text-center space-y-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 text-xs font-mono-num text-[#ccff00] uppercase">EMOM 10 Minuti Fissi</span>
+              <h2 class="text-2xl font-black text-white">EMOM FLESSIONI</h2>
+            </div>
+
+            <div class="brutal-card p-5 flex items-center justify-between gap-4">
+              <div>
+                <div class="font-bold text-zinc-200 uppercase text-sm">Flessioni di partenza</div>
+                <div class="text-xs text-zinc-400">+1 rep ogni 2 minuti</div>
+              </div>
+              <input type="number" inputmode="numeric" min="1" value="${state.emomStartReps}" onchange="updateEmomField('reps', this.value)" class="brutal-input w-24 text-center text-2xl text-[#ccff00]" />
+            </div>
+
+            <div class="brutal-card p-5 flex items-center justify-between gap-4">
+              <div class="font-bold text-zinc-200 uppercase text-sm">Carico di partenza (kg)</div>
+              <input type="number" step="0.5" inputmode="decimal" min="0" value="${state.emomWeight}" onchange="updateEmomField('weight', this.value)" class="brutal-input w-24 text-center text-2xl text-white" />
+            </div>
+
+            <div class="brutal-card p-4 text-xs font-mono-num text-zinc-300 space-y-1">
+              <div class="text-[#ccff00] font-bold uppercase mb-1">Progressione prevista:</div>
+              <div>Min 1-2: ${state.emomStartReps} rep • Min 3-4: ${state.emomStartReps + 1} rep • Min 5-6: ${state.emomStartReps + 2} rep</div>
+              <div>Min 7-8: ${state.emomStartReps + 3} rep • Min 9-10: ${state.emomStartReps + 4} rep</div>
+            </div>
+          </div>
+
+          <button onclick="startEmom()" class="brutal-btn btn-lime w-full py-5 text-xl">▶ AVVIA EMOM 10m</button>
+        </div>
+      `;
+    }
+
+    function renderEmomRun() {
+      const targetNow = getEmomRepsForMinute(state.emomCurrentMin);
+      return `
+        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
+          <div class="text-center space-y-1">
+            <span id="emom-min-counter" class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 font-mono-num text-xs text-[#ccff00] font-bold uppercase">
+              MINUTO ${state.emomCurrentMin} / 10
+            </span>
+            <h2 id="emom-phase-badge" class="text-2xl font-black text-white uppercase pt-1">
+              ${state.timerPhase === 'prep' ? 'PREPARAZIONE — IN POSIZIONE' : `FAI ${targetNow} FLESSIONI`}
+            </h2>
+            <p class="text-xs font-mono-num text-zinc-400">Carico: ${state.emomWeight} kg</p>
+          </div>
+
+          <div class="brutal-card-lime p-8 text-center space-y-6 my-auto">
+            <div id="emom-timer-display" class="font-mono-num text-7xl font-black text-white">
+              ${state.timerPhase === 'prep' ? `00:0${state.timerRemaining}` : formatMMSS(state.emomSecInMin)}
+            </div>
+            <div class="w-full h-5 bg-zinc-800 rounded-full overflow-hidden border-2 border-zinc-600">
+              <div id="emom-progress-bar" class="h-full bg-[#ccff00] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="togglePauseTimer()" class="brutal-btn btn-dark py-4 text-base">${state.timerPaused ? '▶ Riprendi' : '⏸ Pausa'}</button>
+            <button onclick="endEmomEarly()" class="brutal-btn btn-orange py-4 text-base">Termina →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWorkoutSummary() {
+      const ssHtml = state.supersets.map(ss => `
+        <div class="border-t border-zinc-800 pt-2">
+          <div class="text-xs font-black text-[#ccff00] uppercase">${ss.title} (${ss.sets} serie)</div>
+          ${ss.exercises.map(e => `
+            <div class="flex justify-between text-xs text-zinc-300 py-0.5">
+              <span>${e.name}</span>
+              <span class="font-mono-num font-bold text-white">${e.reps} rep • ${e.weight} kg</span>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      return `
+        <div class="flex flex-col gap-4 pb-6">
+          <div id="workout-summary-card" class="brutal-card p-5 space-y-3 bg-[#141418]">
+            <div class="text-center">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#ccff00] text-black font-black text-xs uppercase">HYBRIDO WORKOUT</span>
+              <h2 class="text-2xl font-black text-white mt-1">GIORNO ${state.day}</h2>
+              <p class="text-[11px] font-mono-num text-zinc-400">${new Date().toLocaleDateString("it-IT")}</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center font-mono-num">
+              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
+                <div class="text-[10px] text-zinc-500 uppercase">Inizio</div>
+                <div class="text-base font-black text-white">${state.startTimeStr}</div>
+              </div>
+              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
+                <div class="text-[10px] text-zinc-500 uppercase">Fine</div>
+                <div class="text-base font-black text-white">${state.endTimeStr}</div>
+              </div>
+              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
+                <div class="text-[10px] text-zinc-500 uppercase">Durata</div>
+                <div class="text-base font-black text-[#ccff00]">${getDurationMinutes()}m</div>
+              </div>
+            </div>
+            <div class="text-xs flex justify-between text-zinc-300">
+              <span>Riscaldamento corda:</span>
+              <span class="font-mono-num font-bold text-white">${state.warmupCompleted ? `${state.warmupMinutes} min` : "Saltato"}</span>
+            </div>
+            ${ssHtml}
+            <div class="border-t border-zinc-800 pt-2 flex justify-between text-xs text-zinc-300">
+              <span>EMOM Flessioni:</span>
+              <span class="font-mono-num font-bold text-white">${state.emomDone ? `10m • start ${state.emomStartReps} (${state.emomWeight}kg)` : "No"}</span>
+            </div>
+          </div>
+
+          <div class="brutal-card p-4 space-y-3">
+            <label class="block text-xs font-black uppercase text-zinc-400 text-center">Come ti sei sentito?</label>
+            <div class="grid grid-cols-5 gap-2">
+              ${EMOJIS.map(e => `
+                <button onclick="selectRating(${e.val}, '${e.icon}')" class="emoji-btn brutal-btn btn-dark py-3 text-2xl ${state.rating === e.val ? 'selected' : ''}">${e.icon}</button>
+              `).join("")}
+            </div>
+            <textarea rows="2" oninput="updateNotes(this.value)" placeholder="Note opzionali..." class="brutal-input text-sm font-normal">${state.notes}</textarea>
+          </div>
+
+          <div class="space-y-2.5">
+            <button onclick="saveWorkoutToSheets()" class="brutal-btn btn-lime w-full py-4 text-base">SALVA SU GOOGLE SHEETS</button>
+            <div id="workout-sheets-status" class="text-xs text-center min-h-[16px]"></div>
+            <button onclick="downloadScreenshot('workout-summary-card', 'hybrido_workout_${state.day}')" class="brutal-btn btn-cyan w-full py-3.5 text-sm">📸 Scarica Screenshot</button>
+            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-3 text-xs text-zinc-300">↺ Torna alla Home</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- RUN VIEWS ---
+    function renderRunSetup() {
+      return `
+        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
+          <div class="space-y-4">
+            <div class="text-center space-y-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 text-xs font-mono-num text-[#00e5ff] uppercase">Hybrido Run</span>
+              <h2 class="text-3xl font-black text-white">IMPOSTA CORSA</h2>
+            </div>
+
+            <div class="brutal-card-cyan p-5 space-y-4">
+              <div class="flex items-end justify-between">
+                <span class="text-sm font-bold text-zinc-300 uppercase">Distanza obiettivo</span>
+                <span id="run-km-label" class="font-mono-num text-4xl font-black text-[#00e5ff]">${state.runTargetKm.toFixed(1)} km</span>
+              </div>
+              <input type="range" min="1" max="21" step="0.5" value="${state.runTargetKm}" oninput="updateRunSetup('km', this.value)" class="hybrido-slider cyan-thumb" />
+              <div class="flex justify-between font-mono-num text-xs text-zinc-500"><span>1 km</span><span>5 km</span><span>10 km</span><span>21 km</span></div>
+            </div>
+
+            <div class="brutal-card p-5 space-y-3">
+              <span class="block text-sm font-bold text-zinc-300 uppercase">Passo medio target (min/km)</span>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] text-zinc-400 uppercase mb-1">Minuti</label>
+                  <input type="number" inputmode="numeric" min="2" max="20" value="${state.runTargetPaceMin}" onchange="updateRunSetup('paceMin', this.value)" class="brutal-input text-center text-2xl text-[#00e5ff]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-zinc-400 uppercase mb-1">Secondi</label>
+                  <input type="number" inputmode="numeric" min="0" max="59" value="${state.runTargetPaceSec}" onchange="updateRunSetup('paceSec', this.value)" class="brutal-input text-center text-2xl text-[#00e5ff]" />
+                </div>
+              </div>
+              <p class="text-xs text-zinc-400 text-center pt-1">
+                Preparazione di <strong class="text-white">30 secondi</strong> • Voce automatica ogni <strong class="text-white">500 m</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <button onclick="startRunPrep()" class="brutal-btn btn-cyan w-full py-5 text-xl">▶ INIZIA CORSA</button>
+            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-3.5 text-sm text-zinc-300">← Torna alla Home</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRunPrep() {
+      return `
+        <div class="flex flex-col gap-5 flex-1 justify-between py-2">
+          <div class="text-center space-y-1">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#ff5f1f] text-black font-black text-xs uppercase">Preparazione GPS</span>
+            <h2 class="text-2xl font-black text-white">PRONTO A PARTIRE</h2>
+          </div>
+
+          <div class="brutal-card-cyan p-8 text-center space-y-6 my-auto">
+            <div id="run-prep-display" class="font-mono-num text-8xl font-black text-white">${state.timerRemaining}</div>
+            <div class="w-full h-5 bg-zinc-800 rounded-full overflow-hidden border-2 border-zinc-600">
+              <div id="run-prep-bar" class="h-full bg-[#00e5ff] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button onclick="skipRunPrep()" class="brutal-btn btn-lime w-full py-4 text-base">Salta Preparazione → VIA!</button>
+        </div>
+      `;
+    }
+
+    function renderRunActive() {
+      return `
+        <div class="flex flex-col gap-4 flex-1 justify-between py-2">
+          <div class="flex items-center justify-between">
+            <span id="run-gps-badge" class="text-[11px] font-mono-num px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-300">${state.runGpsStatus}</span>
+            <button onclick="toggleRunVoice()" class="brutal-btn btn-dark px-3 py-1.5 text-xs">
+              ${state.runVoiceEnabled ? "🔊 Voce ON" : "🔇 Voce OFF"}
+            </button>
+          </div>
+
+          <div class="brutal-card-cyan p-6 text-center space-y-2">
+            <div class="text-xs font-mono-num uppercase text-[#00e5ff] font-bold">Distanza (Obiettivo ${state.runTargetKm.toFixed(1)} km)</div>
+            <div class="font-mono-num text-7xl font-black text-white leading-none">
+              <span id="run-dist">0.00</span> <span class="text-xl text-zinc-400">km</span>
+            </div>
+            <div class="w-full h-4 bg-zinc-800 rounded-full overflow-hidden border-2 border-zinc-600 mt-3">
+              <div id="run-progress-bar" class="h-full bg-[#00e5ff] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="run-pace-cmp" class="text-xs font-mono-num font-bold text-zinc-400 pt-1"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="brutal-card p-4 text-center">
+              <div class="text-[11px] font-mono-num uppercase text-zinc-400">Tempo</div>
+              <div id="run-time" class="font-mono-num text-3xl font-black text-white mt-1">00:00</div>
+            </div>
+            <div class="brutal-card p-4 text-center">
+              <div class="text-[11px] font-mono-num uppercase text-zinc-400">Passo Medio</div>
+              <div id="run-avg-pace" class="font-mono-num text-3xl font-black text-[#ccff00] mt-1">--:--</div>
+            </div>
+          </div>
+
+          <button onclick="simulate500m()" class="brutal-btn btn-dark w-full py-2.5 text-xs text-zinc-400">
+            🧪 Simula +500m (test voce & split)
+          </button>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="toggleRunPause()" class="brutal-btn btn-dark py-4 text-base">${state.runPaused ? "▶ Riprendi" : "⏸ Pausa"}</button>
+            <button onclick="finishRun()" class="brutal-btn btn-orange py-4 text-base">Termina corsa</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRunSummary() {
+      const km = state.runDistanceMeters / 1000;
+      const avgPaceSec = km > 0.02 ? state.runElapsedSec / km : 0;
+      const targetPaceSec = state.runTargetPaceMin * 60 + state.runTargetPaceSec;
+
+      const splitsHtml = state.runSplits.length
+        ? state.runSplits.map(s => `
+            <div class="flex justify-between text-xs font-mono-num text-zinc-300 border-t border-zinc-800 pt-1">
+              <span>${(s.distM / 1000).toFixed(1)} km</span>
+              <span class="text-white font-bold">${formatMMSS(s.totalSec)} • ${formatPace(s.avgPaceSecPerKm)}/km</span>
+            </div>
+          `).join("")
+        : `<div class="text-xs text-zinc-500">Nessuno split da 500m registrato.</div>`;
+
+      return `
+        <div class="flex flex-col gap-4 pb-6">
+          <div id="run-summary-card" class="brutal-card-cyan p-5 space-y-3 bg-[#141418]">
+            <div class="text-center">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#00e5ff] text-black font-black text-xs uppercase">HYBRIDO RUN</span>
+              <h2 class="text-4xl font-black font-mono-num text-white mt-2">${km.toFixed(2)} <span class="text-xl text-zinc-400">km</span></h2>
+              <p class="text-[11px] font-mono-num text-zinc-400">${new Date().toLocaleDateString("it-IT")} • ${state.startTimeStr} - ${state.endTimeStr}</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center font-mono-num">
+              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
+                <div class="text-[10px] text-zinc-500 uppercase">Tempo</div>
+                <div class="text-base font-black text-white">${formatMMSS(state.runElapsedSec)}</div>
+              </div>
+              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
+                <div class="text-[10px] text-zinc-500 uppercase">Passo Medio</div>
+                <div class="text-base font-black text-[#ccff00]">${formatPace(avgPaceSec)}</div>
+              </div>
+              <div class="bg-zinc-900 rounded-lg p-2 border border-zinc-800">
+                <div class="text-[10px] text-zinc-500 uppercase">Target</div>
+                <div class="text-base font-black text-[#00e5ff]">${formatPace(targetPaceSec)}</div>
+              </div>
+            </div>
+
+            <div class="space-y-1 pt-1">
+              <div class="text-[11px] font-black uppercase text-zinc-400">Split ogni 500m</div>
+              ${splitsHtml}
+            </div>
+          </div>
+
+          <div class="brutal-card p-4 space-y-3">
+            <label class="block text-xs font-black uppercase text-zinc-400 text-center">Come ti sei sentito?</label>
+            <div class="grid grid-cols-5 gap-2">
+              ${EMOJIS.map(e => `
+                <button onclick="selectRating(${e.val}, '${e.icon}')" class="emoji-btn brutal-btn btn-dark py-3 text-2xl ${state.rating === e.val ? 'selected' : ''}">${e.icon}</button>
+              `).join("")}
+            </div>
+            <textarea rows="2" oninput="updateNotes(this.value)" placeholder="Note opzionali..." class="brutal-input text-sm font-normal">${state.notes}</textarea>
+          </div>
+
+          <div class="space-y-2.5">
+            <button onclick="downloadScreenshot('run-summary-card', 'hybrido_run')" class="brutal-btn btn-cyan w-full py-4 text-base">📸 Scarica Screenshot</button>
+            <button onclick="saveRunToSheets()" class="brutal-btn btn-lime w-full py-4 text-base">SALVA SU GOOGLE SHEETS</button>
+            <div id="run-sheets-status" class="text-xs text-center min-h-[16px]"></div>
+            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-3 text-xs text-zinc-300">↺ Torna alla Home</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Boot app
+    render();
+  </script>
+</body>
+</html>
