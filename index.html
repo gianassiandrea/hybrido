@@ -100,6 +100,32 @@
 
     .icon-btn:active { transform: translate(1px, 1px); border-color: var(--lime); }
 
+    .info-btn {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-btn:active { background: var(--cyan); color: #0A0A0A; }
+
+    .ex-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
     .screen { display: none; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
     .screen.active { display: flex; }
 
@@ -263,6 +289,44 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    /* MODAL GUIDA ESERCIZIO FULLSCREEN */
+    .guide-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.96);
+      z-index: 300;
+      flex-direction: column;
+      padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+    }
+
+    .guide-backdrop.open { display: flex; }
+
+    .guide-top {
+      height: 50px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .guide-img-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .guide-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border: 2px solid var(--border);
     }
 
     .toast {
@@ -430,7 +494,7 @@
           <span id="ss-round-badge" class="tag tag-yellow">SERIE 1 / 4</span>
         </div>
         <div id="ss-active-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-        <p class="mono muted" style="font-size:11px;text-align:center;">Premi il pulsante per andare direttamente al recupero di 120s</p>
+        <p class="mono muted" style="font-size:11px;text-align:center;">Tocca <strong>i</strong> per vedere la scheda tecnica · Premi il pulsante per il recupero di 120s</p>
       </div>
       <div class="screen-footer">
         <button class="btn btn-lime" id="btn-ss-next" onclick="completeRound()">Vai al Recupero (120s) →</button>
@@ -455,7 +519,10 @@
     <section id="scr-emom-ask" class="screen">
       <div class="screen-body center">
         <div class="card card-orange" style="gap:12px;">
-          <span class="tag tag-orange">OPZIONALE</span>
+          <div class="ex-title-row">
+            <span class="tag tag-orange">OPZIONALE</span>
+            <button type="button" class="info-btn" title="Guida flessioni" onclick="openExerciseGuide('Flessioni EMOM')">i</button>
+          </div>
           <h2 style="font-size:24px;">EMOM Flessioni (10 min)</h2>
           <p class="mono muted" style="font-size:11px;">Ogni 2 minuti aumenta di +1 flessione. Vuoi farlo ora?</p>
           <div class="grid-2">
@@ -479,9 +546,10 @@
     <!-- EMOM ACTIVE -->
     <section id="scr-emom-run" class="screen">
       <div class="screen-body center" style="align-items:center;gap:12px;">
-        <div style="display:flex;gap:8px;">
+        <div style="display:flex;gap:8px;align-items:center;">
           <span id="emom-min-badge" class="tag tag-orange">MINUTO 1 / 10</span>
           <span id="emom-weight-badge" class="tag">0 KG</span>
+          <button type="button" class="info-btn" title="Guida flessioni" onclick="openExerciseGuide('Flessioni EMOM')">i</button>
         </div>
         <div id="emom-timer" class="timer-display lg text-orange">01:00</div>
         <div class="stat-box" style="width:100%;border-color:var(--orange);">
@@ -689,6 +757,17 @@
       </div>
     </div>
 
+    <!-- GUIDE MODAL FULLSCREEN -->
+    <div id="guide-modal" class="guide-backdrop" onclick="if(event.target===this)closeExerciseGuide()">
+      <div class="guide-top">
+        <span id="guide-title" class="mono" style="font-size:13px;font-weight:700;color:var(--cyan);">GUIDA</span>
+        <button class="icon-btn" onclick="closeExerciseGuide()">✕</button>
+      </div>
+      <div class="guide-img-wrap">
+        <img id="guide-img" src="" alt="" />
+      </div>
+    </div>
+
     <div id="toast" class="toast"></div>
   </div>
 
@@ -697,6 +776,33 @@
   <script>
     const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwL9ouKGbTsLw3z010rzW4gBXL9VvVa_tevNkxIx3H_DEebDuMN-ePDgLps3w9nrN_9/exec';
     const DRAFT_KEY = 'hybrido_draft_v1';
+
+    const EXERCISE_GUIDES = {
+      'Panca piana bilanciere': './assets/exercises/panca-piana.png',
+      'Deep parallele': './assets/exercises/deep-parallele.png',
+      'Tirata alle parallele da terra': './assets/exercises/tirata-parallele.png',
+      'Military press manubri seduto': './assets/exercises/military-press.png',
+      'French press manubri': './assets/exercises/french-press.png',
+      'Squat': './assets/exercises/squat.png',
+      'Affondi alternati': './assets/exercises/affondi.png',
+      'Affondi inversi': './assets/exercises/affondi.png',
+      'Leg raise': './assets/exercises/leg-raise.png',
+      'Flessioni EMOM': './assets/exercises/flessioni-emom.png'
+    };
+
+    function openExerciseGuide(name) {
+      const src = EXERCISE_GUIDES[name];
+      if (!src) return;
+      document.getElementById('guide-title').textContent = name.toUpperCase();
+      const img = document.getElementById('guide-img');
+      img.alt = name;
+      img.src = src;
+      document.getElementById('guide-modal').classList.add('open');
+    }
+
+    function closeExerciseGuide() {
+      document.getElementById('guide-modal').classList.remove('open');
+    }
 
     function getScriptUrl() {
       return localStorage.getItem('hybrido_script_url') || DEFAULT_SCRIPT_URL;
@@ -952,7 +1058,10 @@
       ss.exercises.forEach((ex, i) => {
         list.innerHTML += `
           <div class="ex-card">
-            <div class="ex-title">${ex.name}</div>
+            <div class="ex-title-row">
+              <div class="ex-title">${ex.name}</div>
+              <button type="button" class="info-btn" title="Guida ${escapeHtml(ex.name)}" onclick="event.stopPropagation();openExerciseGuide('${escapeHtml(ex.name)}')">i</button>
+            </div>
             <div class="grid-2">
               <div><label class="field-label">Rep (${ex.unit})</label><input type="number" id="ss-ex-rep-${i}" min="1" max="100" value="${ex.reps}" /></div>
               <div><label class="field-label">Carico (kg)</label><input type="number" id="ss-ex-wt-${i}" min="0" max="300" step="0.5" value="${ex.weight}" /></div>
@@ -984,6 +1093,7 @@
               <div class="ex-title">${ex.name}</div>
               <div class="ex-meta">${ex.reps} ${ex.unit} · ${ex.weight} kg</div>
             </div>
+            <button type="button" class="info-btn" title="Guida ${escapeHtml(ex.name)}" onclick="event.stopPropagation();openExerciseGuide('${escapeHtml(ex.name)}')">i</button>
           </div>`;
       });
       const isLastRound = state.round >= ss.sets, isLastSS = state.ssIdx >= state.plan.length - 1;
