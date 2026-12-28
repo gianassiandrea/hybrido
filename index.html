@@ -3,1832 +3,1743 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>HYBRIDO — Workout & Run Tracker</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- html2canvas CDN for summary screenshots -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <!-- Google Fonts -->
+  <meta name="theme-color" content="#0A0A0A" />
+  <title>HYBRIDO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
-      --bg-black: #0A0A0A;
+      --bg: #0A0A0A;
       --surface: #141414;
       --surface-2: #1A1A1A;
-      --border-subtle: #2E2E2E;
-      --text-main: #FFFFFF;
-      --text-muted: #A0A0A0;
-      --accent-green: #B8FF01;
-      --accent-cyan: #00E5FF;
-      --accent-yellow: #FFD600;
-      --accent-orange: #FF5C00;
+      --border: #2E2E2E;
+      --border-strong: #FFFFFF;
+      --text: #FFFFFF;
+      --muted: #9E9E9E;
+      --lime: #B8FF01;
+      --cyan: #00E5FF;
+      --yellow: #FFD600;
+      --orange: #FF5C00;
+      --danger: #FF3B30;
+      --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Space Mono', monospace;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      height: 100dvh;
-      width: 100%;
       margin: 0;
       padding: 0;
-      overflow: hidden;
-      background-color: var(--bg-black);
-      color: var(--text-main);
-      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      display: flex;
-      flex-direction: column;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
-    }
-
-    .font-mono-num {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* Dark Neo-Brutalist Hard Borders & Offset Shadows */
-    .brutal-card {
-      background: var(--surface);
-      border: 2.5px solid var(--border-subtle);
-      border-radius: 12px;
-      box-shadow: 3px 3px 0px #000000;
-    }
-
-    .brutal-card-green {
-      background: var(--surface);
-      border: 2.5px solid var(--accent-green);
-      border-radius: 12px;
-      box-shadow: 3px 3px 0px var(--accent-green);
-    }
-
-    .brutal-card-cyan {
-      background: var(--surface);
-      border: 2.5px solid var(--accent-cyan);
-      border-radius: 12px;
-      box-shadow: 3px 3px 0px var(--accent-cyan);
-    }
-
-    .brutal-card-yellow {
-      background: var(--surface);
-      border: 2.5px solid var(--accent-yellow);
-      border-radius: 12px;
-      box-shadow: 3px 3px 0px var(--accent-yellow);
-    }
-
-    .brutal-card-orange {
-      background: var(--surface);
-      border: 2.5px solid var(--accent-orange);
-      border-radius: 12px;
-      box-shadow: 3px 3px 0px var(--accent-orange);
-    }
-
-    .brutal-btn {
-      border: 2.5px solid #000000;
-      border-radius: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      box-shadow: 3px 3px 0px #000000;
-      transition: transform 0.07s ease, box-shadow 0.07s ease;
-      cursor: pointer;
-      min-height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
 
-    .brutal-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #000000;
+    input, textarea, select {
+      user-select: text;
     }
 
-    .btn-green {
-      background: var(--accent-green);
-      color: #0A0A0A;
-      border-color: #000000;
-      box-shadow: 3px 3px 0px #4B6600;
-    }
-    .btn-cyan {
-      background: var(--accent-cyan);
-      color: #0A0A0A;
-      border-color: #000000;
-      box-shadow: 3px 3px 0px #005B66;
-    }
-    .btn-yellow {
-      background: var(--accent-yellow);
-      color: #0A0A0A;
-      border-color: #000000;
-      box-shadow: 3px 3px 0px #665500;
-    }
-    .btn-orange {
-      background: var(--accent-orange);
-      color: #0A0A0A;
-      border-color: #000000;
-      box-shadow: 3px 3px 0px #662400;
-    }
-    .btn-dark {
-      background: var(--surface-2);
-      color: var(--text-main);
-      border: 2.5px solid var(--border-subtle);
-      box-shadow: 3px 3px 0px #000000;
-    }
-
-    .brutal-input {
-      background: #0F0F0F;
-      color: var(--text-main);
-      border: 2px solid #3A3A3A;
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 800;
+    html, body {
       width: 100%;
-      outline: none;
-      min-height: 40px;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
     }
 
-    .brutal-input:focus {
-      border-color: var(--accent-green);
-      background: #171717;
-    }
-
-    /* Compact Range Slider */
-    input[type="range"].hybrido-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 12px;
-      background: #232323;
-      border: 2px solid #3D3D3D;
-      border-radius: 999px;
-      outline: none;
-    }
-
-    input[type="range"].hybrido-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 28px;
-      height: 28px;
-      background: var(--accent-green);
-      border: 2.5px solid #000000;
-      border-radius: 7px;
-      cursor: pointer;
-      box-shadow: 2px 2px 0px #000000;
-    }
-
-    input[type="range"].hybrido-slider.cyan-thumb::-webkit-slider-thumb {
-      background: var(--accent-cyan);
-    }
-
-    input[type="range"].hybrido-slider::-moz-range-thumb {
-      width: 28px;
-      height: 28px;
-      background: var(--accent-green);
-      border: 2.5px solid #000000;
-      border-radius: 7px;
-      cursor: pointer;
-      box-shadow: 2px 2px 0px #000000;
-    }
-
-    .emoji-btn {
-      transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease;
-    }
-    .emoji-btn.selected {
-      background: var(--accent-green);
-      border-color: #000000;
-      transform: scale(1.06);
-      box-shadow: 3px 3px 0px #4B6600;
-    }
-
-    /* Clamp helpers for tight screens */
-    .big-timer {
-      font-size: clamp(2.8rem, 13vw, 4.4rem);
-      line-height: 1;
-    }
-
-    .screen-shell {
-      height: 100%;
+    #app {
       display: flex;
       flex-direction: column;
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* HEADER */
+    .app-header {
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
       justify-content: space-between;
+      padding: 0 12px;
+      background: var(--bg);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--lime);
+      display: inline-block;
+    }
+
+    .header-actions {
+      display: flex;
       gap: 8px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: translate(1px, 1px);
+      border-color: var(--lime);
+    }
+
+    /* SCREENS */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
       min-height: 0;
+      overflow: hidden;
+    }
+
+    .screen.active {
+      display: flex;
     }
 
     .screen-body {
-      flex: 1 1 auto;
+      flex: 1;
       min-height: 0;
+      overflow-y: auto;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      overflow-y: auto;
-      padding-bottom: 2px;
+      gap: 10px;
+    }
+
+    .screen-body.center {
+      justify-content: center;
     }
 
     .screen-footer {
-      flex: 0 0 auto;
+      flex-shrink: 0;
+      padding: 10px 12px;
+      border-top: 2px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      gap: 8px;
+    }
+
+    /* CARDS & BUTTONS */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-lime {
+      border-color: var(--lime);
+      box-shadow: 3px 3px 0 var(--lime);
+    }
+
+    .card-cyan {
+      border-color: var(--cyan);
+      box-shadow: 3px 3px 0 var(--cyan);
+    }
+
+    .card-yellow {
+      border-color: var(--yellow);
+      box-shadow: 3px 3px 0 var(--yellow);
+    }
+
+    .card-orange {
+      border-color: var(--orange);
+      box-shadow: 3px 3px 0 var(--orange);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .tag-lime { background: var(--lime); color: #0A0A0A; border-color: var(--lime); }
+    .tag-cyan { background: var(--cyan); color: #0A0A0A; border-color: var(--cyan); }
+    .tag-yellow { background: var(--yellow); color: #0A0A0A; border-color: var(--yellow); }
+    .tag-orange { background: var(--orange); color: #0A0A0A; border-color: var(--orange); }
+
+    .btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: #0A0A0A;
+      border-color: var(--lime);
+      box-shadow: 3px 3px 0 #FFFFFF;
+    }
+
+    .btn-cyan {
+      background: var(--cyan);
+      color: #0A0A0A;
+      border-color: var(--cyan);
+      box-shadow: 3px 3px 0 #FFFFFF;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #0A0A0A;
+      border-color: var(--yellow);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #0A0A0A;
+      border-color: var(--orange);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    /* HOME */
+    .hero-btn {
+      width: 100%;
+      padding: 20px 16px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding-top: 2px;
     }
 
-    .summary-scroll {
-      overflow-y: auto;
-      min-height: 0;
+    .hero-btn.lime {
+      border-color: var(--lime);
+      box-shadow: 4px 4px 0 var(--lime);
     }
+
+    .hero-btn.cyan {
+      border-color: var(--cyan);
+      box-shadow: 4px 4px 0 var(--cyan);
+    }
+
+    .hero-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    /* FORM & SLIDERS */
+    label.field-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input[type="number"], input[type="text"], input[type="url"], textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px 10px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--lime);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--lime);
+      height: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* BIG TIMERS */
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
+      letter-spacing: -0.04em;
+    }
+
+    .timer-display.lg {
+      font-size: 76px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* EXERCISE ROWS */
+    .ex-card {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ex-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .ex-active-row {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ex-active-row.done {
+      border-color: var(--lime);
+      background: #131c05;
+    }
+
+    .ex-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--lime);
+      margin-top: 2px;
+    }
+
+    /* EMOJI RATING */
+    .emoji-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .emoji-btn {
+      height: 44px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .emoji-btn.selected {
+      border-color: var(--lime);
+      background: #1f2b06;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 2px solid var(--lime);
+      box-shadow: 4px 4px 0 var(--lime);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--lime);
+      color: #0A0A0A;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      z-index: 200;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .split-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 120px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .split-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--cyan);
+    }
+
+    .muted { color: var(--muted); }
+    .mono { font-family: var(--font-mono); }
+    .text-lime { color: var(--lime); }
+    .text-cyan { color: var(--cyan); }
+    .text-yellow { color: var(--yellow); }
+    .text-orange { color: var(--orange); }
   </style>
 </head>
 <body>
+  <div id="app">
+    <header class="app-header">
+      <div class="brand" onclick="goHome()" style="cursor:pointer;">
+        <span class="brand-dot"></span> HYBRIDO
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnHome" title="Home" onclick="confirmHome()">⌂</button>
+        <button class="icon-btn" title="Impostazioni" onclick="openSettings()">⚙</button>
+      </div>
+    </header>
 
-  <!-- COMPACT HEADER (48px) -->
-  <header class="w-full max-w-md mx-auto px-3 h-12 shrink-0 flex items-center justify-between border-b-2 border-[#2E2E2E] bg-[#141414]">
-    <div class="flex items-center gap-2 min-w-0">
-      <button onclick="goHomeConfirm()" aria-label="Home" class="w-8 h-8 rounded-lg bg-[#B8FF01] text-[#0A0A0A] border-2 border-black font-black text-base flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#4B6600]">
-        H
-      </button>
-      <div class="leading-tight truncate">
-        <h1 class="font-black text-base tracking-tight text-white leading-none">HYBRIDO</h1>
-        <p id="header-subtitle" class="text-[10px] font-mono-num font-bold text-[#A0A0A0] uppercase tracking-wider truncate">Workout & Run</p>
+    <!-- HOME -->
+    <section id="scr-home" class="screen active">
+      <div class="screen-body center" style="gap:16px;">
+        <div>
+          <span class="tag tag-lime">HYBRIDO v2</span>
+          <h1 style="font-size:32px;font-weight:700;margin-top:6px;line-height:1.05;">COSA FAI OGGI?</h1>
+          <p class="mono muted" style="font-size:11px;margin-top:4px;">Forza superserie · EMOM · Corsa GPS</p>
+        </div>
+
+        <button class="hero-btn lime" onclick="showScreen('scr-day')">
+          <span class="tag tag-lime">FORZA & CONDITIONING</span>
+          <span class="hero-title text-lime">ALLENARMI →</span>
+          <span class="hero-sub">Giorno A / Giorno B · Corda · EMOM 10m</span>
+        </button>
+
+        <button class="hero-btn cyan" onclick="showScreen('scr-run-setup')">
+          <span class="tag tag-cyan">GPS + VOCE 500M</span>
+          <span class="hero-title text-cyan">CORRERE →</span>
+          <span class="hero-sub">Target km & passo · Prep 30s · Split</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCELTA GIORNO -->
+    <section id="scr-day" class="screen">
+      <div class="screen-body center" style="gap:12px;">
+        <h2 style="font-size:22px;">Scegli scheda</h2>
+
+        <button class="hero-btn lime" onclick="selectDay('A')">
+          <span class="tag tag-lime">GIORNO A</span>
+          <span class="hero-title" style="font-size:22px;">Spinta / Tirata / Gambe</span>
+          <span class="hero-sub">SS1: Panca 30kg · Tirata 0kg (x4)<br>SS2: Squat 10kg · Deep 0kg (x3)<br>SS3: Affondi 6kg · Leg raise 0kg (x3)</span>
+        </button>
+
+        <button class="hero-btn yellow" onclick="selectDay('B')">
+          <span class="tag tag-yellow">GIORNO B</span>
+          <span class="hero-title" style="font-size:22px;">Tirata / Spalle / Braccia</span>
+          <span class="hero-sub">SS1: Tirata 0kg · Military 20kg (x3)<br>SS2: Panca 30kg · Squat 10kg (x3)<br>SS3: Affondi inv. 0kg · French 15kg (x3)</span>
+        </button>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-ghost" onclick="showScreen('scr-home')">← Indietro</button>
+      </div>
+    </section>
+
+    <!-- WARMUP SETUP -->
+    <section id="scr-warmup-setup" class="screen">
+      <div class="screen-body center">
+        <div class="card card-orange" style="gap:14px;">
+          <div>
+            <span class="tag tag-orange">RISCALDAMENTO</span>
+            <h2 style="font-size:24px;margin-top:6px;">Salto della corda</h2>
+            <p class="mono muted" style="font-size:11px;margin-top:2px;">Timer di preparazione 5 secondi incluso</p>
+          </div>
+          <div style="text-align:center;">
+            <span id="rope-min-val" class="timer-display text-orange">3</span>
+            <span class="mono muted" style="font-size:14px;">MIN</span>
+          </div>
+          <input type="range" id="rope-slider" min="2" max="7" step="1" value="3" oninput="document.getElementById('rope-min-val').textContent=this.value" />
+          <div style="display:flex;justify-content:space-between;" class="mono muted">
+            <span style="font-size:11px;">2 min</span>
+            <span style="font-size:11px;">7 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-ghost" style="flex:0.4;" onclick="skipWarmup()">Salta</button>
+        <button class="btn btn-orange" style="flex:0.6;" onclick="startWarmup()">Avvia Corda →</button>
+      </div>
+    </section>
+
+    <!-- WARMUP TIMER -->
+    <section id="scr-warmup-run" class="screen">
+      <div class="screen-body center" style="align-items:center;gap:14px;">
+        <span id="warmup-phase-tag" class="tag tag-orange">PREPARAZIONE</span>
+        <div id="warmup-timer" class="timer-display lg text-orange">05</div>
+        <p id="warmup-sub" class="mono muted" style="font-size:12px;">Prendi la corda...</p>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-ghost" onclick="toggleWarmupPause()" id="btn-warmup-pause">Pausa</button>
+        <button class="btn btn-lime" onclick="finishWarmup()">Fine →</button>
+      </div>
+    </section>
+
+    <!-- SUPERSERIE SETUP -->
+    <section id="scr-ss-setup" class="screen">
+      <div class="screen-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <span id="ss-setup-tag" class="tag tag-lime">GIORNO A</span>
+            <h2 id="ss-setup-title" style="font-size:20px;margin-top:4px;">Superserie 1</h2>
+          </div>
+          <div style="width:90px;">
+            <label class="field-label">Serie</label>
+            <input type="number" id="ss-sets-input" min="1" max="10" value="4" />
+          </div>
+        </div>
+        <div id="ss-setup-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-lime" onclick="startSuperserie()">Inizia Superserie →</button>
+      </div>
+    </section>
+
+    <!-- SUPERSERIE ACTIVE -->
+    <section id="scr-ss-active" class="screen">
+      <div class="screen-body center" style="gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span id="ss-active-tag" class="tag tag-lime">SUPERSERIE 1</span>
+          <span id="ss-round-badge" class="tag tag-yellow">SERIE 1 / 4</span>
+        </div>
+        <div id="ss-active-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <p class="mono muted" style="font-size:11px;text-align:center;">Completa gli esercizi e poi premi il pulsante per il recupero di 120s</p>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-lime" id="btn-ss-next" onclick="completeRound()">Serie completata → Recupero</button>
+      </div>
+    </section>
+
+    <!-- REST TIMER -->
+    <section id="scr-rest" class="screen">
+      <div class="screen-body center" style="align-items:center;gap:14px;">
+        <span class="tag tag-yellow">RECUPERO</span>
+        <div id="rest-timer" class="timer-display lg text-yellow">02:00</div>
+        <p id="rest-next-info" class="mono muted" style="font-size:12px;text-align:center;">Prossima: Serie 2</p>
+        <div class="grid-3" style="width:100%;">
+          <button class="btn btn-sm" onclick="adjustRest(-15)">-15s</button>
+          <button class="btn btn-sm" onclick="adjustRest(30)">+30s</button>
+          <button class="btn btn-sm btn-yellow" onclick="skipRest()">Salta →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMOM ASK -->
+    <section id="scr-emom-ask" class="screen">
+      <div class="screen-body center">
+        <div class="card card-orange" style="gap:12px;">
+          <span class="tag tag-orange">OPZIONALE</span>
+          <h2 style="font-size:24px;">EMOM Flessioni (10 min)</h2>
+          <p class="mono muted" style="font-size:11px;">Ogni 2 minuti aumenta di +1 flessione. Vuoi farlo ora?</p>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Flessioni iniziali</label>
+              <input type="number" id="emom-start-reps" min="1" max="50" value="5" />
+            </div>
+            <div>
+              <label class="field-label">Carico (kg)</label>
+              <input type="number" id="emom-weight" min="0" max="100" step="0.5" value="0" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-ghost" onclick="finishWorkout(false)">Salta e chiudi</button>
+        <button class="btn btn-orange" onclick="startEmom()">Fai EMOM →</button>
+      </div>
+    </section>
+
+    <!-- EMOM ACTIVE -->
+    <section id="scr-emom-run" class="screen">
+      <div class="screen-body center" style="align-items:center;gap:12px;">
+        <div style="display:flex;gap:8px;">
+          <span id="emom-min-badge" class="tag tag-orange">MINUTO 1 / 10</span>
+          <span id="emom-weight-badge" class="tag">0 KG</span>
+        </div>
+        <div id="emom-timer" class="timer-display lg text-orange">01:00</div>
+        <div class="stat-box" style="width:100%;border-color:var(--orange);">
+          <div class="stat-lbl">OBIETTIVO QUESTO MINUTO</div>
+          <div id="emom-reps-target" class="stat-val text-orange" style="font-size:36px;">5 FLESSIONI</div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-ghost" onclick="finishWorkout(true)">Interrompi</button>
+        <button class="btn btn-lime" onclick="finishWorkout(true)">Fine EMOM →</button>
+      </div>
+    </section>
+
+    <!-- WORKOUT SUMMARY -->
+    <section id="scr-workout-summary" class="screen">
+      <div class="screen-body">
+        <div id="workout-shot" class="card card-lime" style="gap:10px;background:#141414;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="tag tag-lime" id="sum-w-day">GIORNO A</span>
+            <span class="mono muted" style="font-size:11px;" id="sum-w-date"></span>
+          </div>
+          <div class="grid-3">
+            <div class="stat-box">
+              <div class="stat-val" id="sum-w-dur">--</div>
+              <div class="stat-lbl">Durata</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="sum-w-rope">--</div>
+              <div class="stat-lbl">Corda</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="sum-w-emom">NO</div>
+              <div class="stat-lbl">EMOM</div>
+            </div>
+          </div>
+          <div id="sum-w-details" class="mono" style="font-size:11px;color:#DDD;display:flex;flex-direction:column;gap:4px;"></div>
+        </div>
+
+        <div>
+          <label class="field-label">Come ti sei sentito?</label>
+          <div class="emoji-row" id="w-emoji-row" style="margin-top:4px;">
+            <button class="emoji-btn" onclick="pickEmoji('w', this)">😵</button>
+            <button class="emoji-btn" onclick="pickEmoji('w', this)">😓</button>
+            <button class="emoji-btn selected" onclick="pickEmoji('w', this)">🙂</button>
+            <button class="emoji-btn" onclick="pickEmoji('w', this)">💪</button>
+            <button class="emoji-btn" onclick="pickEmoji('w', this)">🔥</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Note</label>
+          <textarea id="w-notes" rows="2" placeholder="Sensazioni, dolori, record..."></textarea>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-ghost" style="flex:0.4;" onclick="saveScreenshot('workout-shot', 'hybrido-workout.png')">📸 PNG</button>
+        <button class="btn btn-lime" style="flex:0.6;" id="btn-save-w" onclick="sendWorkoutToSheet()">Salva su Sheet</button>
+      </div>
+    </section>
+
+    <!-- RUN SETUP -->
+    <section id="scr-run-setup" class="screen">
+      <div class="screen-body center">
+        <div class="card card-cyan" style="gap:12px;">
+          <div>
+            <span class="tag tag-cyan">CORSA GPS</span>
+            <h2 style="font-size:24px;margin-top:6px;">Imposta obiettivo</h2>
+            <p class="mono muted" style="font-size:11px;margin-top:2px;">Prep 30s · Voce italiana ogni 500m</p>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Distanza (km)</label>
+              <input type="number" id="run-target-km" min="0.5" max="42.2" step="0.5" value="5" />
+            </div>
+            <div>
+              <label class="field-label">Passo target (min/km)</label>
+              <input type="text" id="run-target-pace" value="5:30" placeholder="5:30" />
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;">
+            <label class="field-label" style="color:var(--text);">Voce ogni 500 m</label>
+            <input type="checkbox" id="run-voice-toggle" checked style="width:20px;height:20px;accent-color:var(--cyan);" />
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-ghost" style="flex:0.4;" onclick="showScreen('scr-home')">← Indietro</button>
+        <button class="btn btn-cyan" style="flex:0.6;" onclick="startRunPrep()">Avvia (30s) →</button>
+      </div>
+    </section>
+
+    <!-- RUN PREP -->
+    <section id="scr-run-prep" class="screen">
+      <div class="screen-body center" style="align-items:center;gap:14px;">
+        <span class="tag tag-cyan">PREPARAZIONE GPS</span>
+        <div id="run-prep-timer" class="timer-display lg text-cyan">30</div>
+        <p class="mono muted" style="font-size:12px;">Preparati a partire...</p>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-ghost" onclick="cancelRunPrep()">Annulla</button>
+        <button class="btn btn-cyan" onclick="startRunNow()">Parti subito →</button>
+      </div>
+    </section>
+
+    <!-- RUN ACTIVE -->
+    <section id="scr-run-active" class="screen">
+      <div class="screen-body" style="gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="tag tag-cyan">IN CORSA</span>
+          <span class="mono muted" style="font-size:11px;" id="run-gps-status">GPS attivo</span>
+        </div>
+
+        <div class="stat-box" style="border-color:var(--cyan);">
+          <div class="stat-lbl">DISTANZA</div>
+          <div id="run-dist-val" class="stat-val text-cyan" style="font-size:44px;">0.00 km</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="stat-box">
+            <div class="stat-val" id="run-time-val">00:00</div>
+            <div class="stat-lbl">Tempo</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="run-pace-val">--:--</div>
+            <div class="stat-lbl">Passo medio</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:8px;gap:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mono muted" style="font-size:10px;">SPLIT 500M</span>
+            <button class="btn btn-sm" style="width:auto;min-height:28px;font-size:10px;" onclick="simulate500m()">+ Simula 500m</button>
+          </div>
+          <div id="run-splits-list" class="split-list">
+            <div class="muted" style="padding:4px;">In attesa del primo 500m...</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-ghost" style="flex:0.4;" id="btn-run-pause" onclick="toggleRunPause()">Pausa</button>
+        <button class="btn btn-cyan" style="flex:0.6;" onclick="stopRun()">Termina →</button>
+      </div>
+    </section>
+
+    <!-- RUN SUMMARY -->
+    <section id="scr-run-summary" class="screen">
+      <div class="screen-body">
+        <div id="run-shot" class="card card-cyan" style="gap:10px;background:#141414;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="tag tag-cyan">CORSA</span>
+            <span class="mono muted" style="font-size:11px;" id="sum-r-date"></span>
+          </div>
+          <div class="grid-3">
+            <div class="stat-box">
+              <div class="stat-val text-cyan" id="sum-r-dist">0.00</div>
+              <div class="stat-lbl">km</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="sum-r-dur">00:00</div>
+              <div class="stat-lbl">Durata</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="sum-r-pace">--:--</div>
+              <div class="stat-lbl">min/km</div>
+            </div>
+          </div>
+          <div id="sum-r-splits" class="split-list"></div>
+        </div>
+
+        <div>
+          <label class="field-label">Valutazione</label>
+          <div class="emoji-row" id="r-emoji-row" style="margin-top:4px;">
+            <button class="emoji-btn" onclick="pickEmoji('r', this)">😵</button>
+            <button class="emoji-btn" onclick="pickEmoji('r', this)">😓</button>
+            <button class="emoji-btn selected" onclick="pickEmoji('r', this)">🙂</button>
+            <button class="emoji-btn" onclick="pickEmoji('r', this)">💪</button>
+            <button class="emoji-btn" onclick="pickEmoji('r', this)">🔥</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Note</label>
+          <textarea id="r-notes" rows="2" placeholder="Meteo, sensazioni, percorso..."></textarea>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <button class="btn btn-ghost" style="flex:0.4;" onclick="saveScreenshot('run-shot', 'hybrido-corsa.png')">📸 PNG</button>
+        <button class="btn btn-cyan" style="flex:0.6;" id="btn-save-r" onclick="sendRunToSheet()">Salva su Sheet</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-backdrop">
+      <div class="modal">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:16px;">IMPOSTAZIONI</h3>
+          <button class="icon-btn" onclick="closeSettings()">✕</button>
+        </div>
+        <div>
+          <label class="field-label">Google Apps Script URL (/exec)</label>
+          <input type="url" id="setting-url" placeholder="https://script.google.com/macros/s/.../exec" style="margin-top:4px;font-size:12px;" />
+        </div>
+        <button class="btn btn-lime" onclick="saveSettings()">Salva</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetSettingsUrl()">Ripristina URL predefinito</button>
       </div>
     </div>
-    <div class="flex items-center gap-1.5">
-      <button id="header-back-btn" onclick="goBack()" aria-label="Indietro" class="hidden brutal-btn btn-dark px-2.5 py-0 min-h-[34px] text-xs font-black">
-        ←
-      </button>
-      <button onclick="openSettings()" aria-label="Impostazioni Google Sheets" class="brutal-btn btn-dark px-2.5 py-0 min-h-[34px] text-sm">
-        ⚙️
-      </button>
-    </div>
-  </header>
 
-  <!-- MAIN 100dvh APP SHELL -->
-  <main id="app" class="w-full max-w-md mx-auto flex-1 min-h-0 px-3 py-2.5 overflow-hidden">
-    <!-- Dynamic compact views injected here -->
-  </main>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-lg border-2 border-black bg-[#B8FF01] text-[#0A0A0A] font-black text-xs shadow-[3px_3px_0px_#4B6600] text-center max-w-[90vw]"></div>
-
-  <!-- SETTINGS MODAL -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-3">
-    <div class="brutal-card w-full max-w-sm p-4 space-y-3 bg-[#141414]">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-black text-[#B8FF01]">IMPOSTAZIONI</h2>
-        <button onclick="closeSettings()" class="brutal-btn btn-dark px-2.5 min-h-[34px] text-xs">✕</button>
-      </div>
-      <div class="space-y-1.5">
-        <label class="block text-xs font-black text-white uppercase">URL Google Apps Script (Web App)</label>
-        <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="brutal-input text-xs" />
-        <p class="text-[11px] text-[#A0A0A0] leading-snug">
-          Salvato in locale. Usato per inviare allenamenti e corse a Google Sheets tramite POST JSON.
-        </p>
-      </div>
-      <div class="grid grid-cols-2 gap-2 pt-1">
-        <button onclick="saveSettings()" class="brutal-btn btn-green py-2 text-xs">Salva URL</button>
-        <button onclick="closeSettings()" class="brutal-btn btn-dark py-2 text-xs">Annulla</button>
-      </div>
-    </div>
+    <div id="toast" class="toast"></div>
   </div>
 
   <script>
-    // =========================================================================
-    // DATI ESATTI DELLA SCHEDA (Giorno A & Giorno B)
-    // =========================================================================
-    const WORKOUT_DATA = {
-      A: {
-        name: "GIORNO A",
-        supersets: [
-          {
-            id: "A1",
-            title: "Superserie 1",
-            sets: 4,
-            exercises: [
-              { name: "Panca piana bilanciere", reps: 8, note: "", weight: 30 },
-              { name: "Tirata alle parallele da terra", reps: 10, note: "", weight: 0 }
-            ]
-          },
-          {
-            id: "A2",
-            title: "Superserie 2",
-            sets: 3,
-            exercises: [
-              { name: "Squat", reps: 8, note: "", weight: 10 },
-              { name: "Deep parallele", reps: 6, note: "", weight: 0 }
-            ]
-          },
-          {
-            id: "A3",
-            title: "Superserie 3",
-            sets: 3,
-            exercises: [
-              { name: "Affondi alternati", reps: 15, note: "per gamba", weight: 6 },
-              { name: "Leg raise", reps: 8, note: "", weight: 0 }
-            ]
-          }
-        ]
-      },
-      B: {
-        name: "GIORNO B",
-        supersets: [
-          {
-            id: "B1",
-            title: "Superserie 1",
-            sets: 3,
-            exercises: [
-              { name: "Tirata alle parallele da terra", reps: 10, note: "", weight: 0 },
-              { name: "Military press manubri seduto", reps: 8, note: "", weight: 20 }
-            ]
-          },
-          {
-            id: "B2",
-            title: "Superserie 2",
-            sets: 3,
-            exercises: [
-              { name: "Panca piana bilanciere", reps: 8, note: "", weight: 30 },
-              { name: "Squat", reps: 8, note: "", weight: 10 }
-            ]
-          },
-          {
-            id: "B3",
-            title: "Superserie 3",
-            sets: 3,
-            exercises: [
-              { name: "Affondi inversi", reps: 12, note: "per gamba", weight: 0 },
-              { name: "French press manubri", reps: 10, note: "", weight: 15 }
-            ]
-          }
-        ]
-      }
+    // URL Google Apps Script predefinito
+    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwL9ouKGbTsLw3z010rzW4gBXL9VvVa_tevNkxIx3H_DEebDuMN-ePDgLps3w9nrN_9/exec';
+    const DRAFT_KEY = 'hybrido_draft_v1';
+
+    function getScriptUrl() {
+      return localStorage.getItem('hybrido_script_url') || DEFAULT_SCRIPT_URL;
+    }
+
+    // SCHEDE ALLENAMENTO
+    const PLANS = {
+      A: [
+        {
+          name: 'Superserie 1',
+          sets: 4,
+          exercises: [
+            { name: 'Panca piana bilanciere', reps: 8, weight: 30, unit: 'rep' },
+            { name: 'Tirata alle parallele da terra', reps: 10, weight: 0, unit: 'rep' }
+          ]
+        },
+        {
+          name: 'Superserie 2',
+          sets: 3,
+          exercises: [
+            { name: 'Squat', reps: 8, weight: 10, unit: 'rep' },
+            { name: 'Deep parallele', reps: 6, weight: 0, unit: 'rep' }
+          ]
+        },
+        {
+          name: 'Superserie 3',
+          sets: 3,
+          exercises: [
+            { name: 'Affondi alternati', reps: 15, weight: 6, unit: 'per gamba' },
+            { name: 'Leg raise', reps: 8, weight: 0, unit: 'rep' }
+          ]
+        }
+      ],
+      B: [
+        {
+          name: 'Superserie 1',
+          sets: 3,
+          exercises: [
+            { name: 'Tirata alle parallele da terra', reps: 10, weight: 0, unit: 'rep' },
+            { name: 'Military press manubri seduto', reps: 8, weight: 20, unit: 'rep' }
+          ]
+        },
+        {
+          name: 'Superserie 2',
+          sets: 3,
+          exercises: [
+            { name: 'Panca piana bilanciere', reps: 8, weight: 30, unit: 'rep' },
+            { name: 'Squat', reps: 8, weight: 10, unit: 'rep' }
+          ]
+        },
+        {
+          name: 'Superserie 3',
+          sets: 3,
+          exercises: [
+            { name: 'Affondi inversi', reps: 12, weight: 0, unit: 'per gamba' },
+            { name: 'French press manubri', reps: 10, weight: 15, unit: 'rep' }
+          ]
+        }
+      ]
     };
 
-    const STORAGE_KEY_URL = "hybrido_gas_url";
-    const EMOJIS = [
-      { val: 1, icon: "😫" },
-      { val: 2, icon: "😐" },
-      { val: 3, icon: "🙂" },
-      { val: 4, icon: "💪" },
-      { val: 5, icon: "🔥" }
-    ];
-
-    // =========================================================================
-    // STATO GLOBALE
-    // =========================================================================
+    // STATO
     let state = {
-      screen: "home",
-      day: null,
+      day: 'A',
+      plan: [],
+      ssIdx: 0,
+      round: 1,
       startTime: null,
-      startTimeStr: "",
       endTime: null,
-      endTimeStr: "",
-      warmupMinutes: 3,
-      warmupCompleted: false,
-      supersets: [],
-      currentSSIndex: 0,
-      currentSet: 1,
+      ropeMin: 0,
       emomDone: false,
       emomStartReps: 5,
       emomWeight: 0,
-      emomCurrentMin: 1,
-      emomSecInMin: 60,
-      rating: null,
-      ratingEmoji: "",
-      notes: "",
-      timerPhase: "idle",
-      timerRemaining: 0,
-      timerTotal: 0,
-      timerPaused: false,
-      // Run state
-      runTargetKm: 5.0,
-      runTargetPaceMin: 6,
-      runTargetPaceSec: 30,
-      runDistanceMeters: 0,
-      runElapsedSec: 0,
-      runPaused: false,
-      runVoiceEnabled: true,
-      runLastSplitMeter: 0,
-      runSplits: [],
-      runLastPos: null,
-      runGpsStatus: "In attesa GPS...",
-      runCurrentSpeedMs: 0
+      wEmoji: '🙂',
+      rEmoji: '🙂'
     };
 
-    let activeInterval = null;
-    let runWatchId = null;
-    let runInterval = null;
-    let wakeLock = null;
-    let audioCtx = null;
+    let warmupInterval = null;
+    let warmupRemaining = 0;
+    let warmupPhase = 'prep';
+    let warmupPaused = false;
 
-    // =========================================================================
-    // WAKE LOCK, AUDIO & SPEECH
-    // =========================================================================
-    async function requestWakeLock() {
-      try {
-        if ("wakeLock" in navigator) {
-          wakeLock = await navigator.wakeLock.request("screen");
+    let restInterval = null;
+    let restRemaining = 120;
+
+    let emomInterval = null;
+    let emomElapsed = 0;
+
+    // RUN STATE
+    let runState = {
+      targetKm: 5,
+      targetPace: '5:30',
+      voice: true,
+      startTime: null,
+      endTime: null,
+      distKm: 0,
+      elapsedSec: 0,
+      paused: false,
+      lastPos: null,
+      watchId: null,
+      timerId: null,
+      prepId: null,
+      nextSplitKm: 0.5,
+      splits: []
+    };
+
+    // PERSISTENZA BOZZA IN CASO DI CHIUSURA ACCIDENTALE
+    function clearDraft() {
+      try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+    }
+
+    function saveDraft() {
+      const activeScreen = document.querySelector('.screen.active')?.id || 'scr-home';
+      if (
+        activeScreen === 'scr-home' ||
+        activeScreen === 'scr-workout-summary' ||
+        activeScreen === 'scr-run-summary'
+      ) {
+        clearDraft();
+        return;
+      }
+
+      const draft = {
+        savedAt: Date.now(),
+        screen: activeScreen,
+        state: {
+          ...state,
+          startTime: state.startTime ? state.startTime.toISOString() : null,
+          endTime: state.endTime ? state.endTime.toISOString() : null
+        },
+        timers: {
+          warmupPhase,
+          warmupRemaining,
+          warmupPaused,
+          restRemaining,
+          nextIsNewSS: Boolean(window._nextIsNewSS),
+          emomElapsed
+        },
+        runState: {
+          targetKm: runState.targetKm,
+          targetPace: runState.targetPace,
+          voice: runState.voice,
+          startTime: runState.startTime ? runState.startTime.toISOString() : null,
+          endTime: runState.endTime ? runState.endTime.toISOString() : null,
+          distKm: runState.distKm,
+          elapsedSec: runState.elapsedSec,
+          paused: runState.paused,
+          nextSplitKm: runState.nextSplitKm,
+          splits: runState.splits
         }
-      } catch (e) {
-        console.warn("WakeLock non disponibile:", e);
+      };
+
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (_) {}
+    }
+
+    function restoreDraftIfAny() {
+      let raw = null;
+      try { raw = localStorage.getItem(DRAFT_KEY); } catch (_) {}
+      if (!raw) return;
+
+      let draft = null;
+      try { draft = JSON.parse(raw); } catch (_) { clearDraft(); return; }
+
+      if (!draft?.screen || Date.now() - (draft.savedAt || 0) > 12 * 60 * 60 * 1000) {
+        clearDraft();
+        return;
+      }
+
+      const label = draft.screen.startsWith('scr-run') ? 'una corsa' : `l'allenamento (Giorno ${draft.state?.day || 'A'})`;
+      if (!confirm(`Ho trovato ${label} non terminata. Vuoi riprenderla?`)) {
+        clearDraft();
+        return;
+      }
+
+      state = {
+        ...state,
+        ...draft.state,
+        startTime: draft.state?.startTime ? new Date(draft.state.startTime) : null,
+        endTime: draft.state?.endTime ? new Date(draft.state.endTime) : null
+      };
+
+      runState = {
+        ...runState,
+        ...draft.runState,
+        startTime: draft.runState?.startTime ? new Date(draft.runState.startTime) : null,
+        endTime: draft.runState?.endTime ? new Date(draft.runState.endTime) : null,
+        lastPos: null,
+        watchId: null,
+        timerId: null,
+        prepId: null
+      };
+
+      warmupPhase = draft.timers?.warmupPhase || 'prep';
+      warmupRemaining = draft.timers?.warmupRemaining ?? 5;
+      warmupPaused = Boolean(draft.timers?.warmupPaused);
+      restRemaining = draft.timers?.restRemaining ?? 120;
+      window._nextIsNewSS = Boolean(draft.timers?.nextIsNewSS);
+      emomElapsed = draft.timers?.emomElapsed ?? 0;
+
+      if (draft.screen === 'scr-ss-setup') {
+        openSuperserieSetup();
+      } else if (draft.screen === 'scr-ss-active') {
+        renderActiveSuperserie();
+        showScreen('scr-ss-active');
+      } else if (draft.screen === 'scr-warmup-run') {
+        document.getElementById('btn-warmup-pause').textContent = warmupPaused ? 'Riprendi' : 'Pausa';
+        updateWarmupUI();
+        showScreen('scr-warmup-run');
+      } else if (draft.screen === 'scr-rest') {
+        document.getElementById('rest-timer').textContent = fmtTime(restRemaining);
+        showScreen('scr-rest');
+      } else if (draft.screen === 'scr-emom-run') {
+        document.getElementById('emom-weight-badge').textContent = `${state.emomWeight} KG`;
+        updateEmomUI();
+        showScreen('scr-emom-run');
+      } else if (draft.screen === 'scr-run-active') {
+        document.getElementById('run-target-km').value = runState.targetKm;
+        document.getElementById('run-target-pace').value = runState.targetPace;
+        document.getElementById('run-voice-toggle').checked = runState.voice;
+        document.getElementById('btn-run-pause').textContent = runState.paused ? 'Riprendi' : 'Pausa';
+        if (runState.splits.length) renderSplits('run-splits-list');
+        updateRunUI();
+        showScreen('scr-run-active');
+        clearInterval(runState.timerId);
+        runState.timerId = setInterval(() => {
+          if (runState.paused) return;
+          runState.elapsedSec++;
+          updateRunUI();
+        }, 1000);
+        if ('geolocation' in navigator) {
+          runState.watchId = navigator.geolocation.watchPosition(pos => {
+            if (runState.paused) return;
+            const { latitude, longitude, accuracy } = pos.coords;
+            document.getElementById('run-gps-status').textContent = `GPS ±${Math.round(accuracy)}m`;
+            if (runState.lastPos && accuracy < 40) {
+              const d = haversineKm(runState.lastPos.lat, runState.lastPos.lon, latitude, longitude);
+              if (d > 0.004 && d < 0.2) addDistance(d);
+            }
+            runState.lastPos = { lat: latitude, lon: longitude };
+          }, () => {
+            document.getElementById('run-gps-status').textContent = 'GPS non disponibile';
+          }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 });
+        }
+      } else {
+        showScreen(draft.screen);
       }
     }
 
-    function releaseWakeLock() {
-      if (wakeLock) {
-        wakeLock.release().catch(() => {});
-        wakeLock = null;
+    // AUDIO BEEP
+    const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
+    function beep(freq = 880, dur = 120) {
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.frequency.value = freq;
+      osc.start();
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur / 1000);
+      osc.stop(audioCtx.currentTime + dur / 1000);
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'it-IT';
+      window.speechSynthesis.speak(u);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      saveDraft();
+    }
+
+    function goHome() {
+      clearAllTimers();
+      clearDraft();
+      showScreen('scr-home');
+    }
+
+    function confirmHome() {
+      const active = document.querySelector('.screen.active').id;
+      if (active === 'scr-home') return;
+      if (confirm('Tornare alla Home? I progressi non salvati andranno persi.')) {
+        goHome();
       }
-    }
-
-    function initAudio() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-    }
-
-    function playBeep(freq = 880, duration = 0.14, type = "square", volume = 0.18) {
-      try {
-        initAudio();
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {
-        console.warn("Audio non disponibile:", e);
-      }
-    }
-
-    function playStartChime() {
-      playBeep(1046, 0.12, "square", 0.22);
-      setTimeout(() => playBeep(1318, 0.24, "square", 0.25), 160);
-    }
-
-    function speakItalian(text) {
-      if (!state.runVoiceEnabled || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "it-IT";
-        utter.rate = 1.0;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        console.warn("SpeechSynthesis error:", e);
-      }
-    }
-
-    // =========================================================================
-    // HELPERS
-    // =========================================================================
-    function formatHHMM(date) {
-      return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
-    }
-
-    function formatMMSS(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
-    }
-
-    function formatPace(secPerKm) {
-      if (!secPerKm || !isFinite(secPerKm) || secPerKm <= 0 || secPerKm > 3600) return "--:--";
-      const total = Math.round(secPerKm);
-      const m = Math.floor(total / 60);
-      const s = total % 60;
-      return `${m}:${String(s).padStart(2, "0")}`;
-    }
-
-    function haversineMeters(lat1, lon1, lat2, lon2) {
-      const R = 6371000;
-      const toRad = d => (d * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) ** 2 +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     function clearAllTimers() {
-      if (activeInterval) { clearInterval(activeInterval); activeInterval = null; }
-      if (runInterval) { clearInterval(runInterval); runInterval = null; }
-      if (runWatchId !== null && navigator.geolocation) {
-        navigator.geolocation.clearWatch(runWatchId);
-        runWatchId = null;
+      clearInterval(warmupInterval);
+      clearInterval(restInterval);
+      clearInterval(emomInterval);
+      clearInterval(runState.timerId);
+      clearInterval(runState.prepId);
+      if (runState.watchId !== null) {
+        navigator.geolocation.clearWatch(runState.watchId);
+        runState.watchId = null;
       }
     }
 
-    function showToast(msg, duration = 2200) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), duration);
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    function goHomeConfirm() {
-      clearAllTimers();
-      releaseWakeLock();
-      state.screen = "home";
-      render();
+    function fmtClock(d) {
+      return d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
     }
 
-    function goBack() {
-      clearAllTimers();
-      if (state.screen === "workout_select" || state.screen === "run_setup") {
-        state.screen = "home";
-      } else if (state.screen === "warmup") {
-        state.timerPhase = "idle";
-        state.screen = "workout_select";
-      } else if (state.screen === "ss_config") {
-        state.screen = state.currentSSIndex > 0 ? "ss_exec" : "warmup";
-      } else if (state.screen === "ss_exec") {
-        state.screen = "ss_config";
-      } else if (state.screen === "rest") {
-        state.screen = "ss_exec";
-      } else if (state.screen === "emom_config") {
-        state.screen = "emom_ask";
-      } else if (state.screen === "run_prep") {
-        state.screen = "run_setup";
-      } else {
-        state.screen = "home";
-      }
-      render();
+    function fmtDate(d) {
+      return d.toISOString().split('T')[0];
     }
 
+    // SETTINGS
     function openSettings() {
-      document.getElementById("gas-url-input").value = localStorage.getItem(STORAGE_KEY_URL) || "";
-      document.getElementById("settings-modal").classList.remove("hidden");
+      document.getElementById('setting-url').value = getScriptUrl();
+      document.getElementById('settings-modal').classList.add('open');
     }
 
     function closeSettings() {
-      document.getElementById("settings-modal").classList.add("hidden");
+      document.getElementById('settings-modal').classList.remove('open');
     }
 
     function saveSettings() {
-      localStorage.setItem(STORAGE_KEY_URL, document.getElementById("gas-url-input").value.trim());
+      const val = document.getElementById('setting-url').value.trim();
+      if (val) {
+        localStorage.setItem('hybrido_script_url', val);
+        showToast('URL salvato!');
+      }
       closeSettings();
-      showToast("URL salvato!");
     }
 
-    async function downloadScreenshot(elementId, filenamePrefix) {
-      const el = document.getElementById(elementId);
-      if (!el || typeof html2canvas === "undefined") {
-        showToast("html2canvas non disponibile.");
-        return;
-      }
-      try {
-        showToast("Generazione PNG...", 1200);
-        const canvas = await html2canvas(el, { backgroundColor: "#0A0A0A", scale: 2 });
-        const link = document.createElement("a");
-        link.download = `${filenamePrefix}_${new Date().toISOString().slice(0, 10)}.png`;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-      } catch (e) {
-        showToast("Errore screenshot.");
-      }
+    function resetSettingsUrl() {
+      localStorage.removeItem('hybrido_script_url');
+      document.getElementById('setting-url').value = DEFAULT_SCRIPT_URL;
+      showToast('URL predefinito ripristinato');
     }
 
-    async function postToSheets(payload, statusElId) {
-      const url = localStorage.getItem(STORAGE_KEY_URL);
-      const statusEl = document.getElementById(statusElId);
-      if (!url) {
-        if (statusEl) {
-          statusEl.textContent = "Configura l'URL nelle Impostazioni (⚙️).";
-          statusEl.className = "text-[11px] font-black text-[#FF5C00] text-center";
-        }
-        openSettings();
-        return;
-      }
-      if (statusEl) {
-        statusEl.textContent = "Invio in corso...";
-        statusEl.className = "text-[11px] font-black text-[#B8FF01] text-center";
-      }
-      try {
-        await fetch(url, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (statusEl) {
-          statusEl.textContent = "✓ Salvato su Google Sheets!";
-          statusEl.className = "text-xs font-black text-[#0A0A0A] bg-[#B8FF01] px-2 py-0.5 rounded border-2 border-black text-center";
-        }
-        showToast("Inviato a Google Sheets!");
-      } catch (e) {
-        if (statusEl) {
-          statusEl.textContent = "Errore di rete durante l'invio.";
-          statusEl.className = "text-[11px] font-black text-[#FF5C00] text-center";
-        }
-      }
-    }
-
-    // =========================================================================
-    // ALLENARMI (WORKOUT) LOGIC
-    // =========================================================================
-    function goWorkoutSelect() {
-      initAudio();
-      state.screen = "workout_select";
-      render();
-    }
-
-    function startDay(dayKey) {
-      initAudio();
-      clearAllTimers();
-      requestWakeLock();
-      const now = new Date();
-      state.day = dayKey;
-      state.startTime = now;
-      state.startTimeStr = formatHHMM(now);
-      state.endTime = null;
-      state.endTimeStr = "";
-      state.warmupMinutes = 3;
-      state.warmupCompleted = false;
-      state.supersets = JSON.parse(JSON.stringify(WORKOUT_DATA[dayKey].supersets));
-      state.currentSSIndex = 0;
-      state.currentSet = 1;
+    // WORKOUT FLOW
+    function selectDay(day) {
+      state.day = day;
+      state.plan = JSON.parse(JSON.stringify(PLANS[day]));
+      state.ssIdx = 0;
+      state.round = 1;
+      state.startTime = new Date();
+      state.ropeMin = 0;
       state.emomDone = false;
-      state.emomStartReps = 5;
-      state.emomWeight = 0;
-      state.rating = null;
-      state.ratingEmoji = "";
-      state.notes = "";
-      state.timerPhase = "idle";
-      state.timerPaused = false;
-      state.screen = "warmup";
-      render();
-    }
-
-    function updateWarmupSlider(val) {
-      state.warmupMinutes = parseInt(val, 10);
-      const el = document.getElementById("warmup-min-label");
-      if (el) el.textContent = `${state.warmupMinutes} min`;
-    }
-
-    function startWarmupTimer() {
-      initAudio();
-      clearAllTimers();
-      state.timerPhase = "prep";
-      state.timerRemaining = 5;
-      state.timerTotal = 5;
-      state.timerPaused = false;
-      playBeep(660, 0.12);
-      render();
-
-      activeInterval = setInterval(() => {
-        if (state.timerPaused) return;
-        state.timerRemaining--;
-        if (state.timerPhase === "prep") {
-          if (state.timerRemaining > 0 && state.timerRemaining <= 3) playBeep(740, 0.1);
-          if (state.timerRemaining <= 0) {
-            playStartChime();
-            state.timerPhase = "active";
-            state.timerTotal = state.warmupMinutes * 60;
-            state.timerRemaining = state.timerTotal;
-          }
-        } else {
-          if (state.timerRemaining > 0 && state.timerRemaining <= 3) playBeep(880, 0.1);
-          if (state.timerRemaining <= 0) {
-            clearAllTimers();
-            playStartChime();
-            state.warmupCompleted = true;
-            state.timerPhase = "idle";
-            state.screen = "ss_config";
-            render();
-            return;
-          }
-        }
-        const disp = document.getElementById("warmup-timer-display");
-        const badge = document.getElementById("warmup-phase-badge");
-        const bar = document.getElementById("warmup-progress-bar");
-        if (disp) disp.textContent = state.timerPhase === "prep" ? `00:0${state.timerRemaining}` : formatMMSS(state.timerRemaining);
-        if (badge) {
-          badge.textContent = state.timerPhase === "prep" ? "PREPARAZIONE — CORDA" : "SALTO CORDA IN CORSO";
-          badge.className = `inline-block px-3 py-1 rounded-full border-2 border-black ${state.timerPhase === "prep" ? "bg-[#FFD600]" : "bg-[#B8FF01]"} text-[#0A0A0A] font-black text-[11px] uppercase`;
-        }
-        if (bar) {
-          const pct = state.timerTotal > 0 ? ((state.timerTotal - state.timerRemaining) / state.timerTotal) * 100 : 0;
-          bar.style.width = `${pct}%`;
-        }
-      }, 1000);
-    }
-
-    function togglePauseTimer() {
-      state.timerPaused = !state.timerPaused;
-      render();
+      showScreen('scr-warmup-setup');
     }
 
     function skipWarmup() {
-      clearAllTimers();
-      state.timerPhase = "idle";
-      state.timerPaused = false;
-      state.screen = "ss_config";
-      render();
+      state.ropeMin = 0;
+      openSuperserieSetup();
     }
 
-    function changeSSSets(delta) {
-      const ss = state.supersets[state.currentSSIndex];
-      ss.sets = Math.max(1, Math.min(10, ss.sets + delta));
-      const el = document.getElementById("ss-sets-val");
-      if (el) el.textContent = ss.sets;
+    function startWarmup() {
+      state.ropeMin = parseInt(document.getElementById('rope-slider').value, 10);
+      warmupPhase = 'prep';
+      warmupRemaining = 5;
+      warmupPaused = false;
+      document.getElementById('btn-warmup-pause').textContent = 'Pausa';
+      updateWarmupUI();
+      showScreen('scr-warmup-run');
+      clearInterval(warmupInterval);
+      warmupInterval = setInterval(() => {
+        if (warmupPaused) return;
+        warmupRemaining--;
+        if (warmupRemaining <= 3 && warmupRemaining > 0) beep(660, 90);
+        if (warmupRemaining <= 0) {
+          if (warmupPhase === 'prep') {
+            beep(1040, 250);
+            warmupPhase = 'work';
+            warmupRemaining = state.ropeMin * 60;
+          } else {
+            beep(1040, 400);
+            finishWarmup();
+            return;
+          }
+        }
+        updateWarmupUI();
+        saveDraft();
+      }, 1000);
     }
 
-    function updateExField(exIdx, field, value) {
-      const ss = state.supersets[state.currentSSIndex];
-      if (field === "reps") {
-        const parsed = parseInt(value, 10);
-        ss.exercises[exIdx].reps = isNaN(parsed) ? 0 : parsed;
+    function updateWarmupUI() {
+      const tag = document.getElementById('warmup-phase-tag');
+      const timer = document.getElementById('warmup-timer');
+      const sub = document.getElementById('warmup-sub');
+      if (warmupPhase === 'prep') {
+        tag.textContent = 'PREPARAZIONE';
+        timer.textContent = String(warmupRemaining).padStart(2, '0');
+        sub.textContent = 'Prendi la corda...';
       } else {
-        const parsed = parseFloat(value);
-        ss.exercises[exIdx].weight = isNaN(parsed) ? 0 : parsed;
+        tag.textContent = `CORDA (${state.ropeMin} MIN)`;
+        timer.textContent = fmtTime(warmupRemaining);
+        sub.textContent = 'Ritmo costante';
       }
     }
 
-    function startSupersetExec() {
-      initAudio();
-      state.currentSet = 1;
-      state.screen = "ss_exec";
-      render();
+    function toggleWarmupPause() {
+      warmupPaused = !warmupPaused;
+      document.getElementById('btn-warmup-pause').textContent = warmupPaused ? 'Riprendi' : 'Pausa';
+      saveDraft();
     }
 
-    function completeSet() {
-      initAudio();
-      clearAllTimers();
-      const ss = state.supersets[state.currentSSIndex];
-      const isLastSet = state.currentSet >= ss.sets;
-      const isLastSS = state.currentSSIndex >= state.supersets.length - 1;
-      if (isLastSet && isLastSS) {
-        playStartChime();
-        state.screen = "emom_ask";
-        render();
+    function finishWarmup() {
+      clearInterval(warmupInterval);
+      openSuperserieSetup();
+    }
+
+    function openSuperserieSetup() {
+      const ss = state.plan[state.ssIdx];
+      document.getElementById('ss-setup-tag').textContent = `GIORNO ${state.day} · ${state.ssIdx + 1}/${state.plan.length}`;
+      document.getElementById('ss-setup-title').textContent = ss.name;
+      document.getElementById('ss-sets-input').value = ss.sets;
+
+      const list = document.getElementById('ss-setup-list');
+      list.innerHTML = '';
+      ss.exercises.forEach((ex, i) => {
+        list.innerHTML += `
+          <div class="ex-card">
+            <div class="ex-title">${ex.name}</div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Rep (${ex.unit})</label>
+                <input type="number" id="ss-ex-rep-${i}" min="1" max="100" value="${ex.reps}" />
+              </div>
+              <div>
+                <label class="field-label">Carico (kg)</label>
+                <input type="number" id="ss-ex-wt-${i}" min="0" max="300" step="0.5" value="${ex.weight}" />
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      showScreen('scr-ss-setup');
+    }
+
+    function startSuperserie() {
+      const ss = state.plan[state.ssIdx];
+      ss.sets = parseInt(document.getElementById('ss-sets-input').value, 10) || ss.sets;
+      ss.exercises.forEach((ex, i) => {
+        ex.reps = parseInt(document.getElementById(`ss-ex-rep-${i}`).value, 10) || ex.reps;
+        ex.weight = parseFloat(document.getElementById(`ss-ex-wt-${i}`).value) || 0;
+      });
+      state.round = 1;
+      renderActiveSuperserie();
+      showScreen('scr-ss-active');
+      saveDraft();
+    }
+
+    function renderActiveSuperserie() {
+      const ss = state.plan[state.ssIdx];
+      document.getElementById('ss-active-tag').textContent = ss.name.toUpperCase();
+      document.getElementById('ss-round-badge').textContent = `SERIE ${state.round} / ${ss.sets}`;
+      const list = document.getElementById('ss-active-list');
+      list.innerHTML = '';
+      ss.exercises.forEach(ex => {
+        list.innerHTML += `
+          <div class="ex-active-row" onclick="this.classList.toggle('done')">
+            <div>
+              <div class="ex-title">${ex.name}</div>
+              <div class="ex-meta">${ex.reps} ${ex.unit} · ${ex.weight} kg</div>
+            </div>
+            <span class="mono" style="font-size:18px;">✓</span>
+          </div>
+        `;
+      });
+
+      const isLastRound = state.round >= ss.sets;
+      const isLastSS = state.ssIdx >= state.plan.length - 1;
+      const btn = document.getElementById('btn-ss-next');
+      if (isLastRound && isLastSS) {
+        btn.textContent = 'Fine Superserie →';
+      } else {
+        btn.textContent = 'Serie completata → Recupero 120s';
+      }
+    }
+
+    function completeRound() {
+      const ss = state.plan[state.ssIdx];
+      const isLastRound = state.round >= ss.sets;
+      const isLastSS = state.ssIdx >= state.plan.length - 1;
+
+      if (isLastRound && isLastSS) {
+        showScreen('scr-emom-ask');
         return;
       }
-      startRestTimer(120);
+
+      if (isLastRound) {
+        state.ssIdx++;
+        state.round = 1;
+        document.getElementById('rest-next-info').textContent = `Prossima: ${state.plan[state.ssIdx].name}`;
+        startRest(true);
+      } else {
+        state.round++;
+        document.getElementById('rest-next-info').textContent = `Prossima: Serie ${state.round} / ${ss.sets}`;
+        startRest(false);
+      }
+      saveDraft();
     }
 
-    function startRestTimer(seconds) {
-      clearAllTimers();
-      state.screen = "rest";
-      state.timerTotal = seconds;
-      state.timerRemaining = seconds;
-      state.timerPaused = false;
-      playBeep(523, 0.12);
-      render();
-
-      activeInterval = setInterval(() => {
-        if (state.timerPaused) return;
-        state.timerRemaining--;
-        if (state.timerRemaining > 0 && state.timerRemaining <= 3) playBeep(880, 0.12);
-        if (state.timerRemaining <= 0) {
-          clearAllTimers();
-          playStartChime();
-          proceedAfterRest();
+    function startRest(nextIsNewSS) {
+      restRemaining = 120;
+      document.getElementById('rest-timer').textContent = fmtTime(restRemaining);
+      showScreen('scr-rest');
+      clearInterval(restInterval);
+      window._nextIsNewSS = nextIsNewSS;
+      restInterval = setInterval(() => {
+        restRemaining--;
+        if (restRemaining <= 3 && restRemaining > 0) beep(660, 90);
+        if (restRemaining <= 0) {
+          beep(1040, 250);
+          skipRest();
           return;
         }
-        const d = document.getElementById("rest-timer-display");
-        const b = document.getElementById("rest-progress-bar");
-        if (d) d.textContent = formatMMSS(state.timerRemaining);
-        if (b) b.style.width = `${state.timerTotal > 0 ? (state.timerRemaining / state.timerTotal) * 100 : 0}%`;
+        document.getElementById('rest-timer').textContent = fmtTime(restRemaining);
+        saveDraft();
       }, 1000);
     }
 
     function adjustRest(delta) {
-      state.timerRemaining = Math.max(0, state.timerRemaining + delta);
-      if (state.timerRemaining > state.timerTotal) state.timerTotal = state.timerRemaining;
-      if (state.timerRemaining === 0) {
-        clearAllTimers();
-        playStartChime();
-        proceedAfterRest();
-      } else {
-        const d = document.getElementById("rest-timer-display");
-        const b = document.getElementById("rest-progress-bar");
-        if (d) d.textContent = formatMMSS(state.timerRemaining);
-        if (b) b.style.width = `${(state.timerRemaining / state.timerTotal) * 100}%`;
-      }
+      restRemaining = Math.max(5, restRemaining + delta);
+      document.getElementById('rest-timer').textContent = fmtTime(restRemaining);
+      saveDraft();
     }
 
     function skipRest() {
-      clearAllTimers();
-      proceedAfterRest();
-    }
-
-    function proceedAfterRest() {
-      const ss = state.supersets[state.currentSSIndex];
-      if (state.currentSet < ss.sets) {
-        state.currentSet++;
-        state.screen = "ss_exec";
+      clearInterval(restInterval);
+      if (window._nextIsNewSS) {
+        openSuperserieSetup();
       } else {
-        state.currentSSIndex++;
-        state.currentSet = 1;
-        state.screen = "ss_config";
-      }
-      render();
-    }
-
-    // EMOM 10 minuti (+1 flessione ogni 2 minuti)
-    function getEmomRepsForMinute(min) {
-      return state.emomStartReps + Math.floor((min - 1) / 2);
-    }
-
-    function chooseEmom(yes) {
-      if (!yes) finishWorkout();
-      else {
-        state.screen = "emom_config";
-        render();
+        renderActiveSuperserie();
+        showScreen('scr-ss-active');
       }
     }
 
-    function updateEmomField(field, val) {
-      const num = field === "reps" ? parseInt(val, 10) : parseFloat(val);
-      if (field === "reps") state.emomStartReps = isNaN(num) ? 5 : Math.max(1, num);
-      if (field === "weight") state.emomWeight = isNaN(num) ? 0 : Math.max(0, num);
-      const pEl = document.getElementById("emom-progression");
-      if (pEl) {
-        pEl.textContent = `1-2m: ${state.emomStartReps} • 3-4m: ${state.emomStartReps + 1} • 5-6m: ${state.emomStartReps + 2} • 7-8m: ${state.emomStartReps + 3} • 9-10m: ${state.emomStartReps + 4}`;
-      }
-    }
-
+    // EMOM 10 MIN (+1 ogni 2 min)
     function startEmom() {
-      initAudio();
-      clearAllTimers();
-      state.screen = "emom_run";
-      state.timerPhase = "prep";
-      state.timerRemaining = 5;
-      state.emomCurrentMin = 1;
-      state.emomSecInMin = 60;
-      state.timerPaused = false;
-      playBeep(660, 0.12);
-      render();
-
-      activeInterval = setInterval(() => {
-        if (state.timerPaused) return;
-        if (state.timerPhase === "prep") {
-          state.timerRemaining--;
-          if (state.timerRemaining > 0 && state.timerRemaining <= 3) playBeep(740, 0.1);
-          if (state.timerRemaining <= 0) {
-            playStartChime();
-            state.timerPhase = "active";
-            state.emomCurrentMin = 1;
-            state.emomSecInMin = 60;
-          }
-        } else {
-          state.emomSecInMin--;
-          if (state.emomSecInMin > 0 && state.emomSecInMin <= 3) playBeep(880, 0.1);
-          if (state.emomSecInMin <= 0) {
-            if (state.emomCurrentMin >= 10) {
-              clearAllTimers();
-              playStartChime();
-              state.emomDone = true;
-              finishWorkout();
-              return;
-            } else {
-              playStartChime();
-              state.emomCurrentMin++;
-              state.emomSecInMin = 60;
-            }
-          }
+      state.emomStartReps = parseInt(document.getElementById('emom-start-reps').value, 10) || 5;
+      state.emomWeight = parseFloat(document.getElementById('emom-weight').value) || 0;
+      emomElapsed = 0;
+      document.getElementById('emom-weight-badge').textContent = `${state.emomWeight} KG`;
+      updateEmomUI();
+      showScreen('scr-emom-run');
+      clearInterval(emomInterval);
+      emomInterval = setInterval(() => {
+        emomElapsed++;
+        if (emomElapsed >= 600) {
+          beep(1040, 400);
+          finishWorkout(true);
+          return;
         }
-        const d = document.getElementById("emom-timer-display");
-        const b = document.getElementById("emom-phase-badge");
-        const mc = document.getElementById("emom-min-counter");
-        const bar = document.getElementById("emom-progress-bar");
-        if (d) d.textContent = state.timerPhase === "prep" ? `00:0${state.timerRemaining}` : formatMMSS(state.emomSecInMin);
-        if (b) b.textContent = state.timerPhase === "prep" ? "PREPARAZIONE" : `FAI ${getEmomRepsForMinute(state.emomCurrentMin)} FLESSIONI`;
-        if (mc) mc.textContent = `MIN ${state.emomCurrentMin} / 10`;
-        if (bar) bar.style.width = state.timerPhase === "prep" ? `${((5 - state.timerRemaining) / 5) * 100}%` : `${((60 - state.emomSecInMin) / 60) * 100}%`;
+        if (emomElapsed % 60 === 0) beep(880, 220);
+        updateEmomUI();
+        saveDraft();
       }, 1000);
     }
 
-    function endEmomEarly() {
-      clearAllTimers();
-      state.emomDone = state.timerPhase === "active";
-      finishWorkout();
+    function updateEmomUI() {
+      const minute = Math.floor(emomElapsed / 60) + 1;
+      const secLeft = 60 - (emomElapsed % 60);
+      const reps = state.emomStartReps + Math.floor((minute - 1) / 2);
+      document.getElementById('emom-min-badge').textContent = `MINUTO ${minute} / 10`;
+      document.getElementById('emom-timer').textContent = fmtTime(secLeft === 60 ? 60 : secLeft);
+      document.getElementById('emom-reps-target').textContent = `${reps} FLESSIONI`;
     }
 
-    function finishWorkout() {
-      clearAllTimers();
-      releaseWakeLock();
-      const now = new Date();
-      state.endTime = now;
-      state.endTimeStr = formatHHMM(now);
-      state.screen = "workout_summary";
-      render();
-    }
+    function finishWorkout(didEmom) {
+      clearInterval(emomInterval);
+      clearDraft();
+      state.emomDone = didEmom;
+      state.endTime = new Date();
+      const durMin = Math.max(1, Math.round((state.endTime - state.startTime) / 60000));
 
-    function getDurationMinutes() {
-      if (!state.startTime || !state.endTime) return 0;
-      return Math.max(1, Math.round((state.endTime - state.startTime) / 60000));
-    }
+      document.getElementById('sum-w-day').textContent = `GIORNO ${state.day}`;
+      document.getElementById('sum-w-date').textContent = fmtDate(state.endTime);
+      document.getElementById('sum-w-dur').textContent = `${durMin}m`;
+      document.getElementById('sum-w-rope').textContent = state.ropeMin ? `${state.ropeMin}m` : 'NO';
+      document.getElementById('sum-w-emom').textContent = didEmom ? '10m' : 'NO';
 
-    function selectRating(val, emoji) {
-      state.rating = val;
-      state.ratingEmoji = emoji;
-      render();
-    }
-
-    function updateNotes(val) {
-      state.notes = val;
-    }
-
-    function saveWorkoutToSheets() {
-      const details = state.supersets.map(ss => {
-        const exStr = ss.exercises.map(e => `${e.name} ${e.reps}rep @${e.weight}kg`).join(" + ");
-        return `${ss.title} (${ss.sets}x): ${exStr}`;
-      }).join(" | ");
-
-      const payload = {
-        tipo: "WORKOUT",
-        data: new Date().toLocaleDateString("it-IT"),
-        giorno: `Giorno ${state.day}`,
-        ora_inizio: state.startTimeStr,
-        ora_fine: state.endTimeStr,
-        durata_min: getDurationMinutes(),
-        corda_min: state.warmupCompleted ? state.warmupMinutes : `${state.warmupMinutes} (saltato)`,
-        dettaglio_superserie: details,
-        emom_flessioni: state.emomDone ? `Sì (10 min, start ${state.emomStartReps} rep @${state.emomWeight}kg, +1/2min)` : "No",
-        valutazione: state.rating ? `${state.rating}/5 ${state.ratingEmoji}` : "",
-        note: state.notes || ""
-      };
-      postToSheets(payload, "workout-sheets-status");
-    }
-
-    // =========================================================================
-    // CORRERE (GPS RUN TRACKER) LOGIC
-    // =========================================================================
-    function goRunSetup() {
-      initAudio();
-      state.screen = "run_setup";
-      render();
-    }
-
-    function updateRunSetup(field, val) {
-      if (field === "km") {
-        state.runTargetKm = parseFloat(val) || 5.0;
-        const lbl = document.getElementById("run-km-label");
-        if (lbl) lbl.textContent = `${state.runTargetKm.toFixed(1)} km`;
-      } else if (field === "paceMin") {
-        state.runTargetPaceMin = Math.max(2, Math.min(20, parseInt(val, 10) || 6));
-      } else if (field === "paceSec") {
-        state.runTargetPaceSec = Math.max(0, Math.min(59, parseInt(val, 10) || 0));
+      const det = document.getElementById('sum-w-details');
+      det.innerHTML = '';
+      state.plan.forEach(ss => {
+        const line = ss.exercises.map(e => `${e.name} ${e.reps}x${ss.sets} (${e.weight}kg)`).join(' · ');
+        det.innerHTML += `<div style="border-left:2px solid var(--lime);padding-left:6px;">${line}</div>`;
+      });
+      if (didEmom) {
+        det.innerHTML += `<div style="border-left:2px solid var(--orange);padding-left:6px;">EMOM 10m: da ${state.emomStartReps} rep (${state.emomWeight}kg)</div>`;
       }
+      showScreen('scr-workout-summary');
+    }
+
+    function pickEmoji(kind, el) {
+      const parent = el.parentElement;
+      parent.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      if (kind === 'w') state.wEmoji = el.textContent;
+      else state.rEmoji = el.textContent;
+    }
+
+    async function sendWorkoutToSheet() {
+      const btn = document.getElementById('btn-save-w');
+      btn.disabled = true;
+      btn.textContent = 'Invio...';
+      const durMin = Math.max(1, Math.round((state.endTime - state.startTime) / 60000));
+      const payload = {
+        tipo: 'ALLENAMENTO',
+        data: fmtDate(state.endTime),
+        giorno: state.day,
+        inizio: fmtClock(state.startTime),
+        fine: fmtClock(state.endTime),
+        durata: `${durMin} min`,
+        corda_min: state.ropeMin,
+        superserie: state.plan,
+        emom: state.emomDone ? { min: 10, startReps: state.emomStartReps, weight: state.emomWeight } : 'NO',
+        valutazione: state.wEmoji,
+        note: document.getElementById('w-notes').value.trim()
+      };
+      try {
+        await fetch(getScriptUrl(), {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        showToast('Allenamento salvato su Sheet!');
+      } catch (e) {
+        showToast('Errore di invio');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salva su Sheet';
+      }
+    }
+
+    // RUN FLOW
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function fmtPace(secPerKm) {
+      if (!isFinite(secPerKm) || secPerKm <= 0) return '--:--';
+      const m = Math.floor(secPerKm / 60);
+      const s = Math.floor(secPerKm % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
     }
 
     function startRunPrep() {
-      initAudio();
-      clearAllTimers();
-      requestWakeLock();
-      state.timerPhase = "prep";
-      state.timerRemaining = 30;
-      state.screen = "run_prep";
-      playBeep(660, 0.12);
-      render();
-
-      activeInterval = setInterval(() => {
-        state.timerRemaining--;
-        if (state.timerRemaining > 0 && state.timerRemaining <= 3) playBeep(880, 0.12);
-        if (state.timerRemaining <= 0) {
-          clearAllTimers();
-          playStartChime();
-          speakItalian("Via! Buona corsa!");
-          beginActiveRun();
+      runState.targetKm = parseFloat(document.getElementById('run-target-km').value) || 5;
+      runState.targetPace = document.getElementById('run-target-pace').value.trim() || '5:30';
+      runState.voice = document.getElementById('run-voice-toggle').checked;
+      let left = 30;
+      document.getElementById('run-prep-timer').textContent = String(left).padStart(2, '0');
+      showScreen('scr-run-prep');
+      clearInterval(runState.prepId);
+      runState.prepId = setInterval(() => {
+        left--;
+        if (left <= 3 && left > 0) beep(660, 100);
+        if (left <= 0) {
+          beep(1040, 260);
+          startRunNow();
           return;
         }
-        const d = document.getElementById("run-prep-display");
-        const bar = document.getElementById("run-prep-bar");
-        if (d) d.textContent = String(state.timerRemaining);
-        if (bar) bar.style.width = `${((30 - state.timerRemaining) / 30) * 100}%`;
+        document.getElementById('run-prep-timer').textContent = String(left).padStart(2, '0');
       }, 1000);
     }
 
-    function skipRunPrep() {
-      clearAllTimers();
-      playStartChime();
-      beginActiveRun();
+    function cancelRunPrep() {
+      clearInterval(runState.prepId);
+      showScreen('scr-run-setup');
     }
 
-    function beginActiveRun() {
-      const now = new Date();
-      state.startTime = now;
-      state.startTimeStr = formatHHMM(now);
-      state.runDistanceMeters = 0;
-      state.runElapsedSec = 0;
-      state.runPaused = false;
-      state.runLastSplitMeter = 0;
-      state.runSplits = [];
-      state.runLastPos = null;
-      state.runCurrentSpeedMs = 0;
-      state.runGpsStatus = "Ricerca GPS...";
-      state.rating = null;
-      state.ratingEmoji = "";
-      state.notes = "";
-      state.screen = "run_active";
-      render();
+    function startRunNow() {
+      clearInterval(runState.prepId);
+      runState.startTime = new Date();
+      runState.distKm = 0;
+      runState.elapsedSec = 0;
+      runState.paused = false;
+      runState.lastPos = null;
+      runState.nextSplitKm = 0.5;
+      runState.splits = [];
+      document.getElementById('run-splits-list').innerHTML = '<div class="muted" style="padding:4px;">In attesa del primo 500m...</div>';
+      document.getElementById('btn-run-pause').textContent = 'Pausa';
+      updateRunUI();
+      showScreen('scr-run-active');
 
-      runInterval = setInterval(() => {
-        if (state.runPaused) return;
-        state.runElapsedSec++;
-        updateRunActiveDOM();
+      if (runState.voice) speak('Corsa iniziata.');
+
+      clearInterval(runState.timerId);
+      runState.timerId = setInterval(() => {
+        if (runState.paused) return;
+        runState.elapsedSec++;
+        updateRunUI();
       }, 1000);
 
-      if (navigator.geolocation) {
-        runWatchId = navigator.geolocation.watchPosition(
-          pos => {
-            if (state.runPaused) return;
-            const { latitude, longitude, accuracy, speed } = pos.coords;
-            state.runGpsStatus = `GPS ±${Math.round(accuracy)}m`;
-            if (typeof speed === "number" && speed >= 0) state.runCurrentSpeedMs = speed;
-            if (state.runLastPos && accuracy < 45) {
-              const delta = haversineMeters(state.runLastPos.lat, state.runLastPos.lon, latitude, longitude);
-              if (delta > 1.5 && delta < 120) {
-                addRunDistance(delta);
-              }
+      if ('geolocation' in navigator) {
+        runState.watchId = navigator.geolocation.watchPosition(pos => {
+          if (runState.paused) return;
+          const { latitude, longitude, accuracy } = pos.coords;
+          document.getElementById('run-gps-status').textContent = `GPS ±${Math.round(accuracy)}m`;
+          if (runState.lastPos && accuracy < 40) {
+            const d = haversineKm(runState.lastPos.lat, runState.lastPos.lon, latitude, longitude);
+            if (d > 0.004 && d < 0.2) {
+              addDistance(d);
             }
-            state.runLastPos = { lat: latitude, lon: longitude };
-            updateRunActiveDOM();
-          },
-          () => {
-            state.runGpsStatus = "GPS non disponibile";
-            updateRunActiveDOM();
-          },
-          { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
-        );
-      } else {
-        state.runGpsStatus = "GPS non supportato";
+          }
+          runState.lastPos = { lat: latitude, lon: longitude };
+        }, () => {
+          document.getElementById('run-gps-status').textContent = 'GPS non disponibile';
+        }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 });
       }
+      saveDraft();
     }
 
-    function addRunDistance(meters) {
-      state.runDistanceMeters += meters;
-      while (state.runDistanceMeters >= state.runLastSplitMeter + 500) {
-        state.runLastSplitMeter += 500;
-        const km = state.runLastSplitMeter / 1000;
-        const avgPaceSec = state.runElapsedSec / km;
-        state.runSplits.push({
-          distM: state.runLastSplitMeter,
-          totalSec: state.runElapsedSec,
-          avgPaceSecPerKm: avgPaceSec
-        });
-        const distPhrase =
-          state.runLastSplitMeter === 1000
-            ? "Un chilometro"
-            : state.runLastSplitMeter % 1000 === 0
-              ? `${km} chilometri`
-              : `${km.toFixed(1).replace(".", " virgola ")} chilometri`;
-        const pMin = Math.floor(Math.round(avgPaceSec) / 60);
-        const pSec = Math.round(avgPaceSec) % 60;
-        speakItalian(`${distPhrase}. Passo medio ${pMin} minuti e ${pSec} secondi al chilometro.`);
-        playBeep(1046, 0.14);
+    function addDistance(dKm) {
+      runState.distKm += dKm;
+      while (runState.distKm >= runState.nextSplitKm) {
+        const paceSec = runState.elapsedSec / runState.distKm;
+        const paceStr = fmtPace(paceSec);
+        runState.splits.push({ km: runState.nextSplitKm.toFixed(1), pace: paceStr, time: fmtTime(runState.elapsedSec) });
+        renderSplits('run-splits-list');
+        if (runState.voice) {
+          const [pm, ps] = paceStr.split(':');
+          speak(`${runState.nextSplitKm.toFixed(1).replace('.', ' virgola ')} chilometri. Passo medio ${pm} minuti e ${ps} secondi.`);
+        }
+        runState.nextSplitKm += 0.5;
       }
+      updateRunUI();
+      saveDraft();
     }
 
     function simulate500m() {
-      initAudio();
-      if (state.runElapsedSec < 5) state.runElapsedSec += 185;
-      addRunDistance(500);
-      updateRunActiveDOM();
-      showToast("+500m simulati!");
+      if (runState.elapsedSec < 10) runState.elapsedSec += 165;
+      addDistance(0.5);
     }
 
-    function toggleRunVoice() {
-      state.runVoiceEnabled = !state.runVoiceEnabled;
-      render();
+    function renderSplits(elId) {
+      const box = document.getElementById(elId);
+      box.innerHTML = '';
+      runState.splits.forEach(s => {
+        box.innerHTML += `<div class="split-item"><span>${s.km} km</span><span>${s.time}</span><span class="text-cyan">${s.pace}/km</span></div>`;
+      });
+    }
+
+    function updateRunUI() {
+      document.getElementById('run-dist-val').textContent = `${runState.distKm.toFixed(2)} km`;
+      document.getElementById('run-time-val').textContent = fmtTime(runState.elapsedSec);
+      const pace = runState.distKm > 0.01 ? fmtPace(runState.elapsedSec / runState.distKm) : '--:--';
+      document.getElementById('run-pace-val').textContent = pace;
     }
 
     function toggleRunPause() {
-      state.runPaused = !state.runPaused;
-      render();
+      runState.paused = !runState.paused;
+      document.getElementById('btn-run-pause').textContent = runState.paused ? 'Riprendi' : 'Pausa';
+      saveDraft();
     }
 
-    function finishRun() {
-      clearAllTimers();
-      releaseWakeLock();
-      const now = new Date();
-      state.endTime = now;
-      state.endTimeStr = formatHHMM(now);
-      state.screen = "run_summary";
-      render();
-    }
-
-    function updateRunActiveDOM() {
-      const km = state.runDistanceMeters / 1000;
-      const avgPaceSec = km > 0.02 ? state.runElapsedSec / km : 0;
-      const targetPaceSec = state.runTargetPaceMin * 60 + state.runTargetPaceSec;
-      const pct = state.runTargetKm > 0 ? Math.min(100, (km / state.runTargetKm) * 100) : 0;
-      const lastSplit = state.runSplits.length ? state.runSplits[state.runSplits.length - 1] : null;
-
-      const elDist = document.getElementById("run-dist");
-      const elTime = document.getElementById("run-time");
-      const elAvg = document.getElementById("run-avg-pace");
-      const elBar = document.getElementById("run-progress-bar");
-      const elGps = document.getElementById("run-gps-badge");
-      const elCmp = document.getElementById("run-pace-cmp");
-      const elSplit = document.getElementById("run-last-split");
-
-      if (elDist) elDist.textContent = km.toFixed(2);
-      if (elTime) elTime.textContent = formatMMSS(state.runElapsedSec);
-      if (elAvg) elAvg.textContent = formatPace(avgPaceSec);
-      if (elBar) elBar.style.width = `${pct}%`;
-      if (elGps) elGps.textContent = state.runGpsStatus;
-      if (elSplit) elSplit.textContent = lastSplit ? `${(lastSplit.distM / 1000).toFixed(1)}k → ${formatPace(lastSplit.avgPaceSecPerKm)}` : "Nessuno";
-      if (elCmp) {
-        if (avgPaceSec === 0) {
-          elCmp.textContent = `Target: ${formatPace(targetPaceSec)}/km`;
-          elCmp.className = "text-[11px] font-mono-num font-black text-[#A0A0A0]";
-        } else if (avgPaceSec <= targetPaceSec) {
-          elCmp.textContent = `▲ -${formatPace(targetPaceSec - avgPaceSec)}/km`;
-          elCmp.className = "text-[11px] font-mono-num font-black text-[#0A0A0A] bg-[#B8FF01] px-2 py-0.5 rounded border border-black";
-        } else {
-          elCmp.textContent = `▼ +${formatPace(avgPaceSec - targetPaceSec)}/km`;
-          elCmp.className = "text-[11px] font-mono-num font-black text-[#0A0A0A] bg-[#FF5C00] px-2 py-0.5 rounded border border-black";
-        }
+    function stopRun() {
+      clearInterval(runState.timerId);
+      clearDraft();
+      if (runState.watchId !== null) {
+        navigator.geolocation.clearWatch(runState.watchId);
+        runState.watchId = null;
       }
+      runState.endTime = new Date();
+      const pace = runState.distKm > 0.01 ? fmtPace(runState.elapsedSec / runState.distKm) : '--:--';
+      document.getElementById('sum-r-date').textContent = fmtDate(runState.endTime);
+      document.getElementById('sum-r-dist').textContent = runState.distKm.toFixed(2);
+      document.getElementById('sum-r-dur').textContent = fmtTime(runState.elapsedSec);
+      document.getElementById('sum-r-pace').textContent = pace;
+      renderSplits('sum-r-splits');
+      showScreen('scr-run-summary');
     }
 
-    function saveRunToSheets() {
-      const km = state.runDistanceMeters / 1000;
-      const avgPaceSec = km > 0.02 ? state.runElapsedSec / km : 0;
-      const targetPaceSec = state.runTargetPaceMin * 60 + state.runTargetPaceSec;
+    async function sendRunToSheet() {
+      const btn = document.getElementById('btn-save-r');
+      btn.disabled = true;
+      btn.textContent = 'Invio...';
+      const pace = runState.distKm > 0.01 ? fmtPace(runState.elapsedSec / runState.distKm) : '--:--';
       const payload = {
-        tipo: "RUN",
-        data: new Date().toLocaleDateString("it-IT"),
-        ora_inizio: state.startTimeStr,
-        ora_fine: state.endTimeStr,
-        distanza_km: km.toFixed(2),
-        obiettivo_km: state.runTargetKm.toFixed(1),
-        tempo_totale: formatMMSS(state.runElapsedSec),
-        passo_medio: formatPace(avgPaceSec),
-        passo_target: formatPace(targetPaceSec),
-        splits_500m: state.runSplits.map(s => `${(s.distM / 1000).toFixed(1)}km=${formatPace(s.avgPaceSecPerKm)}`).join(" | "),
-        valutazione: state.rating ? `${state.rating}/5 ${state.ratingEmoji}` : "",
-        note: state.notes || ""
+        tipo: 'CORSA',
+        data: fmtDate(runState.endTime),
+        inizio: fmtClock(runState.startTime),
+        fine: fmtClock(runState.endTime),
+        distanza_km: runState.distKm.toFixed(2),
+        durata: fmtTime(runState.elapsedSec),
+        passo_medio: pace,
+        passo_target: runState.targetPace,
+        splits: runState.splits,
+        valutazione: runState.rEmoji,
+        note: document.getElementById('r-notes').value.trim()
       };
-      postToSheets(payload, "run-sheets-status");
-    }
-
-    // =========================================================================
-    // RENDER ENGINE (DARK 100dvh COMPACT)
-    // =========================================================================
-    function render() {
-      const app = document.getElementById("app");
-      const sub = document.getElementById("header-subtitle");
-      const backBtn = document.getElementById("header-back-btn");
-
-      backBtn.classList.toggle("hidden", state.screen === "home" || state.screen === "workout_summary" || state.screen === "run_summary");
-
-      switch (state.screen) {
-        case "home":
-          sub.textContent = "Workout & Run";
-          app.innerHTML = renderHome();
-          break;
-        case "workout_select":
-          sub.textContent = "Scegli giorno";
-          app.innerHTML = renderWorkoutSelect();
-          break;
-        case "warmup":
-          sub.textContent = `Giorno ${state.day} • Corda`;
-          app.innerHTML = renderWarmup();
-          break;
-        case "ss_config":
-          sub.textContent = `Giorno ${state.day} • Setup SS`;
-          app.innerHTML = renderSSConfig();
-          break;
-        case "ss_exec":
-          sub.textContent = `Giorno ${state.day} • Attiva`;
-          app.innerHTML = renderSSExec();
-          break;
-        case "rest":
-          sub.textContent = `Giorno ${state.day} • Recupero`;
-          app.innerHTML = renderRest();
-          break;
-        case "emom_ask":
-          sub.textContent = `Giorno ${state.day} • EMOM?`;
-          app.innerHTML = renderEmomAsk();
-          break;
-        case "emom_config":
-          sub.textContent = `Giorno ${state.day} • Setup EMOM`;
-          app.innerHTML = renderEmomConfig();
-          break;
-        case "emom_run":
-          sub.textContent = `Giorno ${state.day} • EMOM 10m`;
-          app.innerHTML = renderEmomRun();
-          break;
-        case "workout_summary":
-          sub.textContent = `Giorno ${state.day} • Riepilogo`;
-          app.innerHTML = renderWorkoutSummary();
-          break;
-        case "run_setup":
-          sub.textContent = "Correre • Setup";
-          app.innerHTML = renderRunSetup();
-          break;
-        case "run_prep":
-          sub.textContent = "Correre • Prep 30s";
-          app.innerHTML = renderRunPrep();
-          break;
-        case "run_active":
-          sub.textContent = "Correre • In corso";
-          app.innerHTML = renderRunActive();
-          updateRunActiveDOM();
-          break;
-        case "run_summary":
-          sub.textContent = "Correre • Riepilogo";
-          app.innerHTML = renderRunSummary();
-          break;
+      try {
+        await fetch(getScriptUrl(), {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        showToast('Corsa salvata su Sheet!');
+      } catch (e) {
+        showToast('Errore di invio');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salva su Sheet';
       }
     }
 
-    function renderHome() {
-      return `
-        <div class="screen-shell">
-          <div class="text-center pt-1">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#A0A0A0] uppercase tracking-wider">Modalità</span>
-            <h2 class="text-2xl font-black tracking-tight text-white mt-1">COSA FACCIAMO?</h2>
-          </div>
-
-          <div class="screen-body justify-center gap-3">
-            <button onclick="goWorkoutSelect()" class="brutal-card-green w-full p-5 text-left flex items-center justify-between active:translate-y-0.5 transition">
-              <div>
-                <div class="text-[11px] font-mono-num font-bold text-[#B8FF01] uppercase">Superserie • EMOM 10m</div>
-                <div class="text-3xl font-black text-white leading-none mt-1">ALLENARMI</div>
-                <div class="text-xs font-medium text-[#A0A0A0] mt-1">Giorno A / Giorno B + Corda</div>
-              </div>
-              <div class="w-12 h-12 rounded-xl bg-[#B8FF01] text-[#0A0A0A] border-2 border-black flex items-center justify-center text-2xl shrink-0">💪</div>
-            </button>
-
-            <button onclick="goRunSetup()" class="brutal-card-cyan w-full p-5 text-left flex items-center justify-between active:translate-y-0.5 transition">
-              <div>
-                <div class="text-[11px] font-mono-num font-bold text-[#00E5FF] uppercase">GPS • Voce ogni 500m</div>
-                <div class="text-3xl font-black text-white leading-none mt-1">CORRERE</div>
-                <div class="text-xs font-medium text-[#A0A0A0] mt-1">Target km & passo medio</div>
-              </div>
-              <div class="w-12 h-12 rounded-xl bg-[#00E5FF] text-[#0A0A0A] border-2 border-black flex items-center justify-center text-2xl shrink-0">🏃</div>
-            </button>
-          </div>
-
-          <div class="screen-footer text-center">
-            <p class="text-[10px] font-mono-num font-bold text-[#666666] uppercase">Hybrido • Dark Mobile Edition</p>
-          </div>
-        </div>
-      `;
+    // SCREENSHOT PNG
+    function saveScreenshot(elementId, filename) {
+      const el = document.getElementById(elementId);
+      html2canvas(el, { backgroundColor: '#0A0A0A', scale: 2 }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Screenshot scaricato!');
+      });
     }
 
-    function renderWorkoutSelect() {
-      return `
-        <div class="screen-shell">
-          <div class="text-center">
-            <h2 class="text-xl font-black text-white uppercase">SCEGLI IL GIORNO</h2>
-          </div>
-
-          <div class="screen-body justify-center gap-3">
-            <button onclick="startDay('A')" class="brutal-card-green w-full p-4 text-left flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-[10px] font-mono-num font-bold text-[#B8FF01] uppercase">3 SS • 10 set tot</div>
-                <div class="text-2xl font-black text-white leading-tight">GIORNO A</div>
-                <div class="text-[11px] font-medium text-[#A0A0A0] mt-1 leading-snug">
-                  Panca 30kg • Tirata 0kg • Squat 10kg • Deep 0kg • Affondi 6kg • Leg raise 0kg
-                </div>
-              </div>
-              <div class="w-11 h-11 rounded-lg bg-[#B8FF01] text-[#0A0A0A] border-2 border-black flex items-center justify-center text-xl font-black shrink-0">A</div>
-            </button>
-
-            <button onclick="startDay('B')" class="brutal-card-yellow w-full p-4 text-left flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-[10px] font-mono-num font-bold text-[#FFD600] uppercase">3 SS • 9 set tot</div>
-                <div class="text-2xl font-black text-white leading-tight">GIORNO B</div>
-                <div class="text-[11px] font-medium text-[#A0A0A0] mt-1 leading-snug">
-                  Tirata 0kg • Military 20kg • Panca 30kg • Squat 10kg • Affondi 0kg • French 15kg
-                </div>
-              </div>
-              <div class="w-11 h-11 rounded-lg bg-[#FFD600] text-[#0A0A0A] border-2 border-black flex items-center justify-center text-xl font-black shrink-0">B</div>
-            </button>
-          </div>
-
-          <div class="screen-footer">
-            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-2.5 text-xs">← Home</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderWarmup() {
-      const isRunning = state.timerPhase !== "idle";
-      return `
-        <div class="screen-shell">
-          <div class="text-center">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#B8FF01] uppercase">Riscaldamento</span>
-            <h2 class="text-xl font-black text-white mt-0.5">SALTO DELLA CORDA</h2>
-          </div>
-
-          ${!isRunning ? `
-            <div class="screen-body justify-center">
-              <div class="brutal-card p-4 space-y-4">
-                <div class="flex items-end justify-between">
-                  <span class="text-xs font-black text-[#A0A0A0] uppercase">Durata</span>
-                  <span id="warmup-min-label" class="font-mono-num text-3xl font-black text-[#0A0A0A] bg-[#B8FF01] px-2.5 py-0.5 rounded-lg border-2 border-black">${state.warmupMinutes} min</span>
-                </div>
-                <div class="space-y-1.5">
-                  <input type="range" min="2" max="7" step="1" value="${state.warmupMinutes}" oninput="updateWarmupSlider(this.value)" class="hybrido-slider" />
-                  <div class="flex justify-between font-mono-num text-[11px] font-bold text-[#A0A0A0] px-0.5">
-                    <span>2m</span><span>3m</span><span>4m</span><span>5m</span><span>6m</span><span>7m</span>
-                  </div>
-                </div>
-                <p class="text-[11px] font-medium text-[#A0A0A0] text-center">5s preparazione con beep prima del via.</p>
-              </div>
-            </div>
-            <div class="screen-footer">
-              <button onclick="startWarmupTimer()" class="brutal-btn btn-green w-full py-3.5 text-base">▶ AVVIA CORDA</button>
-              <button onclick="skipWarmup()" class="brutal-btn btn-dark w-full py-2 text-xs text-[#A0A0A0]">Salta →</button>
-            </div>
-          ` : `
-            <div class="screen-body justify-center">
-              <div class="brutal-card-green p-5 text-center space-y-4">
-                <span id="warmup-phase-badge" class="inline-block px-3 py-1 rounded-full border-2 border-black ${state.timerPhase === 'prep' ? 'bg-[#FFD600]' : 'bg-[#B8FF01]'} text-[#0A0A0A] font-black text-[11px] uppercase">
-                  ${state.timerPhase === 'prep' ? 'PREPARAZIONE — CORDA' : 'SALTO CORDA IN CORSO'}
-                </span>
-                <div id="warmup-timer-display" class="font-mono-num big-timer font-black text-white">
-                  ${state.timerPhase === 'prep' ? `00:0${state.timerRemaining}` : formatMMSS(state.timerRemaining)}
-                </div>
-                <div class="w-full h-4 bg-[#232323] rounded-full overflow-hidden border-2 border-[#3A3A3A]">
-                  <div id="warmup-progress-bar" class="h-full bg-[#B8FF01] transition-all duration-300" style="width: 0%"></div>
-                </div>
-              </div>
-            </div>
-            <div class="screen-footer grid grid-cols-2 gap-2">
-              <button onclick="togglePauseTimer()" class="brutal-btn btn-dark py-3 text-xs">${state.timerPaused ? '▶ Riprendi' : '⏸ Pausa'}</button>
-              <button onclick="skipWarmup()" class="brutal-btn btn-orange py-3 text-xs">Salta →</button>
-            </div>
-          `}
-        </div>
-      `;
-    }
-
-    function renderSSConfig() {
-      const ss = state.supersets[state.currentSSIndex];
-      const exCards = ss.exercises.map((ex, idx) => `
-        <div class="brutal-card p-2.5 space-y-2">
-          <div class="leading-tight">
-            <span class="text-[10px] font-mono-num font-black uppercase bg-[#FFD600] text-[#0A0A0A] px-1.5 py-0.5 rounded border border-black">Es. ${idx + 1}</span>
-            <h3 class="text-sm font-black text-white mt-1 leading-tight">${ex.name} ${ex.note ? `<span class="text-[10px] font-bold text-[#A0A0A0]">(${ex.note})</span>` : ""}</h3>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[10px] font-bold text-[#A0A0A0] uppercase mb-0.5">Rep</label>
-              <input type="number" inputmode="numeric" value="${ex.reps}" onchange="updateExField(${idx}, 'reps', this.value)" class="brutal-input text-base text-center py-1" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold text-[#A0A0A0] uppercase mb-0.5">Peso (kg)</label>
-              <input type="number" step="0.5" inputmode="decimal" value="${ex.weight}" onchange="updateExField(${idx}, 'weight', this.value)" class="brutal-input text-base text-center py-1" />
-            </div>
-          </div>
-        </div>
-      `).join("");
-
-      return `
-        <div class="screen-shell">
-          <div class="text-center">
-            <span class="inline-block px-2 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#FFD600] uppercase">
-              SS ${state.currentSSIndex + 1} / ${state.supersets.length} • Setup
-            </span>
-            <h2 class="text-lg font-black text-white uppercase mt-0.5">${ss.title}</h2>
-          </div>
-
-          <div class="screen-body justify-center">
-            <div class="brutal-card-yellow px-3 py-2 flex items-center justify-between">
-              <span class="text-xs font-black uppercase text-white">Numero Serie</span>
-              <div class="flex items-center gap-2">
-                <button onclick="changeSSSets(-1)" class="brutal-btn btn-dark w-9 min-h-[36px] text-lg">−</button>
-                <span id="ss-sets-val" class="font-mono-num text-2xl font-black text-[#FFD600] w-7 text-center">${ss.sets}</span>
-                <button onclick="changeSSSets(1)" class="brutal-btn btn-dark w-9 min-h-[36px] text-lg">+</button>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 gap-2">${exCards}</div>
-          </div>
-
-          <div class="screen-footer">
-            <button onclick="startSupersetExec()" class="brutal-btn btn-green w-full py-3.5 text-sm">INIZIA SUPERSERIE →</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderSSExec() {
-      const ss = state.supersets[state.currentSSIndex];
-      const isLast = (state.currentSet >= ss.sets) && (state.currentSSIndex >= state.supersets.length - 1);
-      const exRows = ss.exercises.map((ex, idx) => `
-        <div class="brutal-card p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-[10px] font-mono-num font-black uppercase text-[#FF5C00]">Esercizio ${idx + 1}</div>
-            <div class="text-base font-black text-white leading-tight mt-0.5">${ex.name}</div>
-            ${ex.note ? `<div class="text-[10px] font-medium text-[#A0A0A0]">${ex.note}</div>` : ""}
-          </div>
-          <div class="text-right shrink-0">
-            <div class="font-mono-num text-xl font-black text-[#0A0A0A] bg-[#B8FF01] px-2 py-0.5 rounded border-2 border-black">${ex.reps} <span class="text-[10px]">REP</span></div>
-            <div class="font-mono-num text-xs font-black text-[#0A0A0A] bg-[#FFD600] px-2 py-0.5 rounded border-2 border-black mt-1">${ex.weight} kg</div>
-          </div>
-        </div>
-      `).join("");
-
-      return `
-        <div class="screen-shell">
-          <div class="brutal-card-green px-3 py-2 flex items-center justify-between">
-            <div>
-              <div class="text-[10px] font-mono-num font-bold text-[#A0A0A0] uppercase">${ss.title}</div>
-              <div class="text-xl font-black text-[#B8FF01] leading-none">SERIE ${state.currentSet} / ${ss.sets}</div>
-            </div>
-            <div class="font-mono-num text-[11px] font-black bg-[#1A1A1A] text-white border border-[#2E2E2E] px-2.5 py-1 rounded-lg">
-              ${state.currentSSIndex + 1}/${state.supersets.length} SS
-            </div>
-          </div>
-
-          <div class="screen-body justify-center gap-2.5">${exRows}</div>
-
-          <div class="screen-footer">
-            <button onclick="completeSet()" class="brutal-btn btn-green w-full py-4 text-sm">
-              ${isLast ? "COMPLETA ULTIMA SERIE →" : "COMPLETA SERIE → RECUPERO 120s"}
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderRest() {
-      const pct = state.timerTotal > 0 ? (state.timerRemaining / state.timerTotal) * 100 : 0;
-      return `
-        <div class="screen-shell">
-          <div class="text-center">
-            <span class="inline-block px-3 py-1 rounded-full bg-[#FF5C00] border-2 border-black text-[#0A0A0A] font-black text-xs uppercase">RECUPERO</span>
-          </div>
-
-          <div class="screen-body justify-center">
-            <div class="brutal-card-orange p-6 text-center space-y-4">
-              <div id="rest-timer-display" class="font-mono-num big-timer font-black text-white">${formatMMSS(state.timerRemaining)}</div>
-              <div class="w-full h-4 bg-[#232323] rounded-full overflow-hidden border-2 border-[#3A3A3A]">
-                <div id="rest-progress-bar" class="h-full bg-[#FF5C00] transition-all duration-300" style="width: ${pct}%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="screen-footer grid grid-cols-3 gap-2">
-            <button onclick="adjustRest(-15)" class="brutal-btn btn-dark py-3 text-sm font-mono-num">-15s</button>
-            <button onclick="adjustRest(30)" class="brutal-btn btn-dark py-3 text-sm font-mono-num">+30s</button>
-            <button onclick="skipRest()" class="brutal-btn btn-green py-3 text-sm">Salta</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderEmomAsk() {
-      return `
-        <div class="screen-shell">
-          <div class="screen-body justify-center">
-            <div class="brutal-card-orange p-5 text-center space-y-2.5">
-              <div class="text-4xl">🔥</div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#FF5C00] uppercase">Opzionale • 10 Minuti</span>
-              <h2 class="text-2xl font-black text-white leading-tight">Vuoi fare l'EMOM flessioni?</h2>
-              <p class="text-xs font-medium text-[#A0A0A0]">Durata fissa 10 min. Ogni 2 minuti aumenta di +1 rep.</p>
-            </div>
-          </div>
-          <div class="screen-footer">
-            <button onclick="chooseEmom(true)" class="brutal-btn btn-green w-full py-3.5 text-base">SÌ, FALLO</button>
-            <button onclick="chooseEmom(false)" class="brutal-btn btn-dark w-full py-2.5 text-xs text-[#A0A0A0]">NO, TERMINA</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderEmomConfig() {
-      return `
-        <div class="screen-shell">
-          <div class="text-center">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#FF5C00] uppercase">10 Minuti Fissi</span>
-            <h2 class="text-xl font-black text-white mt-0.5">EMOM FLESSIONI</h2>
-          </div>
-
-          <div class="screen-body justify-center gap-2.5">
-            <div class="brutal-card p-3 flex items-center justify-between gap-3">
-              <div>
-                <div class="font-black text-white uppercase text-xs">Flessioni partenza</div>
-                <div class="text-[10px] font-medium text-[#A0A0A0]">+1 rep ogni 2 minuti</div>
-              </div>
-              <input type="number" inputmode="numeric" min="1" value="${state.emomStartReps}" onchange="updateEmomField('reps', this.value)" class="brutal-input w-20 text-center text-xl text-[#B8FF01]" />
-            </div>
-
-            <div class="brutal-card p-3 flex items-center justify-between gap-3">
-              <div class="font-black text-white uppercase text-xs">Carico partenza (kg)</div>
-              <input type="number" step="0.5" inputmode="decimal" min="0" value="${state.emomWeight}" onchange="updateEmomField('weight', this.value)" class="brutal-input w-20 text-center text-xl" />
-            </div>
-
-            <div class="brutal-card-yellow p-3 text-[11px] font-mono-num font-bold text-white text-center">
-              <div class="uppercase font-black text-[#FFD600] mb-1">Progressione 10 min</div>
-              <div id="emom-progression">1-2m: ${state.emomStartReps} • 3-4m: ${state.emomStartReps + 1} • 5-6m: ${state.emomStartReps + 2} • 7-8m: ${state.emomStartReps + 3} • 9-10m: ${state.emomStartReps + 4}</div>
-            </div>
-          </div>
-
-          <div class="screen-footer">
-            <button onclick="startEmom()" class="brutal-btn btn-orange w-full py-3.5 text-base">▶ AVVIA EMOM 10m</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderEmomRun() {
-      const targetNow = getEmomRepsForMinute(state.emomCurrentMin);
-      return `
-        <div class="screen-shell">
-          <div class="text-center">
-            <span id="emom-min-counter" class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] font-mono-num text-[11px] font-bold text-[#FF5C00] uppercase">
-              MIN ${state.emomCurrentMin} / 10
-            </span>
-            <h2 id="emom-phase-badge" class="text-xl font-black text-white uppercase mt-0.5">
-              ${state.timerPhase === 'prep' ? 'PREPARAZIONE' : `FAI ${targetNow} FLESSIONI`}
-            </h2>
-            <p class="text-[11px] font-mono-num font-bold text-[#A0A0A0]">Carico: ${state.emomWeight} kg</p>
-          </div>
-
-          <div class="screen-body justify-center">
-            <div class="brutal-card-orange p-6 text-center space-y-4">
-              <div id="emom-timer-display" class="font-mono-num big-timer font-black text-white">
-                ${state.timerPhase === 'prep' ? `00:0${state.timerRemaining}` : formatMMSS(state.emomSecInMin)}
-              </div>
-              <div class="w-full h-4 bg-[#232323] rounded-full overflow-hidden border-2 border-[#3A3A3A]">
-                <div id="emom-progress-bar" class="h-full bg-[#FF5C00] transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="screen-footer grid grid-cols-2 gap-2">
-            <button onclick="togglePauseTimer()" class="brutal-btn btn-dark py-3 text-xs">${state.timerPaused ? '▶ Riprendi' : '⏸ Pausa'}</button>
-            <button onclick="endEmomEarly()" class="brutal-btn btn-orange py-3 text-xs">Termina →</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderWorkoutSummary() {
-      const ssHtml = state.supersets.map(ss => `
-        <div class="border-t border-[#2E2E2E] pt-1">
-          <div class="text-[10px] font-black uppercase bg-[#FFD600] text-[#0A0A0A] inline-block px-1.5 rounded border border-black">${ss.title} (${ss.sets}x)</div>
-          ${ss.exercises.map(e => `
-            <div class="flex justify-between text-[11px] text-white py-0.5 leading-tight">
-              <span class="font-medium truncate pr-2">${e.name}</span>
-              <span class="font-mono-num font-black text-[#B8FF01] shrink-0">${e.reps}r • ${e.weight}kg</span>
-            </div>
-          `).join("")}
-        </div>
-      `).join("");
-
-      return `
-        <div class="screen-shell">
-          <div id="workout-summary-card" class="brutal-card-green p-3 space-y-2 summary-scroll bg-[#141414]">
-            <div class="flex items-center justify-between">
-              <div>
-                <span class="inline-block px-2 py-0.5 rounded bg-[#B8FF01] text-[#0A0A0A] border border-black text-[9px] font-black uppercase">HYBRIDO WORKOUT</span>
-                <h2 class="text-lg font-black text-white leading-none mt-1">GIORNO ${state.day}</h2>
-              </div>
-              <div class="text-right font-mono-num text-[10px] font-bold text-[#A0A0A0]">
-                <div>${new Date().toLocaleDateString("it-IT")}</div>
-                <div>${state.startTimeStr}–${state.endTimeStr} (${getDurationMinutes()}m)</div>
-              </div>
-            </div>
-            <div class="text-[11px] flex justify-between font-bold text-white border-t border-[#2E2E2E] pt-1">
-              <span>Corda: <span class="text-[#B8FF01]">${state.warmupCompleted ? `${state.warmupMinutes}m` : "Saltato"}</span></span>
-              <span>EMOM: <span class="text-[#FF5C00]">${state.emomDone ? `10m (${state.emomStartReps}r/${state.emomWeight}kg)` : "No"}</span></span>
-            </div>
-            ${ssHtml}
-          </div>
-
-          <div class="brutal-card p-2 space-y-1.5 shrink-0">
-            <div class="grid grid-cols-5 gap-1.5">
-              ${EMOJIS.map(e => `
-                <button onclick="selectRating(${e.val}, '${e.icon}')" class="emoji-btn brutal-btn btn-dark min-h-[36px] py-1 text-lg ${state.rating === e.val ? 'selected' : ''}">${e.icon}</button>
-              `).join("")}
-            </div>
-            <input type="text" oninput="updateNotes(this.value)" placeholder="Note opzionali..." value="${state.notes}" class="brutal-input text-xs py-1 min-h-[34px] font-normal" />
-          </div>
-
-          <div class="screen-footer">
-            <div id="workout-sheets-status" class="text-[11px] text-center empty:hidden"></div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="downloadScreenshot('workout-summary-card', 'hybrido_workout_${state.day}')" class="brutal-btn btn-cyan py-2.5 text-xs">📸 PNG</button>
-              <button onclick="saveWorkoutToSheets()" class="brutal-btn btn-green py-2.5 text-xs">📤 SHEETS</button>
-            </div>
-            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-2 text-xs text-[#A0A0A0]">↺ Home</button>
-          </div>
-        </div>
-      `;
-    }
-
-    // --- RUN VIEWS (DARK 100dvh COMPACT) ---
-    function renderRunSetup() {
-      return `
-        <div class="screen-shell">
-          <div class="text-center">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1A1A1A] border border-[#2E2E2E] text-[10px] font-mono-num font-bold text-[#00E5FF] uppercase">Hybrido Run</span>
-            <h2 class="text-xl font-black text-white mt-0.5">IMPOSTA CORSA</h2>
-          </div>
-
-          <div class="screen-body justify-center gap-2.5">
-            <div class="brutal-card-cyan p-3.5 space-y-2.5">
-              <div class="flex items-end justify-between">
-                <span class="text-xs font-black uppercase text-[#A0A0A0]">Obiettivo</span>
-                <span id="run-km-label" class="font-mono-num text-3xl font-black text-[#00E5FF]">${state.runTargetKm.toFixed(1)} km</span>
-              </div>
-              <input type="range" min="1" max="21" step="0.5" value="${state.runTargetKm}" oninput="updateRunSetup('km', this.value)" class="hybrido-slider cyan-thumb" />
-              <div class="flex justify-between font-mono-num text-[10px] font-bold text-[#A0A0A0]"><span>1 km</span><span>5 km</span><span>10 km</span><span>21 km</span></div>
-            </div>
-
-            <div class="brutal-card p-3 space-y-2">
-              <span class="block text-xs font-black text-white uppercase">Passo medio target (min/km)</span>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[10px] font-bold text-[#A0A0A0] uppercase mb-0.5">Min</label>
-                  <input type="number" inputmode="numeric" min="2" max="20" value="${state.runTargetPaceMin}" onchange="updateRunSetup('paceMin', this.value)" class="brutal-input text-center text-xl py-1" />
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-[#A0A0A0] uppercase mb-0.5">Sec</label>
-                  <input type="number" inputmode="numeric" min="0" max="59" value="${state.runTargetPaceSec}" onchange="updateRunSetup('paceSec', this.value)" class="brutal-input text-center text-xl py-1" />
-                </div>
-              </div>
-            </div>
-
-            <button onclick="toggleRunVoice()" class="brutal-btn ${state.runVoiceEnabled ? 'btn-yellow' : 'btn-dark'} w-full py-2 text-xs">
-              ${state.runVoiceEnabled ? "🔊 Voce ogni 500m: ON" : "🔇 Voce ogni 500m: OFF"}
-            </button>
-          </div>
-
-          <div class="screen-footer">
-            <button onclick="startRunPrep()" class="brutal-btn btn-cyan w-full py-3.5 text-base">▶ START (30s Prep)</button>
-            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-2 text-xs text-[#A0A0A0]">← Home</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderRunPrep() {
-      return `
-        <div class="screen-shell">
-          <div class="text-center">
-            <span class="inline-block px-3 py-1 rounded-full bg-[#FFD600] border-2 border-black text-[#0A0A0A] font-black text-xs uppercase">Preparazione GPS</span>
-            <h2 class="text-xl font-black text-white mt-1">PRONTO A PARTIRE</h2>
-          </div>
-
-          <div class="screen-body justify-center">
-            <div class="brutal-card-cyan p-6 text-center space-y-4">
-              <div id="run-prep-display" class="font-mono-num big-timer font-black text-white">${state.timerRemaining}</div>
-              <div class="w-full h-4 bg-[#232323] rounded-full overflow-hidden border-2 border-[#3A3A3A]">
-                <div id="run-prep-bar" class="h-full bg-[#00E5FF] transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="screen-footer">
-            <button onclick="skipRunPrep()" class="brutal-btn btn-green w-full py-3.5 text-sm">Salta Prep → VIA!</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderRunActive() {
-      return `
-        <div class="screen-shell">
-          <div class="flex items-center justify-between gap-2">
-            <span id="run-gps-badge" class="text-[10px] font-mono-num font-bold px-2 py-1 rounded-lg bg-[#1A1A1A] border border-[#2E2E2E] text-[#00E5FF] truncate">${state.runGpsStatus}</span>
-            <button onclick="toggleRunVoice()" class="brutal-btn btn-dark px-2.5 min-h-[32px] py-0 text-[11px] shrink-0">
-              ${state.runVoiceEnabled ? "🔊 ON" : "🔇 OFF"}
-            </button>
-          </div>
-
-          <div class="screen-body justify-center gap-2">
-            <div class="brutal-card-cyan p-3.5 text-center space-y-1.5">
-              <div class="text-[10px] font-mono-num font-bold uppercase text-[#A0A0A0]">Distanza / ${state.runTargetKm.toFixed(1)} km</div>
-              <div class="font-mono-num big-timer font-black text-white">
-                <span id="run-dist">0.00</span><span class="text-lg text-[#00E5FF] ml-1">km</span>
-              </div>
-              <div class="w-full h-3.5 bg-[#232323] rounded-full overflow-hidden border border-[#3A3A3A]">
-                <div id="run-progress-bar" class="h-full bg-[#00E5FF] transition-all duration-300" style="width: 0%"></div>
-              </div>
-              <div class="pt-0.5"><span id="run-pace-cmp"></span></div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <div class="brutal-card p-2.5 text-center">
-                <div class="text-[10px] font-mono-num font-bold uppercase text-[#A0A0A0]">Tempo</div>
-                <div id="run-time" class="font-mono-num text-2xl font-black text-white">00:00</div>
-              </div>
-              <div class="brutal-card-green p-2.5 text-center">
-                <div class="text-[10px] font-mono-num font-bold uppercase text-[#A0A0A0]">Passo Medio</div>
-                <div id="run-avg-pace" class="font-mono-num text-2xl font-black text-[#B8FF01]">--:--</div>
-              </div>
-            </div>
-
-            <div class="brutal-card px-3 py-1.5 flex items-center justify-between text-[11px] font-mono-num">
-              <span class="font-bold uppercase text-[#A0A0A0]">Ultimo 500m</span>
-              <span id="run-last-split" class="font-black text-white">Nessuno</span>
-            </div>
-          </div>
-
-          <div class="screen-footer">
-            <button onclick="simulate500m()" class="brutal-btn btn-dark w-full py-2 min-h-[34px] text-[11px] text-[#00E5FF]">🧪 Simula +500m</button>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="toggleRunPause()" class="brutal-btn btn-yellow py-3 text-xs">${state.runPaused ? "▶ Riprendi" : "⏸ Pausa"}</button>
-              <button onclick="finishRun()" class="brutal-btn btn-orange py-3 text-xs">Termina</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderRunSummary() {
-      const km = state.runDistanceMeters / 1000;
-      const avgPaceSec = km > 0.02 ? state.runElapsedSec / km : 0;
-      const targetPaceSec = state.runTargetPaceMin * 60 + state.runTargetPaceSec;
-
-      const splitsHtml = state.runSplits.length
-        ? state.runSplits.map(s => `
-            <div class="flex justify-between text-[11px] font-mono-num text-white border-t border-[#2E2E2E] pt-0.5">
-              <span class="font-bold text-[#A0A0A0]">${(s.distM / 1000).toFixed(1)} km</span>
-              <span class="font-black text-[#00E5FF]">${formatMMSS(s.totalSec)} • ${formatPace(s.avgPaceSecPerKm)}/km</span>
-            </div>
-          `).join("")
-        : `<div class="text-[11px] font-medium text-[#A0A0A0]">Nessuno split registrato.</div>`;
-
-      return `
-        <div class="screen-shell">
-          <div id="run-summary-card" class="brutal-card-cyan p-3 space-y-2 summary-scroll bg-[#141414]">
-            <div class="flex items-center justify-between">
-              <div>
-                <span class="inline-block px-2 py-0.5 rounded bg-[#00E5FF] text-[#0A0A0A] border border-black text-[9px] font-black uppercase">HYBRIDO RUN</span>
-                <h2 class="text-2xl font-black font-mono-num text-white leading-none mt-1">${km.toFixed(2)} <span class="text-sm text-[#00E5FF]">km</span></h2>
-              </div>
-              <div class="text-right font-mono-num text-[10px] font-bold text-[#A0A0A0]">
-                <div>${new Date().toLocaleDateString("it-IT")}</div>
-                <div>${state.startTimeStr}–${state.endTimeStr}</div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-1.5 text-center font-mono-num">
-              <div class="bg-[#1A1A1A] rounded-lg p-1.5 border border-[#2E2E2E]">
-                <div class="text-[9px] font-bold uppercase text-[#A0A0A0]">Tempo</div>
-                <div class="text-sm font-black text-white">${formatMMSS(state.runElapsedSec)}</div>
-              </div>
-              <div class="bg-[#1A1A1A] rounded-lg p-1.5 border border-[#B8FF01]">
-                <div class="text-[9px] font-bold uppercase text-[#A0A0A0]">Passo</div>
-                <div class="text-sm font-black text-[#B8FF01]">${formatPace(avgPaceSec)}</div>
-              </div>
-              <div class="bg-[#1A1A1A] rounded-lg p-1.5 border border-[#2E2E2E]">
-                <div class="text-[9px] font-bold uppercase text-[#A0A0A0]">Target</div>
-                <div class="text-sm font-black text-white">${formatPace(targetPaceSec)}</div>
-              </div>
-            </div>
-
-            <div class="space-y-0.5">
-              <div class="text-[10px] font-bold uppercase text-[#A0A0A0]">Split 500m</div>
-              ${splitsHtml}
-            </div>
-          </div>
-
-          <div class="brutal-card p-2 space-y-1.5 shrink-0">
-            <div class="grid grid-cols-5 gap-1.5">
-              ${EMOJIS.map(e => `
-                <button onclick="selectRating(${e.val}, '${e.icon}')" class="emoji-btn brutal-btn btn-dark min-h-[36px] py-1 text-lg ${state.rating === e.val ? 'selected' : ''}">${e.icon}</button>
-              `).join("")}
-            </div>
-            <input type="text" oninput="updateNotes(this.value)" placeholder="Note opzionali..." value="${state.notes}" class="brutal-input text-xs py-1 min-h-[34px] font-normal" />
-          </div>
-
-          <div class="screen-footer">
-            <div id="run-sheets-status" class="text-[11px] text-center empty:hidden"></div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="downloadScreenshot('run-summary-card', 'hybrido_run')" class="brutal-btn btn-cyan py-2.5 text-xs">📸 PNG</button>
-              <button onclick="saveRunToSheets()" class="brutal-btn btn-green py-2.5 text-xs">📤 SHEETS</button>
-            </div>
-            <button onclick="goHomeConfirm()" class="brutal-btn btn-dark w-full py-2 text-xs text-[#A0A0A0]">↺ Home</button>
-          </div>
-        </div>
-      `;
-    }
-
-    // Boot app
-    render();
+    window.addEventListener('pagehide', saveDraft);
+    window.addEventListener('beforeunload', saveDraft);
+    document.addEventListener('DOMContentLoaded', restoreDraftIfAny);
   </script>
 </body>
 </html>
