@@ -234,7 +234,6 @@
       gap: 10px;
     }
 
-    .ex-active-row.done { border-color: var(--lime); background: #131c05; }
     .ex-meta { font-family: var(--font-mono); font-size: 12px; color: var(--lime); margin-top: 2px; }
 
     .emoji-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -431,10 +430,10 @@
           <span id="ss-round-badge" class="tag tag-yellow">SERIE 1 / 4</span>
         </div>
         <div id="ss-active-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-        <p class="mono muted" style="font-size:11px;text-align:center;">Completa gli esercizi e poi premi il pulsante per il recupero di 120s</p>
+        <p class="mono muted" style="font-size:11px;text-align:center;">Premi il pulsante per andare direttamente al recupero di 120s</p>
       </div>
       <div class="screen-footer">
-        <button class="btn btn-lime" id="btn-ss-next" onclick="completeRound()">Serie completata → Recupero</button>
+        <button class="btn btn-lime" id="btn-ss-next" onclick="completeRound()">Vai al Recupero (120s) →</button>
       </div>
     </section>
 
@@ -979,10 +978,16 @@
       document.getElementById('ss-round-badge').textContent = `SERIE ${state.round} / ${ss.sets}`;
       const list = document.getElementById('ss-active-list'); list.innerHTML = '';
       ss.exercises.forEach(ex => {
-        list.innerHTML += `<div class="ex-active-row" onclick="this.classList.toggle('done')"><div><div class="ex-title">${ex.name}</div><div class="ex-meta">${ex.reps} ${ex.unit} · ${ex.weight} kg</div></div><span class="mono" style="font-size:18px;">✓</span></div>`;
+        list.innerHTML += `
+          <div class="ex-active-row">
+            <div>
+              <div class="ex-title">${ex.name}</div>
+              <div class="ex-meta">${ex.reps} ${ex.unit} · ${ex.weight} kg</div>
+            </div>
+          </div>`;
       });
       const isLastRound = state.round >= ss.sets, isLastSS = state.ssIdx >= state.plan.length - 1;
-      document.getElementById('btn-ss-next').textContent = (isLastRound && isLastSS) ? 'Fine Superserie →' : 'Serie completata → Recupero 120s';
+      document.getElementById('btn-ss-next').textContent = (isLastRound && isLastSS) ? 'Fine Superserie →' : 'Vai al Recupero (120s) →';
     }
 
     function completeRound() {
@@ -1218,6 +1223,7 @@
         fine: fmtClock(state.endTime),
         durata: `${durMin} min`,
         corda_min: state.ropeMin,
+        superserie: state.plan,
         esercizi_colonne: buildExerciseColumnsMap(),
         emom: state.emomDone ? { min: 10, startReps: state.emomStartReps, weight: state.emomWeight } : 'NO',
         valutazione: state.wEmoji,
