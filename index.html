@@ -35,9 +35,7 @@
       user-select: none;
     }
 
-    input, textarea, select {
-      user-select: text;
-    }
+    input, textarea, select { user-select: text; }
 
     html, body {
       width: 100%;
@@ -84,17 +82,8 @@
       gap: 6px;
     }
 
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--lime);
-      display: inline-block;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .brand-dot { width: 8px; height: 8px; background: var(--lime); display: inline-block; }
+    .header-actions { display: flex; gap: 8px; }
 
     .icon-btn {
       width: 34px;
@@ -109,22 +98,10 @@
       cursor: pointer;
     }
 
-    .icon-btn:active {
-      transform: translate(1px, 1px);
-      border-color: var(--lime);
-    }
+    .icon-btn:active { transform: translate(1px, 1px); border-color: var(--lime); }
 
-    .screen {
-      display: none;
-      flex: 1;
-      flex-direction: column;
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    .screen.active {
-      display: flex;
-    }
+    .screen { display: none; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
+    .screen.active { display: flex; }
 
     .screen-body {
       flex: 1;
@@ -136,9 +113,7 @@
       gap: 10px;
     }
 
-    .screen-body.center {
-      justify-content: center;
-    }
+    .screen-body.center { justify-content: center; }
 
     .screen-footer {
       flex-shrink: 0;
@@ -149,15 +124,7 @@
       gap: 8px;
     }
 
-    .card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .card { background: var(--surface); border: 2px solid var(--border); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .card-lime { border-color: var(--lime); box-shadow: 3px 3px 0 var(--lime); }
     .card-cyan { border-color: var(--cyan); box-shadow: 3px 3px 0 var(--cyan); }
     .card-yellow { border-color: var(--yellow); box-shadow: 3px 3px 0 var(--yellow); }
@@ -227,13 +194,7 @@
     .hero-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
     .hero-sub { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
 
-    label.field-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    label.field-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 
     input[type="number"], input[type="text"], input[type="url"], textarea {
       width: 100%;
@@ -253,24 +214,10 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    .timer-display {
-      font-family: var(--font-mono);
-      font-size: 64px;
-      font-weight: 700;
-      line-height: 1;
-      text-align: center;
-      letter-spacing: -0.04em;
-    }
-
+    .timer-display { font-family: var(--font-mono); font-size: 64px; font-weight: 700; line-height: 1; text-align: center; letter-spacing: -0.04em; }
     .timer-display.lg { font-size: 76px; }
 
-    .stat-box {
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      padding: 10px;
-      text-align: center;
-    }
-
+    .stat-box { background: var(--surface-2); border: 2px solid var(--border); padding: 10px; text-align: center; }
     .stat-val { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--text); }
     .stat-lbl { font-family: var(--font-mono); font-size: 10px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
 
@@ -336,23 +283,8 @@
 
     .toast.show { display: block; }
 
-    .split-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      max-height: 120px;
-      overflow-y: auto;
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
-
-    .split-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 8px;
-      background: var(--surface-2);
-      border-left: 3px solid var(--cyan);
-    }
+    .split-list { display: flex; flex-direction: column; gap: 4px; max-height: 120px; overflow-y: auto; font-family: var(--font-mono); font-size: 11px; }
+    .split-item { display: flex; justify-content: space-between; padding: 4px 8px; background: var(--surface-2); border-left: 3px solid var(--cyan); }
 
     #shot-stage {
       position: fixed;
@@ -761,7 +693,6 @@
     <div id="toast" class="toast"></div>
   </div>
 
-  <!-- CONTENITORE RIEPILOGO PER SCREENSHOT -->
   <div id="shot-stage" aria-hidden="true"></div>
 
   <script>
@@ -842,35 +773,17 @@
       rEmoji: '🙂'
     };
 
-    let warmupInterval = null;
-    let warmupRemaining = 0;
-    let warmupPhase = 'prep';
-    let warmupPaused = false;
-    let restInterval = null;
-    let restRemaining = 120;
-    let emomInterval = null;
-    let emomElapsed = 0;
+    let warmupInterval = null, warmupRemaining = 0, warmupPhase = 'prep', warmupPaused = false;
+    let restInterval = null, restRemaining = 120;
+    let emomInterval = null, emomElapsed = 0;
 
     let runState = {
-      targetKm: 5,
-      targetPace: '5:30',
-      voice: true,
-      startTime: null,
-      endTime: null,
-      distKm: 0,
-      elapsedSec: 0,
-      paused: false,
-      lastPos: null,
-      watchId: null,
-      timerId: null,
-      prepId: null,
-      nextSplitKm: 0.5,
-      splits: []
+      targetKm: 5, targetPace: '5:30', voice: true, startTime: null, endTime: null,
+      distKm: 0, elapsedSec: 0, paused: false, lastPos: null, watchId: null,
+      timerId: null, prepId: null, nextSplitKm: 0.5, splits: []
     };
 
-    function clearDraft() {
-      try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
-    }
+    function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (_) {} }
 
     function saveDraft() {
       const activeScreen = document.querySelector('.screen.active')?.id || 'scr-home';
@@ -878,7 +791,6 @@
         clearDraft();
         return;
       }
-
       const draft = {
         savedAt: Date.now(),
         screen: activeScreen,
@@ -887,28 +799,15 @@
           startTime: state.startTime ? state.startTime.toISOString() : null,
           endTime: state.endTime ? state.endTime.toISOString() : null
         },
-        timers: {
-          warmupPhase,
-          warmupRemaining,
-          warmupPaused,
-          restRemaining,
-          nextIsNewSS: Boolean(window._nextIsNewSS),
-          emomElapsed
-        },
+        timers: { warmupPhase, warmupRemaining, warmupPaused, restRemaining, nextIsNewSS: Boolean(window._nextIsNewSS), emomElapsed },
         runState: {
-          targetKm: runState.targetKm,
-          targetPace: runState.targetPace,
-          voice: runState.voice,
+          targetKm: runState.targetKm, targetPace: runState.targetPace, voice: runState.voice,
           startTime: runState.startTime ? runState.startTime.toISOString() : null,
           endTime: runState.endTime ? runState.endTime.toISOString() : null,
-          distKm: runState.distKm,
-          elapsedSec: runState.elapsedSec,
-          paused: runState.paused,
-          nextSplitKm: runState.nextSplitKm,
-          splits: runState.splits
+          distKm: runState.distKm, elapsedSec: runState.elapsedSec, paused: runState.paused,
+          nextSplitKm: runState.nextSplitKm, splits: runState.splits
         }
       };
-
       try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (_) {}
     }
 
@@ -916,39 +815,14 @@
       let raw = null;
       try { raw = localStorage.getItem(DRAFT_KEY); } catch (_) {}
       if (!raw) return;
-
       let draft = null;
       try { draft = JSON.parse(raw); } catch (_) { clearDraft(); return; }
-
-      if (!draft?.screen || Date.now() - (draft.savedAt || 0) > 12 * 60 * 60 * 1000) {
-        clearDraft();
-        return;
-      }
-
+      if (!draft?.screen || Date.now() - (draft.savedAt || 0) > 12 * 60 * 60 * 1000) { clearDraft(); return; }
       const label = draft.screen.startsWith('scr-run') ? 'una corsa' : `l'allenamento (Giorno ${draft.state?.day || 'A'})`;
-      if (!confirm(`Ho trovato ${label} non terminata. Vuoi riprenderla?`)) {
-        clearDraft();
-        return;
-      }
+      if (!confirm(`Ho trovato ${label} non terminata. Vuoi riprenderla?`)) { clearDraft(); return; }
 
-      state = {
-        ...state,
-        ...draft.state,
-        startTime: draft.state?.startTime ? new Date(draft.state.startTime) : null,
-        endTime: draft.state?.endTime ? new Date(draft.state.endTime) : null
-      };
-
-      runState = {
-        ...runState,
-        ...draft.runState,
-        startTime: draft.runState?.startTime ? new Date(draft.runState.startTime) : null,
-        endTime: draft.runState?.endTime ? new Date(draft.runState.endTime) : null,
-        lastPos: null,
-        watchId: null,
-        timerId: null,
-        prepId: null
-      };
-
+      state = { ...state, ...draft.state, startTime: draft.state?.startTime ? new Date(draft.state.startTime) : null, endTime: draft.state?.endTime ? new Date(draft.state.endTime) : null };
+      runState = { ...runState, ...draft.runState, startTime: draft.runState?.startTime ? new Date(draft.runState.startTime) : null, endTime: draft.runState?.endTime ? new Date(draft.runState.endTime) : null, lastPos: null, watchId: null, timerId: null, prepId: null };
       warmupPhase = draft.timers?.warmupPhase || 'prep';
       warmupRemaining = draft.timers?.warmupRemaining ?? 5;
       warmupPaused = Boolean(draft.timers?.warmupPaused);
@@ -956,23 +830,12 @@
       window._nextIsNewSS = Boolean(draft.timers?.nextIsNewSS);
       emomElapsed = draft.timers?.emomElapsed ?? 0;
 
-      if (draft.screen === 'scr-ss-setup') {
-        openSuperserieSetup();
-      } else if (draft.screen === 'scr-ss-active') {
-        renderActiveSuperserie();
-        showScreen('scr-ss-active');
-      } else if (draft.screen === 'scr-warmup-run') {
-        document.getElementById('btn-warmup-pause').textContent = warmupPaused ? 'Riprendi' : 'Pausa';
-        updateWarmupUI();
-        showScreen('scr-warmup-run');
-      } else if (draft.screen === 'scr-rest') {
-        document.getElementById('rest-timer').textContent = fmtTime(restRemaining);
-        showScreen('scr-rest');
-      } else if (draft.screen === 'scr-emom-run') {
-        document.getElementById('emom-weight-badge').textContent = `${state.emomWeight} KG`;
-        updateEmomUI();
-        showScreen('scr-emom-run');
-      } else if (draft.screen === 'scr-run-active') {
+      if (draft.screen === 'scr-ss-setup') openSuperserieSetup();
+      else if (draft.screen === 'scr-ss-active') { renderActiveSuperserie(); showScreen('scr-ss-active'); }
+      else if (draft.screen === 'scr-warmup-run') { document.getElementById('btn-warmup-pause').textContent = warmupPaused ? 'Riprendi' : 'Pausa'; updateWarmupUI(); showScreen('scr-warmup-run'); }
+      else if (draft.screen === 'scr-rest') { document.getElementById('rest-timer').textContent = fmtTime(restRemaining); showScreen('scr-rest'); }
+      else if (draft.screen === 'scr-emom-run') { document.getElementById('emom-weight-badge').textContent = `${state.emomWeight} KG`; updateEmomUI(); showScreen('scr-emom-run'); }
+      else if (draft.screen === 'scr-run-active') {
         document.getElementById('run-target-km').value = runState.targetKm;
         document.getElementById('run-target-pace').value = runState.targetPace;
         document.getElementById('run-voice-toggle').checked = runState.voice;
@@ -981,11 +844,7 @@
         updateRunUI();
         showScreen('scr-run-active');
         clearInterval(runState.timerId);
-        runState.timerId = setInterval(() => {
-          if (runState.paused) return;
-          runState.elapsedSec++;
-          updateRunUI();
-        }, 1000);
+        runState.timerId = setInterval(() => { if (!runState.paused) { runState.elapsedSec++; updateRunUI(); } }, 1000);
         if ('geolocation' in navigator) {
           runState.watchId = navigator.geolocation.watchPosition(pos => {
             if (runState.paused) return;
@@ -996,25 +855,18 @@
               if (d > 0.004 && d < 0.2) addDistance(d);
             }
             runState.lastPos = { lat: latitude, lon: longitude };
-          }, () => {
-            document.getElementById('run-gps-status').textContent = 'GPS non disponibile';
-          }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 });
+          }, () => { document.getElementById('run-gps-status').textContent = 'GPS non disponibile'; }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 });
         }
-      } else {
-        showScreen(draft.screen);
-      }
+      } else showScreen(draft.screen);
     }
 
     const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
     function beep(freq = 880, dur = 120) {
       if (!audioCtx) return;
       if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.frequency.value = freq;
-      osc.start();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.frequency.value = freq; osc.start();
       gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur / 1000);
       osc.stop(audioCtx.currentTime + dur / 1000);
     }
@@ -1022,15 +874,13 @@
     function speak(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'it-IT';
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'it-IT';
       window.speechSynthesis.speak(u);
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
+      t.textContent = msg; t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2600);
     }
 
@@ -1040,170 +890,75 @@
       saveDraft();
     }
 
-    function goHome() {
-      clearAllTimers();
-      clearDraft();
-      showScreen('scr-home');
-    }
-
-    function confirmHome() {
-      const active = document.querySelector('.screen.active').id;
-      if (active === 'scr-home') return;
-      if (confirm('Tornare alla Home? I progressi non salvati andranno persi.')) {
-        goHome();
-      }
-    }
+    function goHome() { clearAllTimers(); clearDraft(); showScreen('scr-home'); }
+    function confirmHome() { if (document.querySelector('.screen.active').id !== 'scr-home' && confirm('Tornare alla Home? I progressi non salvati andranno persi.')) goHome(); }
 
     function clearAllTimers() {
-      clearInterval(warmupInterval);
-      clearInterval(restInterval);
-      clearInterval(emomInterval);
-      clearInterval(runState.timerId);
-      clearInterval(runState.prepId);
-      if (runState.watchId !== null) {
-        navigator.geolocation.clearWatch(runState.watchId);
-        runState.watchId = null;
-      }
+      clearInterval(warmupInterval); clearInterval(restInterval); clearInterval(emomInterval);
+      clearInterval(runState.timerId); clearInterval(runState.prepId);
+      if (runState.watchId !== null) { navigator.geolocation.clearWatch(runState.watchId); runState.watchId = null; }
     }
 
-    function fmtTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
+    function fmtTime(sec) { const m = Math.floor(sec / 60), s = Math.floor(sec % 60); return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`; }
+    function fmtClock(d) { return d ? d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : '--:--'; }
+    function fmtDate(d) { return d ? d.toISOString().split('T')[0] : ''; }
+    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
 
-    function fmtClock(d) {
-      return d ? d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : '--:--';
-    }
+    function openSettings() { document.getElementById('setting-url').value = getScriptUrl(); document.getElementById('settings-modal').classList.add('open'); }
+    function closeSettings() { document.getElementById('settings-modal').classList.remove('open'); }
+    function saveSettings() { const val = document.getElementById('setting-url').value.trim(); if (val) { localStorage.setItem('hybrido_script_url', val); showToast('URL salvato!'); } closeSettings(); }
+    function resetSettingsUrl() { localStorage.removeItem('hybrido_script_url'); document.getElementById('setting-url').value = DEFAULT_SCRIPT_URL; showToast('URL predefinito ripristinato'); }
 
-    function fmtDate(d) {
-      return d ? d.toISOString().split('T')[0] : '';
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    function openSettings() {
-      document.getElementById('setting-url').value = getScriptUrl();
-      document.getElementById('settings-modal').classList.add('open');
-    }
-
-    function closeSettings() {
-      document.getElementById('settings-modal').classList.remove('open');
-    }
-
-    function saveSettings() {
-      const val = document.getElementById('setting-url').value.trim();
-      if (val) {
-        localStorage.setItem('hybrido_script_url', val);
-        showToast('URL salvato!');
-      }
-      closeSettings();
-    }
-
-    function resetSettingsUrl() {
-      localStorage.removeItem('hybrido_script_url');
-      document.getElementById('setting-url').value = DEFAULT_SCRIPT_URL;
-      showToast('URL predefinito ripristinato');
-    }
-
-    // WORKOUT FLOW
     function selectDay(day) {
-      state.day = day;
-      state.plan = JSON.parse(JSON.stringify(PLANS[day]));
-      state.ssIdx = 0;
-      state.round = 1;
-      state.startTime = new Date();
-      state.ropeMin = 0;
-      state.emomDone = false;
+      state.day = day; state.plan = JSON.parse(JSON.stringify(PLANS[day]));
+      state.ssIdx = 0; state.round = 1; state.startTime = new Date(); state.ropeMin = 0; state.emomDone = false;
       showScreen('scr-warmup-setup');
     }
 
-    function skipWarmup() {
-      state.ropeMin = 0;
-      openSuperserieSetup();
-    }
+    function skipWarmup() { state.ropeMin = 0; openSuperserieSetup(); }
 
     function startWarmup() {
       state.ropeMin = parseInt(document.getElementById('rope-slider').value, 10);
-      warmupPhase = 'prep';
-      warmupRemaining = 5;
-      warmupPaused = false;
+      warmupPhase = 'prep'; warmupRemaining = 5; warmupPaused = false;
       document.getElementById('btn-warmup-pause').textContent = 'Pausa';
-      updateWarmupUI();
-      showScreen('scr-warmup-run');
+      updateWarmupUI(); showScreen('scr-warmup-run');
       clearInterval(warmupInterval);
       warmupInterval = setInterval(() => {
         if (warmupPaused) return;
         warmupRemaining--;
         if (warmupRemaining <= 3 && warmupRemaining > 0) beep(660, 90);
         if (warmupRemaining <= 0) {
-          if (warmupPhase === 'prep') {
-            beep(1040, 250);
-            warmupPhase = 'work';
-            warmupRemaining = state.ropeMin * 60;
-          } else {
-            beep(1040, 400);
-            finishWarmup();
-            return;
-          }
+          if (warmupPhase === 'prep') { beep(1040, 250); warmupPhase = 'work'; warmupRemaining = state.ropeMin * 60; }
+          else { beep(1040, 400); finishWarmup(); return; }
         }
-        updateWarmupUI();
-        saveDraft();
+        updateWarmupUI(); saveDraft();
       }, 1000);
     }
 
     function updateWarmupUI() {
-      const tag = document.getElementById('warmup-phase-tag');
-      const timer = document.getElementById('warmup-timer');
-      const sub = document.getElementById('warmup-sub');
-      if (warmupPhase === 'prep') {
-        tag.textContent = 'PREPARAZIONE';
-        timer.textContent = String(warmupRemaining).padStart(2, '0');
-        sub.textContent = 'Prendi la corda...';
-      } else {
-        tag.textContent = `CORDA (${state.ropeMin} MIN)`;
-        timer.textContent = fmtTime(warmupRemaining);
-        sub.textContent = 'Ritmo costante';
-      }
+      const tag = document.getElementById('warmup-phase-tag'), timer = document.getElementById('warmup-timer'), sub = document.getElementById('warmup-sub');
+      if (warmupPhase === 'prep') { tag.textContent = 'PREPARAZIONE'; timer.textContent = String(warmupRemaining).padStart(2, '0'); sub.textContent = 'Prendi la corda...'; }
+      else { tag.textContent = `CORDA (${state.ropeMin} MIN)`; timer.textContent = fmtTime(warmupRemaining); sub.textContent = 'Ritmo costante'; }
     }
 
-    function toggleWarmupPause() {
-      warmupPaused = !warmupPaused;
-      document.getElementById('btn-warmup-pause').textContent = warmupPaused ? 'Riprendi' : 'Pausa';
-      saveDraft();
-    }
-
-    function finishWarmup() {
-      clearInterval(warmupInterval);
-      openSuperserieSetup();
-    }
+    function toggleWarmupPause() { warmupPaused = !warmupPaused; document.getElementById('btn-warmup-pause').textContent = warmupPaused ? 'Riprendi' : 'Pausa'; saveDraft(); }
+    function finishWarmup() { clearInterval(warmupInterval); openSuperserieSetup(); }
 
     function openSuperserieSetup() {
       const ss = state.plan[state.ssIdx];
       document.getElementById('ss-setup-tag').textContent = `GIORNO ${state.day} · ${state.ssIdx + 1}/${state.plan.length}`;
       document.getElementById('ss-setup-title').textContent = ss.name;
       document.getElementById('ss-sets-input').value = ss.sets;
-
-      const list = document.getElementById('ss-setup-list');
-      list.innerHTML = '';
+      const list = document.getElementById('ss-setup-list'); list.innerHTML = '';
       ss.exercises.forEach((ex, i) => {
         list.innerHTML += `
           <div class="ex-card">
             <div class="ex-title">${ex.name}</div>
             <div class="grid-2">
-              <div>
-                <label class="field-label">Rep (${ex.unit})</label>
-                <input type="number" id="ss-ex-rep-${i}" min="1" max="100" value="${ex.reps}" />
-              </div>
-              <div>
-                <label class="field-label">Carico (kg)</label>
-                <input type="number" id="ss-ex-wt-${i}" min="0" max="300" step="0.5" value="${ex.weight}" />
-              </div>
+              <div><label class="field-label">Rep (${ex.unit})</label><input type="number" id="ss-ex-rep-${i}" min="1" max="100" value="${ex.reps}" /></div>
+              <div><label class="field-label">Carico (kg)</label><input type="number" id="ss-ex-wt-${i}" min="0" max="300" step="0.5" value="${ex.weight}" /></div>
             </div>
-          </div>
-        `;
+          </div>`;
       });
       showScreen('scr-ss-setup');
     }
@@ -1215,117 +970,60 @@
         ex.reps = parseInt(document.getElementById(`ss-ex-rep-${i}`).value, 10) || ex.reps;
         ex.weight = parseFloat(document.getElementById(`ss-ex-wt-${i}`).value) || 0;
       });
-      state.round = 1;
-      renderActiveSuperserie();
-      showScreen('scr-ss-active');
-      saveDraft();
+      state.round = 1; renderActiveSuperserie(); showScreen('scr-ss-active'); saveDraft();
     }
 
     function renderActiveSuperserie() {
       const ss = state.plan[state.ssIdx];
       document.getElementById('ss-active-tag').textContent = ss.name.toUpperCase();
       document.getElementById('ss-round-badge').textContent = `SERIE ${state.round} / ${ss.sets}`;
-      const list = document.getElementById('ss-active-list');
-      list.innerHTML = '';
+      const list = document.getElementById('ss-active-list'); list.innerHTML = '';
       ss.exercises.forEach(ex => {
-        list.innerHTML += `
-          <div class="ex-active-row" onclick="this.classList.toggle('done')">
-            <div>
-              <div class="ex-title">${ex.name}</div>
-              <div class="ex-meta">${ex.reps} ${ex.unit} · ${ex.weight} kg</div>
-            </div>
-            <span class="mono" style="font-size:18px;">✓</span>
-          </div>
-        `;
+        list.innerHTML += `<div class="ex-active-row" onclick="this.classList.toggle('done')"><div><div class="ex-title">${ex.name}</div><div class="ex-meta">${ex.reps} ${ex.unit} · ${ex.weight} kg</div></div><span class="mono" style="font-size:18px;">✓</span></div>`;
       });
-
-      const isLastRound = state.round >= ss.sets;
-      const isLastSS = state.ssIdx >= state.plan.length - 1;
-      const btn = document.getElementById('btn-ss-next');
-      btn.textContent = (isLastRound && isLastSS) ? 'Fine Superserie →' : 'Serie completata → Recupero 120s';
+      const isLastRound = state.round >= ss.sets, isLastSS = state.ssIdx >= state.plan.length - 1;
+      document.getElementById('btn-ss-next').textContent = (isLastRound && isLastSS) ? 'Fine Superserie →' : 'Serie completata → Recupero 120s';
     }
 
     function completeRound() {
       const ss = state.plan[state.ssIdx];
-      const isLastRound = state.round >= ss.sets;
-      const isLastSS = state.ssIdx >= state.plan.length - 1;
-
-      if (isLastRound && isLastSS) {
-        showScreen('scr-emom-ask');
-        return;
-      }
-
-      if (isLastRound) {
-        state.ssIdx++;
-        state.round = 1;
-        document.getElementById('rest-next-info').textContent = `Prossima: ${state.plan[state.ssIdx].name}`;
-        startRest(true);
-      } else {
-        state.round++;
-        document.getElementById('rest-next-info').textContent = `Prossima: Serie ${state.round} / ${ss.sets}`;
-        startRest(false);
-      }
+      const isLastRound = state.round >= ss.sets, isLastSS = state.ssIdx >= state.plan.length - 1;
+      if (isLastRound && isLastSS) { showScreen('scr-emom-ask'); return; }
+      if (isLastRound) { state.ssIdx++; state.round = 1; document.getElementById('rest-next-info').textContent = `Prossima: ${state.plan[state.ssIdx].name}`; startRest(true); }
+      else { state.round++; document.getElementById('rest-next-info').textContent = `Prossima: Serie ${state.round} / ${ss.sets}`; startRest(false); }
       saveDraft();
     }
 
     function startRest(nextIsNewSS) {
-      restRemaining = 120;
-      document.getElementById('rest-timer').textContent = fmtTime(restRemaining);
-      showScreen('scr-rest');
-      clearInterval(restInterval);
-      window._nextIsNewSS = nextIsNewSS;
+      restRemaining = 120; document.getElementById('rest-timer').textContent = fmtTime(restRemaining); showScreen('scr-rest');
+      clearInterval(restInterval); window._nextIsNewSS = nextIsNewSS;
       restInterval = setInterval(() => {
         restRemaining--;
         if (restRemaining <= 3 && restRemaining > 0) beep(660, 90);
-        if (restRemaining <= 0) {
-          beep(1040, 250);
-          skipRest();
-          return;
-        }
-        document.getElementById('rest-timer').textContent = fmtTime(restRemaining);
-        saveDraft();
+        if (restRemaining <= 0) { beep(1040, 250); skipRest(); return; }
+        document.getElementById('rest-timer').textContent = fmtTime(restRemaining); saveDraft();
       }, 1000);
     }
 
-    function adjustRest(delta) {
-      restRemaining = Math.max(5, restRemaining + delta);
-      document.getElementById('rest-timer').textContent = fmtTime(restRemaining);
-      saveDraft();
-    }
-
-    function skipRest() {
-      clearInterval(restInterval);
-      if (window._nextIsNewSS) openSuperserieSetup();
-      else {
-        renderActiveSuperserie();
-        showScreen('scr-ss-active');
-      }
-    }
+    function adjustRest(delta) { restRemaining = Math.max(5, restRemaining + delta); document.getElementById('rest-timer').textContent = fmtTime(restRemaining); saveDraft(); }
+    function skipRest() { clearInterval(restInterval); if (window._nextIsNewSS) openSuperserieSetup(); else { renderActiveSuperserie(); showScreen('scr-ss-active'); } }
 
     function startEmom() {
       state.emomStartReps = parseInt(document.getElementById('emom-start-reps').value, 10) || 5;
       state.emomWeight = parseFloat(document.getElementById('emom-weight').value) || 0;
-      emomElapsed = 0;
-      document.getElementById('emom-weight-badge').textContent = `${state.emomWeight} KG`;
-      updateEmomUI();
-      showScreen('scr-emom-run');
+      emomElapsed = 0; document.getElementById('emom-weight-badge').textContent = `${state.emomWeight} KG`;
+      updateEmomUI(); showScreen('scr-emom-run');
       clearInterval(emomInterval);
       emomInterval = setInterval(() => {
         emomElapsed++;
-        if (emomElapsed >= 600) {
-          beep(1040, 400);
-          finishWorkout(true);
-          return;
-        }
+        if (emomElapsed >= 600) { beep(1040, 400); finishWorkout(true); return; }
         if (emomElapsed % 60 === 0) beep(880, 220);
-        updateEmomUI();
-        saveDraft();
+        updateEmomUI(); saveDraft();
       }, 1000);
     }
 
     function updateEmomUI() {
-      const minute = Math.floor(emomElapsed / 60) + 1;
-      const secLeft = 60 - (emomElapsed % 60);
+      const minute = Math.floor(emomElapsed / 60) + 1, secLeft = 60 - (emomElapsed % 60);
       const reps = state.emomStartReps + Math.floor((minute - 1) / 2);
       document.getElementById('emom-min-badge').textContent = `MINUTO ${minute} / 10`;
       document.getElementById('emom-timer').textContent = fmtTime(secLeft === 60 ? 60 : secLeft);
@@ -1333,103 +1031,66 @@
     }
 
     function finishWorkout(didEmom) {
-      clearInterval(emomInterval);
-      clearDraft();
-      state.emomDone = didEmom;
-      state.endTime = new Date();
+      clearInterval(emomInterval); clearDraft();
+      state.emomDone = didEmom; state.endTime = new Date();
       const durMin = Math.max(1, Math.round((state.endTime - state.startTime) / 60000));
-
       document.getElementById('sum-w-day').textContent = `GIORNO ${state.day}`;
       document.getElementById('sum-w-date').textContent = fmtDate(state.endTime);
       document.getElementById('sum-w-dur').textContent = `${durMin}m`;
       document.getElementById('sum-w-rope').textContent = state.ropeMin ? `${state.ropeMin}m` : 'NO';
       document.getElementById('sum-w-emom').textContent = didEmom ? '10m' : 'NO';
-
-      const det = document.getElementById('sum-w-details');
-      det.innerHTML = '';
+      const det = document.getElementById('sum-w-details'); det.innerHTML = '';
       state.plan.forEach(ss => {
         const line = ss.exercises.map(e => `${e.name} ${e.reps}x${ss.sets} (${e.weight}kg)`).join(' · ');
         det.innerHTML += `<div style="border-left:2px solid var(--lime);padding-left:6px;">${line}</div>`;
       });
-      if (didEmom) {
-        det.innerHTML += `<div style="border-left:2px solid var(--orange);padding-left:6px;">EMOM 10m: da ${state.emomStartReps} rep (${state.emomWeight}kg)</div>`;
-      }
+      if (didEmom) det.innerHTML += `<div style="border-left:2px solid var(--orange);padding-left:6px;">EMOM 10m: da ${state.emomStartReps} rep (${state.emomWeight}kg)</div>`;
       showScreen('scr-workout-summary');
     }
 
     function pickEmoji(kind, el) {
-      const parent = el.parentElement;
-      parent.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+      el.parentElement.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
       el.classList.add('selected');
-      if (kind === 'w') state.wEmoji = el.textContent;
-      else state.rEmoji = el.textContent;
+      if (kind === 'w') state.wEmoji = el.textContent; else state.rEmoji = el.textContent;
     }
 
-    // RUN FLOW
     function haversineKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) ** 2 +
-        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     function fmtPace(secPerKm) {
       if (!isFinite(secPerKm) || secPerKm <= 0) return '--:--';
-      const m = Math.floor(secPerKm / 60);
-      const s = Math.floor(secPerKm % 60);
-      return `${m}:${String(s).padStart(2, '0')}`;
+      return `${Math.floor(secPerKm / 60)}:${String(Math.floor(secPerKm % 60)).padStart(2, '0')}`;
     }
 
     function startRunPrep() {
       runState.targetKm = parseFloat(document.getElementById('run-target-km').value) || 5;
       runState.targetPace = document.getElementById('run-target-pace').value.trim() || '5:30';
       runState.voice = document.getElementById('run-voice-toggle').checked;
-      let left = 30;
-      document.getElementById('run-prep-timer').textContent = String(left).padStart(2, '0');
-      showScreen('scr-run-prep');
-      clearInterval(runState.prepId);
+      let left = 30; document.getElementById('run-prep-timer').textContent = String(left).padStart(2, '0');
+      showScreen('scr-run-prep'); clearInterval(runState.prepId);
       runState.prepId = setInterval(() => {
         left--;
         if (left <= 3 && left > 0) beep(660, 100);
-        if (left <= 0) {
-          beep(1040, 260);
-          startRunNow();
-          return;
-        }
+        if (left <= 0) { beep(1040, 260); startRunNow(); return; }
         document.getElementById('run-prep-timer').textContent = String(left).padStart(2, '0');
       }, 1000);
     }
 
-    function cancelRunPrep() {
-      clearInterval(runState.prepId);
-      showScreen('scr-run-setup');
-    }
+    function cancelRunPrep() { clearInterval(runState.prepId); showScreen('scr-run-setup'); }
 
     function startRunNow() {
       clearInterval(runState.prepId);
-      runState.startTime = new Date();
-      runState.distKm = 0;
-      runState.elapsedSec = 0;
-      runState.paused = false;
-      runState.lastPos = null;
-      runState.nextSplitKm = 0.5;
-      runState.splits = [];
+      runState.startTime = new Date(); runState.distKm = 0; runState.elapsedSec = 0; runState.paused = false;
+      runState.lastPos = null; runState.nextSplitKm = 0.5; runState.splits = [];
       document.getElementById('run-splits-list').innerHTML = '<div class="muted" style="padding:4px;">In attesa del primo 500m...</div>';
       document.getElementById('btn-run-pause').textContent = 'Pausa';
-      updateRunUI();
-      showScreen('scr-run-active');
-
+      updateRunUI(); showScreen('scr-run-active');
       if (runState.voice) speak('Corsa iniziata.');
-
       clearInterval(runState.timerId);
-      runState.timerId = setInterval(() => {
-        if (runState.paused) return;
-        runState.elapsedSec++;
-        updateRunUI();
-      }, 1000);
-
+      runState.timerId = setInterval(() => { if (!runState.paused) { runState.elapsedSec++; updateRunUI(); } }, 1000);
       if ('geolocation' in navigator) {
         runState.watchId = navigator.geolocation.watchPosition(pos => {
           if (runState.paused) return;
@@ -1440,9 +1101,7 @@
             if (d > 0.004 && d < 0.2) addDistance(d);
           }
           runState.lastPos = { lat: latitude, lon: longitude };
-        }, () => {
-          document.getElementById('run-gps-status').textContent = 'GPS non disponibile';
-        }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 });
+        }, () => { document.getElementById('run-gps-status').textContent = 'GPS non disponibile'; }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 });
       }
       saveDraft();
     }
@@ -1450,8 +1109,7 @@
     function addDistance(dKm) {
       runState.distKm += dKm;
       while (runState.distKm >= runState.nextSplitKm) {
-        const paceSec = runState.elapsedSec / runState.distKm;
-        const paceStr = fmtPace(paceSec);
+        const paceStr = fmtPace(runState.elapsedSec / runState.distKm);
         runState.splits.push({ km: runState.nextSplitKm.toFixed(1), pace: paceStr, time: fmtTime(runState.elapsedSec) });
         renderSplits('run-splits-list');
         if (runState.voice) {
@@ -1460,106 +1118,58 @@
         }
         runState.nextSplitKm += 0.5;
       }
-      updateRunUI();
-      saveDraft();
+      updateRunUI(); saveDraft();
     }
 
-    function simulate500m() {
-      if (runState.elapsedSec < 10) runState.elapsedSec += 165;
-      addDistance(0.5);
-    }
+    function simulate500m() { if (runState.elapsedSec < 10) runState.elapsedSec += 165; addDistance(0.5); }
 
     function renderSplits(elId) {
-      const box = document.getElementById(elId);
-      box.innerHTML = '';
-      runState.splits.forEach(s => {
-        box.innerHTML += `<div class="split-item"><span>${s.km} km</span><span>${s.time}</span><span class="text-cyan">${s.pace}/km</span></div>`;
-      });
+      const box = document.getElementById(elId); box.innerHTML = '';
+      runState.splits.forEach(s => { box.innerHTML += `<div class="split-item"><span>${s.km} km</span><span>${s.time}</span><span class="text-cyan">${s.pace}/km</span></div>`; });
     }
 
     function updateRunUI() {
       document.getElementById('run-dist-val').textContent = `${runState.distKm.toFixed(2)} km`;
       document.getElementById('run-time-val').textContent = fmtTime(runState.elapsedSec);
-      const pace = runState.distKm > 0.01 ? fmtPace(runState.elapsedSec / runState.distKm) : '--:--';
-      document.getElementById('run-pace-val').textContent = pace;
+      document.getElementById('run-pace-val').textContent = runState.distKm > 0.01 ? fmtPace(runState.elapsedSec / runState.distKm) : '--:--';
     }
 
-    function toggleRunPause() {
-      runState.paused = !runState.paused;
-      document.getElementById('btn-run-pause').textContent = runState.paused ? 'Riprendi' : 'Pausa';
-      saveDraft();
-    }
+    function toggleRunPause() { runState.paused = !runState.paused; document.getElementById('btn-run-pause').textContent = runState.paused ? 'Riprendi' : 'Pausa'; saveDraft(); }
 
     function stopRun() {
-      clearInterval(runState.timerId);
-      clearDraft();
-      if (runState.watchId !== null) {
-        navigator.geolocation.clearWatch(runState.watchId);
-        runState.watchId = null;
-      }
+      clearInterval(runState.timerId); clearDraft();
+      if (runState.watchId !== null) { navigator.geolocation.clearWatch(runState.watchId); runState.watchId = null; }
       runState.endTime = new Date();
       const pace = runState.distKm > 0.01 ? fmtPace(runState.elapsedSec / runState.distKm) : '--:--';
       document.getElementById('sum-r-date').textContent = fmtDate(runState.endTime);
       document.getElementById('sum-r-dist').textContent = runState.distKm.toFixed(2);
       document.getElementById('sum-r-dur').textContent = fmtTime(runState.elapsedSec);
       document.getElementById('sum-r-pace').textContent = pace;
-      renderSplits('sum-r-splits');
-      showScreen('scr-run-summary');
+      renderSplits('sum-r-splits'); showScreen('scr-run-summary');
     }
 
-    // SCREENSHOT RIASSUNTIVO + INVIO SU SHEET
     function blobToBase64(blob) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
+      return new Promise((resolve, reject) => { const r = new FileReader(); r.onloadend = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); });
     }
 
     async function renderCardBlob(htmlContent) {
-      const stage = document.getElementById('shot-stage');
-      stage.innerHTML = htmlContent;
-      try {
-        const canvas = await html2canvas(stage, {
-          backgroundColor: '#0A0A0A',
-          scale: 2,
-          useCORS: true
-        });
-        return await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      } finally {
-        stage.innerHTML = '';
-      }
+      const stage = document.getElementById('shot-stage'); stage.innerHTML = htmlContent;
+      try { const canvas = await html2canvas(stage, { backgroundColor: '#0A0A0A', scale: 2, useCORS: true }); return await new Promise(res => canvas.toBlob(res, 'image/png')); }
+      finally { stage.innerHTML = ''; }
     }
 
     async function renderAndExportCard(htmlContent, filename) {
       try {
-        const blob = await renderCardBlob(htmlContent);
-        if (!blob) throw new Error('Blob vuoto');
-
+        const blob = await renderCardBlob(htmlContent); if (!blob) throw new Error('Blob vuoto');
         const file = new File([blob], filename, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: 'HYBRIDO' });
-            showToast('Screenshot pronto!');
-            return;
-          } catch (err) {
-            if (err && err.name === 'AbortError') return;
-          }
+          try { await navigator.share({ files: [file], title: 'HYBRIDO' }); showToast('Screenshot pronto!'); return; }
+          catch (err) { if (err && err.name === 'AbortError') return; }
         }
-
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.download = filename;
-        link.href = url;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast('Screenshot scaricato!');
-      } catch (e) {
-        showToast('Errore creazione PNG');
-      }
+        const url = URL.createObjectURL(blob), link = document.createElement('a');
+        link.download = filename; link.href = url; document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000); showToast('Screenshot scaricato!');
+      } catch (e) { showToast('Errore creazione PNG'); }
     }
 
     function buildRunShotHtml() {
@@ -1568,93 +1178,37 @@
       const splitsHtml = runState.splits.length
         ? runState.splits.map(s => `<div style="display:flex;justify-content:space-between;padding:10px 14px;background:#141414;border-left:5px solid #00E5FF;font-family:'Space Mono',monospace;font-size:20px;"><span>${s.km} km</span><span>${s.time}</span><span style="color:#00E5FF;">${s.pace}/km</span></div>`).join('')
         : `<div style="padding:12px;background:#141414;color:#9E9E9E;font-family:'Space Mono',monospace;font-size:18px;">Nessuno split 500m registrato</div>`;
-
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2E2E2E;padding-bottom:18px;margin-bottom:24px;">
-          <div style="font-family:'Space Mono',monospace;font-size:30px;font-weight:700;color:#00E5FF;">HYBRIDO · CORSA</div>
-          <div style="font-family:'Space Mono',monospace;font-size:22px;color:#9E9E9E;">${fmtDate(runState.endTime)} · ${fmtClock(runState.startTime)}–${fmtClock(runState.endTime)}</div>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;">
-          <div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;">
-            <div style="font-family:'Space Mono',monospace;font-size:48px;font-weight:700;color:#00E5FF;">${runState.distKm.toFixed(2)}</div>
-            <div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">KM REALI (TGT ${escapeHtml(runState.targetKm)})</div>
-          </div>
-          <div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;">
-            <div style="font-family:'Space Mono',monospace;font-size:48px;font-weight:700;">${fmtTime(runState.elapsedSec)}</div>
-            <div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">DURATA</div>
-          </div>
-          <div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;">
-            <div style="font-family:'Space Mono',monospace;font-size:48px;font-weight:700;color:#B8FF01;">${pace}</div>
-            <div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">MIN/KM (TGT ${escapeHtml(runState.targetPace)})</div>
-          </div>
-        </div>
-        <div style="font-family:'Space Mono',monospace;font-size:16px;color:#9E9E9E;margin-bottom:10px;">SPLIT 500M</div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px;">${splitsHtml}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;background:#141414;border:2px solid #2E2E2E;padding:16px 20px;">
-          <div style="font-family:'Space Mono',monospace;font-size:18px;color:#DDD;">NOTE: ${notes}</div>
-          <div style="font-size:40px;">${runState.rEmoji}</div>
-        </div>
-      `;
+      return `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2E2E2E;padding-bottom:18px;margin-bottom:24px;"><div style="font-family:'Space Mono',monospace;font-size:30px;font-weight:700;color:#00E5FF;">HYBRIDO · CORSA</div><div style="font-family:'Space Mono',monospace;font-size:22px;color:#9E9E9E;">${fmtDate(runState.endTime)} · ${fmtClock(runState.startTime)}–${fmtClock(runState.endTime)}</div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;"><div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;"><div style="font-family:'Space Mono',monospace;font-size:48px;font-weight:700;color:#00E5FF;">${runState.distKm.toFixed(2)}</div><div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">KM REALI (TGT ${escapeHtml(runState.targetKm)})</div></div><div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;"><div style="font-family:'Space Mono',monospace;font-size:48px;font-weight:700;">${fmtTime(runState.elapsedSec)}</div><div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">DURATA</div></div><div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;"><div style="font-family:'Space Mono',monospace;font-size:48px;font-weight:700;color:#B8FF01;">${pace}</div><div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">MIN/KM (TGT ${escapeHtml(runState.targetPace)})</div></div></div><div style="font-family:'Space Mono',monospace;font-size:16px;color:#9E9E9E;margin-bottom:10px;">SPLIT 500M</div><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px;">${splitsHtml}</div><div style="display:flex;justify-content:space-between;align-items:center;background:#141414;border:2px solid #2E2E2E;padding:16px 20px;"><div style="font-family:'Space Mono',monospace;font-size:18px;color:#DDD;">NOTE: ${notes}</div><div style="font-size:40px;">${runState.rEmoji}</div></div>`;
     }
 
     function buildWorkoutShotHtml() {
       const durMin = Math.max(1, Math.round((state.endTime - state.startTime) / 60000));
       const notes = escapeHtml(document.getElementById('w-notes').value.trim()) || '—';
-      const rowsHtml = state.plan.map(ss => {
-        const line = ss.exercises.map(e => `${e.name} ${e.reps}x${ss.sets} (${e.weight}kg)`).join(' · ');
-        return `<div style="padding:12px 14px;background:#141414;border-left:5px solid #B8FF01;font-family:'Space Mono',monospace;font-size:18px;">${escapeHtml(line)}</div>`;
-      }).join('');
-      const emomHtml = state.emomDone
-        ? `<div style="padding:12px 14px;background:#141414;border-left:5px solid #FF5C00;font-family:'Space Mono',monospace;font-size:18px;">EMOM 10m: da ${state.emomStartReps} rep (${state.emomWeight}kg)</div>`
-        : '';
-
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2E2E2E;padding-bottom:18px;margin-bottom:24px;">
-          <div style="font-family:'Space Mono',monospace;font-size:30px;font-weight:700;color:#B8FF01;">HYBRIDO · GIORNO ${state.day}</div>
-          <div style="font-family:'Space Mono',monospace;font-size:22px;color:#9E9E9E;">${fmtDate(state.endTime)} · ${fmtClock(state.startTime)}–${fmtClock(state.endTime)}</div>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px;">
-          <div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;">
-            <div style="font-family:'Space Mono',monospace;font-size:44px;font-weight:700;">${durMin}m</div>
-            <div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">DURATA</div>
-          </div>
-          <div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;">
-            <div style="font-family:'Space Mono',monospace;font-size:44px;font-weight:700;color:#FF5C00;">${state.ropeMin ? state.ropeMin + 'm' : 'NO'}</div>
-            <div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">CORDA</div>
-          </div>
-          <div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;">
-            <div style="font-family:'Space Mono',monospace;font-size:44px;font-weight:700;color:#B8FF01;">${state.emomDone ? '10m' : 'NO'}</div>
-            <div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">EMOM</div>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px;">${rowsHtml}${emomHtml}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;background:#141414;border:2px solid #2E2E2E;padding:16px 20px;">
-          <div style="font-family:'Space Mono',monospace;font-size:18px;color:#DDD;">NOTE: ${notes}</div>
-          <div style="font-size:40px;">${state.wEmoji}</div>
-        </div>
-      `;
+      const rowsHtml = state.plan.map(ss => `<div style="padding:12px 14px;background:#141414;border-left:5px solid #B8FF01;font-family:'Space Mono',monospace;font-size:18px;">${escapeHtml(ss.exercises.map(e => `${e.name} ${e.reps}x${ss.sets} (${e.weight}kg)`).join(' · '))}</div>`).join('');
+      const emomHtml = state.emomDone ? `<div style="padding:12px 14px;background:#141414;border-left:5px solid #FF5C00;font-family:'Space Mono',monospace;font-size:18px;">EMOM 10m: da ${state.emomStartReps} rep (${state.emomWeight}kg)</div>` : '';
+      return `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2E2E2E;padding-bottom:18px;margin-bottom:24px;"><div style="font-family:'Space Mono',monospace;font-size:30px;font-weight:700;color:#B8FF01;">HYBRIDO · GIORNO ${state.day}</div><div style="font-family:'Space Mono',monospace;font-size:22px;color:#9E9E9E;">${fmtDate(state.endTime)} · ${fmtClock(state.startTime)}–${fmtClock(state.endTime)}</div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px;"><div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;"><div style="font-family:'Space Mono',monospace;font-size:44px;font-weight:700;">${durMin}m</div><div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">DURATA</div></div><div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;"><div style="font-family:'Space Mono',monospace;font-size:44px;font-weight:700;color:#FF5C00;">${state.ropeMin ? state.ropeMin + 'm' : 'NO'}</div><div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">CORDA</div></div><div style="background:#141414;border:2px solid #2E2E2E;padding:18px;text-align:center;"><div style="font-family:'Space Mono',monospace;font-size:44px;font-weight:700;color:#B8FF01;">${state.emomDone ? '10m' : 'NO'}</div><div style="font-family:'Space Mono',monospace;font-size:14px;color:#9E9E9E;">EMOM</div></div></div><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px;">${rowsHtml}${emomHtml}</div><div style="display:flex;justify-content:space-between;align-items:center;background:#141414;border:2px solid #2E2E2E;padding:16px 20px;"><div style="font-family:'Space Mono',monospace;font-size:18px;color:#DDD;">NOTE: ${notes}</div><div style="font-size:40px;">${state.wEmoji}</div></div>`;
     }
 
-    function exportRunShot() {
-      renderAndExportCard(buildRunShotHtml(), `hybrido-corsa-${fmtDate(runState.endTime)}.png`);
-    }
+    function exportRunShot() { renderAndExportCard(buildRunShotHtml(), `hybrido-corsa-${fmtDate(runState.endTime)}.png`); }
+    function exportWorkoutShot() { renderAndExportCard(buildWorkoutShotHtml(), `hybrido-giorno-${state.day}-${fmtDate(state.endTime)}.png`); }
 
-    function exportWorkoutShot() {
-      renderAndExportCard(buildWorkoutShotHtml(), `hybrido-giorno-${state.day}-${fmtDate(state.endTime)}.png`);
+    function buildExerciseColumnsMap() {
+      const map = {};
+      state.plan.forEach(ss => {
+        ss.exercises.forEach(ex => {
+          map[`${state.day} - ${ex.name} Rep`] = ex.reps;
+          map[`${state.day} - ${ex.name} Kg`] = ex.weight;
+        });
+      });
+      return map;
     }
 
     async function sendWorkoutToSheet() {
-      const btn = document.getElementById('btn-save-w');
-      btn.disabled = true;
-      btn.textContent = 'Invio...';
+      const btn = document.getElementById('btn-save-w'); btn.disabled = true; btn.textContent = 'Invio...';
       const durMin = Math.max(1, Math.round((state.endTime - state.startTime) / 60000));
       const filename = `hybrido-giorno-${state.day}-${fmtDate(state.endTime)}.png`;
-
       let screenshotBase64 = '';
-      try {
-        const blob = await renderCardBlob(buildWorkoutShotHtml());
-        if (blob) screenshotBase64 = await blobToBase64(blob);
-      } catch (_) {}
+      try { const blob = await renderCardBlob(buildWorkoutShotHtml()); if (blob) screenshotBase64 = await blobToBase64(blob); } catch (_) {}
 
       const payload = {
         tipo: 'ALLENAMENTO',
@@ -1664,7 +1218,7 @@
         fine: fmtClock(state.endTime),
         durata: `${durMin} min`,
         corda_min: state.ropeMin,
-        superserie: state.plan,
+        esercizi_colonne: buildExerciseColumnsMap(),
         emom: state.emomDone ? { min: 10, startReps: state.emomStartReps, weight: state.emomWeight } : 'NO',
         valutazione: state.wEmoji,
         note: document.getElementById('w-notes').value.trim(),
@@ -1672,33 +1226,18 @@
         screenshot_base64: screenshotBase64
       };
       try {
-        await fetch(getScriptUrl(), {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
+        await fetch(getScriptUrl(), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
         showToast('Allenamento + screenshot salvati su Sheet!');
-      } catch (e) {
-        showToast('Errore di invio');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Salva su Sheet';
-      }
+      } catch (e) { showToast('Errore di invio'); }
+      finally { btn.disabled = false; btn.textContent = 'Salva su Sheet'; }
     }
 
     async function sendRunToSheet() {
-      const btn = document.getElementById('btn-save-r');
-      btn.disabled = true;
-      btn.textContent = 'Invio...';
+      const btn = document.getElementById('btn-save-r'); btn.disabled = true; btn.textContent = 'Invio...';
       const pace = runState.distKm > 0.01 ? fmtPace(runState.elapsedSec / runState.distKm) : '--:--';
       const filename = `hybrido-corsa-${fmtDate(runState.endTime)}.png`;
-
       let screenshotBase64 = '';
-      try {
-        const blob = await renderCardBlob(buildRunShotHtml());
-        if (blob) screenshotBase64 = await blobToBase64(blob);
-      } catch (_) {}
+      try { const blob = await renderCardBlob(buildRunShotHtml()); if (blob) screenshotBase64 = await blobToBase64(blob); } catch (_) {}
 
       const payload = {
         tipo: 'CORSA',
@@ -1716,19 +1255,10 @@
         screenshot_base64: screenshotBase64
       };
       try {
-        await fetch(getScriptUrl(), {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
+        await fetch(getScriptUrl(), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
         showToast('Corsa + screenshot salvati su Sheet!');
-      } catch (e) {
-        showToast('Errore di invio');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Salva su Sheet';
-      }
+      } catch (e) { showToast('Errore di invio'); }
+      finally { btn.disabled = false; btn.textContent = 'Salva su Sheet'; }
     }
 
     window.addEventListener('pagehide', saveDraft);
